@@ -1,0 +1,397 @@
+= UFO Compilation Guide
+
+== General
+
+Fontisan compiles UFO (Unified Font Object) v2/v3 sources into binary
+OpenType fonts — TTF, OTF (CFF1), and OTF2 (CFF2) — entirely in pure
+Ruby. No AFDKO or Python fonttools required.
+
+All compilers live under `Fontisan::Ufo::Compile` and share a common
+`BaseCompiler` orchestrator that emits the required set of OpenType
+tables (head, hhea, maxp, OS/2, name, post, hmtx, cmap, plus an
+optional GPOS kern table when the source has kerning data). Subclasses
+add format-specific outline tables.
+
+== Compilers
+
+[cols="1,1,3", options="header"]
+|===
+| Class | Output | Outline format
+
+| `Ufo::Compile::TtfCompiler`
+| `.ttf`
+| Quadratic Bezier curves in the `glyf` table
+
+| `Ufo::Compile::OtfCompiler`
+| `.otf` (CFF1)
+| Cubic Bezier curves in the `CFF ` table using Type 2 charstrings
+
+| `Ufo::Compile::Otf2Compiler`
+| `.otf` (CFF2)
+| Cubic Bezier curves in the `CFF2` table — modern format, supports
+  variable fonts via blend/vsindex operators
+|===
+
+== Building a single font
+
+[source,ruby]
+----
+require "fontisan"
+
+font = Fontisan::Ufo::Font.open("MyFont.ufo")
+
+# TrueType
+Fontisan::Ufo::Compile::TtfCompiler.new(font)
+  .compile(output_path: "MyFont.ttf")
+
+# OpenType / CFF1
+Fontisan::Ufo::Compile::OtfCompiler.new(font)
+  .compile(output_path: "MyFont.otf")
+
+# OpenType / CFF2 (modern, supports variable fonts)
+Fontisan::Ufo::Compile::Otf2Compiler.new(font)
+  .compile(output_path: "MyFont-CFF2.otf")
+----
+
+== TTF filters
+
+The TTF compiler applies two UFO glyph filters automatically:
+
+1. `CubicToQuadratic` — converts cubic Bezier control points to
+   quadratic. TTF `glyf` only supports quadratic curves; UFO sources
+   typically use cubics (matching PostScript/CFF conventions).
+2. `ReverseContourDirection` — reverses winding order. CFF and TTF
+   use opposite fill conventions (CFF: non-zero wind; TTF: even-odd by
+   default), so contour direction must be flipped.
+
+These filters live under `Ufo::Compile::Filters` and are applied to
+each glyph before serialization to `glyf`.
+
+== Tables emitted
+
+Every compiler emits this shared set:
+
+[cols="1,3", options="header"]
+|===
+| Tag | Purpose
+
+| `head` | Font header (units per em, bounding box, timestamps)
+| `hhea` | Horizontal header (ascender, descender, line gap)
+| `maxp` | Maximum profile (glyph count, point/contour limits)
+| `OS/2` | OS/2 and Windows-specific metrics
+| `name` | Name records (family, subfamily, copyright, etc.)
+| `post` | PostScript name table (glyph names)
+| `hmtx` | Horizontal metrics (advance width, left side bearing)
+| `cmap` | Character to glyph mapping
+| `GPOS` | Optional — present only when the UFO has kerning data
+|===
+
+Format-specific outline tables:
+
+* TTF → `glyf` + `loca`
+* OTF (CFF1) → `CFF `
+* OTF2 (CFF2) → `CFF2`
+
+== GPOS kerning
+
+If the UFO source includes kerning data (`kerning.plist`), the compiler
+emits a `GPOS` table with a pair-positioning lookup (feature `kern`).
+When no kerning is present, no `GPOS` table is written — the file stays
+smaller.
+
+== Round-tripping binary ↔ UFO
+
+To go the other way — extract a UFO from an existing binary font:
+
+[source,ruby]
+----
+ttf = Fontisan::FontLoader.load("MyFont.ttf")
+ufo = Fontisan::Ufo::Convert::FromBinData.convert(ttf)
+Fontisan::Ufo::Writer.new(ufo).write("MyFont.ufo")
+----
+
+== Conversion wrappers (Phase 3)
+
+For every binary format fontisan can write, there's a UFO → that
+format wrapper under `Ufo::Convert`. They split into two flavors:
+
+1-step wrappers (compile + write directly): `ToTtf`, `ToOtf`,
+`ToOtf2`.
+
+2-step wrappers (compile to TTF/OTF in a tmpfile, then encode):
+`ToWoff`, `ToWoff2`, `ToDfont`, `ToTtc`, `ToOtc`, `ToPfb`,
+`ToPfa`.
+
+The 2-step chain looks like:
+
+....
+UFO → Compile::*Compiler → tmpfile → FontLoader.load →
+       WoffWriter / Woff2Encoder / DfontBuilder /
+       Collection::Builder / Type1::PFB/PFAGenerator → output
+....
+
+The tmpfile is auto-cleaned (`Dir.mktmpdir`); the original UFO is
+never mutated.
+
+Use the unified dispatcher to pick a format by symbol:
+
+[source,ruby]
+----
+require "fontisan"
+
+ufo = Fontisan::Ufo::Font.open("MyFont.ufo")
+
+# 1-step
+Fontisan::Ufo::Convert.convert(ufo, to: :ttf, output_path: "MyFont.ttf")
+Fontisan::Ufo::Convert.convert(ufo, to: :otf, output_path: "MyFont.otf")
+
+# 2-step
+Fontisan::Ufo::Convert.convert(ufo, to: :woff2, output_path: "MyFont.woff2")
+Fontisan::Ufo::Convert.convert(ufo, to: :pfb,    output_path: "MyFont.pfb")
+----
+
+Format keys: `:ttf`, `:otf`, `:otf2`, `:woff`, `:woff2`, `:dfont`,
+`:ttc`, `:otc`, `:pfb`, `:pfa`. Unknown keys raise `ArgumentError`.
+
+For per-format options (zlib level, brotli quality, etc.) call the
+wrapper module directly — options forward through:
+
+[source,ruby]
+----
+Fontisan::Ufo::Convert::ToWoff2.convert(ufo,
+  output_path: "MyFont.woff2",
+  compiler: :otf,             # intermediate format
+  brotli_quality: 11,         # passed to Woff2Encoder
+  transform_tables: true)
+----
+
+== Glyph-processing filters (Phase 2)
+
+Filters sit between the UFO model and the binary compilers. Each is
+a stateless module under `Ufo::Compile::Filters` with a `.run(glyphs,
+**opts)` entry that mutates the glyph list in place. They're
+registered in `Filters::REGISTRY` so the compiler (or any caller)
+can apply them by symbol:
+
+[source,ruby]
+----
+glyphs = ufo.layers.default_layer.glyphs.values
+Fontisan::Ufo::Compile::Filters.apply(
+  %i[cubic_to_quadratic reverse_contour_direction sort_contours],
+  glyphs
+)
+----
+
+Available filters:
+
+[cols="1,3", options="header"]
+|===
+| Filter | What it does
+
+| `cubic_to_quadratic`
+| Convert cubic Bezier curves to quadratic (TrueType only supports
+  quadratic; UFO sources typically use cubic).
+
+| `reverse_contour_direction`
+| Reverse point order in every contour (TrueType wants clockwise
+  outer winding; UFO is PostScript counter-clockwise).
+
+| `decompose_components`
+| Replace composite-glyph components with their base glyph's
+  contours.
+
+| `flatten_components`
+| Collapse nested component chains (A→B→C becomes A→C).
+
+| `transformations`
+| Apply a 2×3 affine matrix to every glyph's contours + components
+  (mirroring, slant, scaling, custom offsets).
+
+| `sort_contours`
+| Rotate each contour to start with an on-curve point and sort
+  contours within each glyph by Y (descending) for hinting
+  compatibility.
+
+| `propagate_anchors`
+| Copy anchors from base glyphs to composite glyphs (transformed by
+  the component matrix) so the GPOS mark feature writer can find
+  them on composites.
+|===
+
+Adding a new filter = one file under `compile/filters/` + one entry
+in `REGISTRY`. No edits to other filters required (OCP).
+
+== Feature writers (Phase 2)
+
+Feature writers extract GSUB/GPOS feature data from a UFO source
+into structured form for the table builders to encode. Each writer
+extends `FeatureWriters::Base` with a `#write` method that returns
+either a `FeatureOutput` value object or `nil` (when the UFO has
+no data for the feature).
+
+[source,ruby]
+----
+require "fontisan/ufo/compile/feature_writers"
+
+font = Fontisan::Ufo::Font.open("MyFont.ufo")
+Fontisan::Ufo::Compile::FeatureWriters::DEFAULT_WRITERS.each do |writer_cls|
+  output = writer_cls.new(font).write
+  next unless output
+
+  puts "#{output.table_tag} / #{output.feature_tag} (lookup #{output.lookup_type})"
+end
+----
+
+Available writers:
+
+[cols="1,1,3", options="header"]
+|===
+| Writer | GPOS / GSUB | What it emits
+
+| `FeatureWriters::Kern`
+| GPOS lookup 2 (`kern`)
+| PairPos kerning pairs from `font.kerning` (parsed from
+  `kerning.plist`).
+
+| `FeatureWriters::Kern2`
+| GPOS lookup 2 (`kern`, format 2)
+| Same pair data as Kern, tagged for the extended PairPos format
+  (device tables, cross-stream values). Use when you need
+  sub-pixel kerning.
+
+| `FeatureWriters::Gdef`
+| GDEF
+| GlyphClassDef — classifies every glyph as base/ligature/mark/
+  spacing. Prefers `public.openTypeCategory` lib entry; falls
+  back to heuristic (mark anchors, `.liga` suffix).
+
+| `FeatureWriters::Mark`
+| GPOS lookup 4 (`mark`)
+| MarkToBase attachment. Pairs every glyph with a `_<name>`
+  anchor (mark) against every glyph with the matching `<name>`
+  anchor (base).
+
+| `FeatureWriters::Mkmk`
+| GPOS lookup 6 (`mkmk`)
+| MarkToMark attachment. Same convention as Mark but pairs marks
+  with other marks. Anchors are `_<name>mkmk` (attach-from) ↔
+  `<name>mkmk` (attach-to).
+
+| `FeatureWriters::Curs`
+| GPOS lookup 3 (`curs`)
+| Cursive attachment. Emits entry/exit anchor positions for
+  joining-script glyphs.
+|===
+
+`FeatureWriters::DEFAULT_WRITERS = [Gdef, Kern, Mark, Mkmk, Curs]`.
+The compiler runs all by default; each returns `nil` when the UFO
+has no data for its feature, so it's safe to always run them all.
+
+Adding a new writer = one file under `compile/feature_writers/` +
+one entry in `DEFAULT_WRITERS`. No edits to other writers required
+(OCP).
+
+Prerequisite for Mark / Mkmk / Curs: run
+`Filters::PropagateAnchors` first so composite glyphs carry their
+inherited anchors.
+
+=== Usage examples
+
+==== Kern (pair kerning)
+
+Extract kerning pairs from a UFO's `kerning.plist`:
+
+[source,ruby]
+----
+font = Fontisan::Ufo::Font.open("MyFont.ufo")
+out = Fontisan::Ufo::Compile::FeatureWriters::Kern.new(font).write
+
+out.data[:pairs].each do |pair|
+  puts "#{pair[:left]} + #{pair[:right]} = #{pair[:value]}"
+end
+# A + V = -80.0
+# A + W = -60.0
+# ...
+----
+
+==== Gdef (glyph classification)
+
+Classify every glyph for GDEF:
+
+[source,ruby]
+----
+out = Fontisan::Ufo::Compile::FeatureWriters::Gdef.new(font).write
+out.data[:classes].each { |name, cls| puts "#{name}: #{cls}" }
+# A: 1 (base)
+# f_f_i.liga: 2 (ligature)
+# acutecomb: 3 (mark)
+# ...
+----
+
+==== Mark (mark-to-base attachment)
+
+Pair diacritical marks with base glyphs:
+
+[source,ruby]
+----
+out = Fontisan::Ufo::Compile::FeatureWriters::Mark.new(font).write
+out.data[:attachments]["top"][:marks]   # => {"acutecomb" => [100, 600], ...}
+out.data[:attachments]["top"][:bases]   # => {"A" => [100, 700], "B" => [90, 700], ...}
+----
+
+==== Mkmk (mark-to-mark attachment)
+
+Stack marks above each other:
+
+[source,ruby]
+----
+out = Fontisan::Ufo::Compile::FeatureWriters::Mkmk.new(font).write
+out.data[:attachments]["top"][:marks]       # => {"acutecomb" => [100, 650]}
+out.data[:attachments]["top"][:base_marks]  # => {"dieresiscomb" => [100, 700]}
+----
+
+==== Curs (cursive joining)
+
+Emit entry/exit anchors for Arabic-script glyphs:
+
+[source,ruby]
+----
+out = Fontisan::Ufo::Compile::FeatureWriters::Curs.new(font).write
+out.data[:attachments]["alef"]  # => {entry: [0, 100], exit: [100, 100]}
+out.data[:attachments"]["beh"]  # => {entry: [50, 50], exit: nil}
+----
+
+== CLI
+
+`fontisan ufo` exposes the four common operations:
+
+[source,bash]
+----
+# Compile a UFO to a binary font
+fontisan ufo build MyFont.ufo --output MyFont.ttf [--to otf|otf2]
+
+# Convert in either direction (UFO ↔ binary)
+fontisan ufo convert MyFont.ufo MyFont.woff2
+fontisan ufo convert MyFont.ttf  MyFont.ufo
+
+# Structural checks (no .notdef, no family name, etc.)
+fontisan ufo validate MyFont.ufo
+
+# Render one glyph as a standalone SVG
+fontisan ufo extract MyFont.ufo A A.svg
+----
+
+The `build` and `convert` commands route through the
+`Ufo::Convert.convert` dispatcher, so adding a new format = one
+registry entry — no CLI edits.
+
+== See also
+
+* link:AFDKO_MIGRATION.adoc[AFDKO Migration Guide] — switching from
+  `makeotf` / `otf2ttf` / `ttx` to fontisan's UFO pipeline.
+* link:CFF2_SUPPORT.adoc[CFF2 Support Guide] — variable-font blend
+  operators, FDSelect, subroutines, VariationStore.
+* link:VARIABLE_FONT_OPERATIONS.adoc[Variable Font Operations] —
+  reading and modifying existing variable fonts.
+* link:STITCHER_GUIDE.adoc[Stitcher Guide] — multi-source assembly.
+

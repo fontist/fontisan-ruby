@@ -1,0 +1,277 @@
+{
+  "cases": {
+    "format:otf": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "otf",
+        "sha256": "d75de9eda147760580e55ae8e49f9779acccae8c1c283375ddb3e99696c9ff96",
+        "size": 4297364
+      },
+      "params": {
+        "op": "format",
+        "to": "otf"
+      }
+    },
+    "format:woff": {
+      "class": "decoded-exact",
+      "decoded_tables": [
+        {
+          "GDEF": "55741939547df1b0452e00d2af66367984a85cfd6f64d5ac8dccfdee4da84b22",
+          "GPOS": "58bd7b04e01d3aea91ecd4411ead1bc71b8012f83de2ceb6b86d98b7e41215dc",
+          "GSUB": "27a3868cbcdbebcd6400ca0ffd3524e9a5c7084f5ad8f02cfe73f2211112cf13",
+          "HVAR": "92ce6f68cbe599a91b6f69910c6d0651ca1ad58f97cd1ece6fd328ab5b3e103f",
+          "MVAR": "38294fbf7c1ead01ab88db2d63700f1c2657f12c6d00b39a3e6e36febbc40207",
+          "OS/2": "2b102b8b6868dd057b970eb9414c4fa96c03c3679a80d8217982eab6ebe04320",
+          "STAT": "18b7467499d22841c4bdaa1d29993c7a89e2fccafda5770f110ad948f3aa1f2f",
+          "avar": "c3d2c163db57497211b1b53e78c3796dfedb43fc66dcfe8482e17091833df4e0",
+          "cmap": "7c95acef1f24ab4ae149bf00c9bb5c07dc717fc5478086efa7f92230aa06ae6c",
+          "fvar": "fb999a3065f1d1b7c0197ef7a4df7493dfdb731b768061ecc5ce18a3b651e2be",
+          "gasp": "4ca731f86ad506ac0e320283dc9461926346de3c4d91d539ea7f6620d3826940",
+          "glyf": "2fbab70c9a456005abff47dabfc3f620673e9f5fdc834a1c9b633fee747ea33d",
+          "gvar": "907d87ae095f181f5c17c4a345c1d141dcf6cc40f3240efb2d9cd21b16738ca3",
+          "head": "b537b465139e37cfe0c0da40330ae6cdb25c946d3d9ad594d6f3749c502b68ce",
+          "hhea": "57daba16bc6b16c9164a01aa704c77b3f4f5999db06ae89dfedf7179c567d634",
+          "hmtx": "a8c9ba5869469877aa94582de814e2de97bf40f2d82f0149bf275cd9c4519c00",
+          "loca": "193ecbb547558ea0dba3b89722dfcbd2860ecdc877ca058afef0cad222f2ebbf",
+          "maxp": "d3509db708e8aa3ff0a90b4ee3001da23f5af8124f917d7cf70d32ada4a62ace",
+          "name": "c9a669b88c71496e69e32a4563b8eaad6b9aaa2a715057970b756fb35e3c8e97",
+          "post": "e3f312c08d0ddbca3248b95c748ccc034d987955a3ad0e9ff8abfc8565abc1f9",
+          "prep": "907c4106ff9989c1805827d5581bdf107a253b098cb71eb374f5e47c35604452"
+        }
+      ],
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "woff",
+        "sha256": "de80b2b52361abdd73022da2d9f187d7b431ff191d2f05627f9d11752d960010",
+        "size": 956272
+      },
+      "params": {
+        "op": "format",
+        "to": "woff"
+      }
+    },
+    "instance:0": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "ttf",
+        "sha256": "4866d9f5104544317a920f0617a94a67e1b97c71fca0eb3ae4729d960e42bb65",
+        "size": 653972
+      },
+      "params": {
+        "coords_raw": {
+          "wdth": 6553600,
+          "wght": 6553600
+        },
+        "op": "instance"
+      }
+    },
+    "instance:1": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "ttf",
+        "sha256": "d89a44dec1278e9f4f644af35ee77e55ce52dca36cf4c84ea90e013c584031ed",
+        "size": 654292
+      },
+      "params": {
+        "coords_raw": {
+          "wdth": 6553600,
+          "wght": 13107200
+        },
+        "op": "instance"
+      }
+    },
+    "instance:2": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "ttf",
+        "sha256": "4504ce4f44b329ee8f821f7122ceab7ef53717aa6bcb6a997966fe2da39ad093",
+        "size": 654488
+      },
+      "params": {
+        "coords_raw": {
+          "wdth": 6553600,
+          "wght": 19660800
+        },
+        "op": "instance"
+      }
+    },
+    "instance:3": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "ttf",
+        "sha256": "ab6a7d9affc8c7e9db17020e745a9b8568cc906aea64f526e63b2693e7f2e982",
+        "size": 654552
+      },
+      "params": {
+        "coords_raw": {
+          "wdth": 6553600,
+          "wght": 26214400
+        },
+        "op": "instance"
+      }
+    },
+    "instance:4": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "ttf",
+        "sha256": "8fd386c28fcb61124a8104ad257689e0d850cd4c3163140e6de160666c492ceb",
+        "size": 654696
+      },
+      "params": {
+        "coords_raw": {
+          "wdth": 6553600,
+          "wght": 32768000
+        },
+        "op": "instance"
+      }
+    },
+    "instance:5": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "ttf",
+        "sha256": "55728eba1e279e2c9f947709eafa09b77db28628d36453bc01db1b364040c73c",
+        "size": 654692
+      },
+      "params": {
+        "coords_raw": {
+          "wdth": 6553600,
+          "wght": 39321600
+        },
+        "op": "instance"
+      }
+    },
+    "instance:6": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "ttf",
+        "sha256": "37a81e2edb7bc4938f872cf7f9a8ea561bafd12787d37e6d7aed4e019fa19267",
+        "size": 654508
+      },
+      "params": {
+        "coords_raw": {
+          "wdth": 6553600,
+          "wght": 45875200
+        },
+        "op": "instance"
+      }
+    },
+    "instance:7": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "ttf",
+        "sha256": "eeb08ef8f2c74738eeb75ec46edc70f0c55c7679c1e05bf0e542b38e73425644",
+        "size": 654592
+      },
+      "params": {
+        "coords_raw": {
+          "wdth": 6553600,
+          "wght": 52428800
+        },
+        "op": "instance"
+      }
+    },
+    "instance:8": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "ttf",
+        "sha256": "7093911b4167c7c645e92a31b77f076e33fea75b2ff83d2c85ad6ff78179866d",
+        "size": 654272
+      },
+      "params": {
+        "coords_raw": {
+          "wdth": 6553600,
+          "wght": 58982400
+        },
+        "op": "instance"
+      }
+    },
+    "subset:text-latin": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "ttf",
+        "sha256": "8987fed7fbc33513bd2cdad56ebb55fbb24b66c5f05774dda87271d6653aa90e",
+        "size": 16968
+      },
+      "params": {
+        "op": "subset",
+        "text": "Hamburgefonstiv 0123"
+      }
+    },
+    "subset:unicodes-sample": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "ttf",
+        "sha256": "46956cd80e831aeadb7af796d0fa16554310550ab2f87ecc4cbf9e77128e0572",
+        "size": 9404
+      },
+      "params": {
+        "op": "subset",
+        "unicodes": [
+          0,
+          486,
+          918,
+          7297,
+          7841,
+          8287,
+          42633,
+          122654
+        ]
+      }
+    }
+  },
+  "font": "noto-sans-vf-wdth-wght",
+  "source_format": "ttf",
+  "source_sha256": "511cc04b442ffcc3b24d65c2cc780bdffaf482b20ba0aebdc8f27b37017ff0f5",
+  "timestamp": 1735689600
+}

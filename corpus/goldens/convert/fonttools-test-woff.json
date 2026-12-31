@@ -1,0 +1,78 @@
+{
+  "cases": {
+    "format:otf": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "otf",
+        "sha256": "44f44826395864619fdc16b0cad52ae441c7d921173e341b8e510d58ed57a285",
+        "size": 2308
+      },
+      "params": {
+        "op": "format",
+        "to": "otf"
+      }
+    },
+    "format:ttf": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "ttf",
+        "sha256": "41a294cadaedf25daddd7f53a6844e49c9fecc7b5239221afd1d280d68b6ca97",
+        "size": 2236
+      },
+      "params": {
+        "op": "format",
+        "to": "ttf"
+      }
+    },
+    "subset:text-latin": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "otf",
+        "sha256": "273fb5603245df1e8abb929b78ccefcbed30bb5b3356e57fa2b5e53753cb9169",
+        "size": 1212
+      },
+      "params": {
+        "op": "subset",
+        "text": "Hamburgefonstiv 0123"
+      }
+    },
+    "subset:unicodes-sample": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "otf",
+        "sha256": "d39f3946b669d652de342aaab4f5927d8dc9296720e05990b238746a8a336789",
+        "size": 1308
+      },
+      "params": {
+        "op": "subset",
+        "unicodes": [
+          0,
+          13,
+          32,
+          46,
+          8230
+        ]
+      }
+    }
+  },
+  "font": "fonttools-test-woff",
+  "source_format": "woff",
+  "source_sha256": "d61259880ec1f7226de94ddd8e08a097ddf0b0b313049890708abce5e22fea0a",
+  "timestamp": 1735689600
+}

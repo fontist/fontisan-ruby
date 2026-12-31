@@ -1,0 +1,555 @@
+{
+  "audit": {
+    "default": {
+      "ok": [
+        {
+          "axes": [],
+          "bold": false,
+          "cmap_subtables": [
+            4,
+            6
+          ],
+          "family_name": "Test TTF",
+          "font_revision_raw": 65536,
+          "full_name": "Test TTF",
+          "is_variable": false,
+          "italic": false,
+          "num_fonts_in_source": 1,
+          "panose": "2 11 6 4 4 2 7 8 1 4",
+          "postscript_name": "TestTTF-Regular",
+          "source_file": "maxp-truncated.ttf",
+          "source_format": "ttf",
+          "source_sha256": "ae542dc444f3979aae29af95dc03071a72adae1f66a7c2416ad4622e5757f258",
+          "subfamily_name": "Regular",
+          "total_codepoints": 5,
+          "total_glyphs": 0,
+          "version": "Version 1.000",
+          "weight_class": 400,
+          "width_class": 5
+        }
+      ]
+    },
+    "fontspector": {
+      "ok": [
+        {
+          "axes": [],
+          "bold": false,
+          "cmap_subtables": [
+            4,
+            6
+          ],
+          "family_name": "Test TTF",
+          "font_revision_raw": 65536,
+          "full_name": "Test TTF",
+          "is_variable": false,
+          "italic": false,
+          "num_fonts_in_source": 1,
+          "panose": "2 11 6 4 4 2 7 8 1 4",
+          "postscript_name": "TestTTF-Regular",
+          "source_file": "maxp-truncated.ttf",
+          "source_format": "ttf",
+          "source_sha256": "ae542dc444f3979aae29af95dc03071a72adae1f66a7c2416ad4622e5757f258",
+          "subfamily_name": "Regular",
+          "total_codepoints": 5,
+          "total_glyphs": 0,
+          "validation_issues": [
+            {
+              "category": "linegaps",
+              "location": "OS/2.sTypoLineGap",
+              "message": "OS/2 sTypoLineGap is not equal to 0 (is 200)",
+              "severity": "warning"
+            },
+            {
+              "category": "os2_metrics_match_hhea",
+              "location": "OS/2.sTypoAscender",
+              "message": "OS/2 sTypoAscender (750) and hhea ascent (900) must be equal.",
+              "severity": "error"
+            },
+            {
+              "category": "os2_metrics_match_hhea",
+              "location": "OS/2.sTypoDescender",
+              "message": "OS/2 sTypoDescender (-250) and hhea descent (-300) must be equal.",
+              "severity": "error"
+            },
+            {
+              "category": "os2_metrics_match_hhea",
+              "location": "OS/2.sTypoLineGap",
+              "message": "OS/2 sTypoLineGap (200) and hhea lineGap (0) must be equal.",
+              "severity": "error"
+            },
+            {
+              "category": "integer_ppem_if_hinted",
+              "location": "head.flags",
+              "message": "This is a hinted font, so it must have bit 3 set on the flags of the head table, so that PPEM values will be rounded into an integer value.",
+              "severity": "error"
+            },
+            {
+              "category": "whitespace_glyphs",
+              "location": "cmap",
+              "message": "Whitespace glyph missing for codepoint 0x00A0",
+              "severity": "error"
+            },
+            {
+              "category": "whitespace_widths",
+              "message": "Check whitespace_widths failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "dsig",
+              "location": "tables.DSIG",
+              "message": "This font has a digital signature (DSIG table) which is only required on old programs like MS Office 2013 in order to work properly. The current recommendation is to completely remove the DSIG table.",
+              "severity": "warning"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.0.platform",
+              "message": "Please remove name ID 0 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.1.platform",
+              "message": "Please remove name ID 1 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.2.platform",
+              "message": "Please remove name ID 2 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.3.platform",
+              "message": "Please remove name ID 3 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.4.platform",
+              "message": "Please remove name ID 4 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.5.platform",
+              "message": "Please remove name ID 5 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.6.platform",
+              "message": "Please remove name ID 6 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.7.platform",
+              "message": "Please remove name ID 7 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.8.platform",
+              "message": "Please remove name ID 8 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.9.platform",
+              "message": "Please remove name ID 9 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.11.platform",
+              "message": "Please remove name ID 11 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.12.platform",
+              "message": "Please remove name ID 12 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.14.platform",
+              "message": "Please remove name ID 14 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.18.platform",
+              "message": "Please remove name ID 18 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "smart_dropout",
+              "location": "prep",
+              "message": "The 'prep' table does not contain TrueType instructions enabling smart dropout control. To fix, export the font with autohinting enabled, or run ttfautohint on the font, or run the `gftools fix-nonhinting` script.",
+              "severity": "error"
+            },
+            {
+              "category": "rupee",
+              "location": "cmap.U+20B9",
+              "message": "Font is missing the Indian Rupee Sign glyph. Please add a glyph for Indian Rupee Sign (₹) at codepoint U+20B9.",
+              "severity": "warning"
+            },
+            {
+              "category": "math_signs_width",
+              "message": "Check math_signs_width failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "required_tables",
+              "location": "tables",
+              "message": "This font contains the following optional tables:\n\n    cvt \n    fpgm\n    prep\n    gasp",
+              "severity": "info"
+            },
+            {
+              "category": "mandatory_glyphs",
+              "message": "Check mandatory_glyphs failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "gpos_kerning_info",
+              "location": "GPOS.lookups",
+              "message": "GPOS table lacks kerning information.",
+              "severity": "warning"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.1/0/0/11",
+              "message": "Name table record 1/0/0/11 has repeated characters `/`:\n`https://github.com/behdad/fonttools`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.1/0/0/12",
+              "message": "Name table record 1/0/0/12 has repeated characters `/`:\n`https://github.com/behdad/fonttools`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.1/0/0/14",
+              "message": "Name table record 1/0/0/14 has repeated characters `/`:\n`https://github.com/behdad/fonttools/blob/master/LICENSE.txt`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1033/11",
+              "message": "Name table record 3/1/1033/11 has repeated characters `/`:\n`https://github.com/behdad/fonttools`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1033/12",
+              "message": "Name table record 3/1/1033/12 has repeated characters `/`:\n`https://github.com/behdad/fonttools`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1033/14",
+              "message": "Name table record 3/1/1033/14 has repeated characters `/`:\n`https://github.com/behdad/fonttools/blob/master/LICENSE.txt`",
+              "severity": "info"
+            },
+            {
+              "category": "opentype/loca/maxp_num_glyphs",
+              "message": "Check opentype/loca/maxp_num_glyphs failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "opentype/maxadvancewidth",
+              "message": "Check opentype/maxadvancewidth failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "opentype/maxp_version",
+              "message": "Check opentype/maxp_version failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "opentype/fsselection_wws",
+              "location": "OS/2.fsSelection",
+              "message": "OS/2 fsSelection WWS bit is not set, and the font does not have name IDs 21/22 (WWS Family/Subfamily). If the font's naming is WWS-conformant, the WWS bit should be set.",
+              "severity": "warning"
+            },
+            {
+              "category": "opentype/xavgcharwidth",
+              "message": "Check opentype/xavgcharwidth failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "opentype/GDEF_spacing_marks",
+              "message": "Check opentype/GDEF_spacing_marks failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "legacy_accents",
+              "message": "Check legacy_accents failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "googlefonts/separator_glyphs",
+              "location": "cmap",
+              "message": "Missing separator glyph U+2028",
+              "severity": "warning"
+            },
+            {
+              "category": "googlefonts/separator_glyphs",
+              "location": "cmap",
+              "message": "Missing separator glyph U+2029",
+              "severity": "warning"
+            },
+            {
+              "category": "nested_components",
+              "message": "Check nested_components failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "transformed_components",
+              "message": "Check transformed_components failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "opentype/glyf_non_transformed_duplicate_components",
+              "message": "Check opentype/glyf_non_transformed_duplicate_components failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "opentype/points_out_of_bounds",
+              "message": "Check opentype/points_out_of_bounds failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "googlefonts/gasp",
+              "location": "gasp",
+              "message": "These are the ppm ranges declared on the gasp table:\n\n| PPM <= 8     | - Use grayscale rendering                             |\n|              | \t- Use smoothing along multiple axes with ClearType®  |\n|--------------|-------------------------------------------------------|\n| PPM <= 65535 | - Use grid-fitting                                    |\n|              | \t- Use grayscale rendering                            |\n|              | \t- Use gridfitting with ClearType symmetric smoothing |\n|              | \t- Use smoothing along multiple axes with ClearType®  |\n",
+              "severity": "info"
+            },
+            {
+              "category": "googlefonts/gasp",
+              "location": "gasp",
+              "message": "The gasp table has a range of 8 that may be unnecessary",
+              "severity": "warning"
+            },
+            {
+              "category": "googlefonts/old_ttfautohint",
+              "location": "name.nameID.5",
+              "message": "Could not detect which version of ttfautohint was used in this font. It is typically specified as a comment in the font version entries of the 'name' table. Such font version strings are currently: Version 1.000, Version 1.000",
+              "severity": "info"
+            },
+            {
+              "category": "googlefonts/vendor_id",
+              "location": "OS/2.achVendID",
+              "message": "OS/2 VendorID value 'NONE' is not yet recognized.\nIf you registered it recently, then it's safe to ignore this warning message. Otherwise, you should set it to your own unique 4 character code, and register it with Microsoft at https://www.microsoft.com/typography/links/vendorlist.aspx\n",
+              "severity": "warning"
+            },
+            {
+              "category": "googlefonts/family_name_compliance",
+              "location": "name.nameID.1",
+              "message": "\"Test TTF\" contains an abbreviation.",
+              "severity": "error"
+            },
+            {
+              "category": "valid_glyphnames",
+              "location": "post",
+              "message": "The following glyph names do not comply with naming conventions: \"\"\n\n\n                A glyph name must be entirely comprised of characters\n                from the following set: A-Z a-z 0-9 .(period) _(underscore).\n                A glyph name must not start with a digit or period.\n                There are a few exceptions such as the special glyph '.notdef'.\n                The glyph names \"twocents\", \"a1\", and \"_\" are all valid,\n                while \"2cents\" and \".twocents\" are not.'",
+              "severity": "error"
+            },
+            {
+              "category": "valid_glyphnames",
+              "location": "post",
+              "message": "These glyph names occur more than once: \"\"",
+              "severity": "error"
+            },
+            {
+              "category": "base_has_width",
+              "message": "Check base_has_width failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "contour_count",
+              "message": "Check contour_count failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "opentype/monospace",
+              "message": "Check opentype/monospace failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "googlefonts/STAT/axis_order",
+              "location": "STAT",
+              "message": "All of the fonts lack a STAT table.",
+              "severity": "info"
+            },
+            {
+              "category": "googlefonts/vertical_metrics",
+              "location": "OS/2.sTypoLineGap",
+              "message": "OS/2.sTypoLineGap is 200; it should be 0",
+              "severity": "error"
+            },
+            {
+              "category": "googlefonts/meta/script_lang_tags",
+              "location": "meta",
+              "message": "This font file does not have a 'meta' table.",
+              "severity": "warning"
+            },
+            {
+              "category": "dotted_circle",
+              "message": "Check dotted_circle failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "hinting_impact",
+              "location": "glyf",
+              "message": "Hinting filesize impact:\n\n |               | Font file     |\n |:------------- | ---------------:|\n | Dehinted Size | 2239 |\n | Hinted Size   | 2291   |\n | Increase      | 52      |\n | Change        | 2.3 %  |",
+              "severity": "info"
+            },
+            {
+              "category": "freetype_rasterizer",
+              "location": "glyf",
+              "message": "End of file reached",
+              "severity": "error"
+            },
+            {
+              "category": "googlefonts/render_own_name",
+              "location": "name.nameID.1",
+              "message": ".notdef glyphs were found when attempting to render Test TTF",
+              "severity": "error"
+            },
+            {
+              "category": "googlefonts/font_names",
+              "location": "name.nameID.4",
+              "message": "Regular missing from full name",
+              "severity": "warning"
+            },
+            {
+              "category": "googlefonts/font_names",
+              "location": "name",
+              "message": "Font names are incorrect:\n\n| Name                       | Current         | Expected             |\n|----------------------------|-----------------|----------------------|\n| Family Name                | Test TTF        | Test TTF             |\n| Subfamily Name             | Regular         | Regular              |\n| Full Name                  | **Test TTF**    | **Test TTF Regular** |\n| Postscript Name            | TestTTF-Regular | TestTTF-Regular      |\n| Typographic Family Name    | N/A             | N/A                  |\n| Typographic Subfamily Name | N/A             | N/A                  |",
+              "severity": "error"
+            }
+          ],
+          "validation_summary": {
+            "error_count": 27,
+            "fatal_count": 17,
+            "info_count": 11,
+            "passed": false,
+            "total": 66,
+            "warning_count": 11
+          },
+          "version": "Version 1.000",
+          "weight_class": 400,
+          "width_class": 5
+        }
+      ]
+    },
+    "validate": {
+      "ok": [
+        {
+          "axes": [],
+          "bold": false,
+          "cmap_subtables": [
+            4,
+            6
+          ],
+          "family_name": "Test TTF",
+          "font_revision_raw": 65536,
+          "full_name": "Test TTF",
+          "is_variable": false,
+          "italic": false,
+          "num_fonts_in_source": 1,
+          "panose": "2 11 6 4 4 2 7 8 1 4",
+          "postscript_name": "TestTTF-Regular",
+          "source_file": "maxp-truncated.ttf",
+          "source_format": "ttf",
+          "source_sha256": "ae542dc444f3979aae29af95dc03071a72adae1f66a7c2416ad4622e5757f258",
+          "subfamily_name": "Regular",
+          "total_codepoints": 5,
+          "total_glyphs": 0,
+          "validation_issues": [
+            {
+              "category": "num_glyphs",
+              "message": "Check num_glyphs failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "maxp_max_points",
+              "message": "Check maxp_max_points failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "maxp_max_contours",
+              "message": "Check maxp_max_contours failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "maxp_max_stack_elements",
+              "message": "Check maxp_max_stack_elements failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "ots_compatibility",
+              "message": "Check ots_compatibility failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "hinting",
+              "message": "Check hinting failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "opentype_conformance",
+              "message": "Check opentype_conformance failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "naming_consistency",
+              "location": "name.consistency.full_name",
+              "message": "Full name 'Test TTF' doesn't match Family + Subfamily 'Test TTF Regular'",
+              "severity": "info"
+            },
+            {
+              "category": "ot_maxp",
+              "message": "Check ot_maxp failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            },
+            {
+              "category": "ot_glyf",
+              "message": "Check ot_glyf failed to execute: EOFError: End of file reached",
+              "severity": "fatal"
+            }
+          ],
+          "validation_summary": {
+            "error_count": 0,
+            "fatal_count": 9,
+            "info_count": 1,
+            "passed": false,
+            "total": 10,
+            "warning_count": 0
+          },
+          "version": "Version 1.000",
+          "weight_class": 400,
+          "width_class": 5
+        }
+      ]
+    }
+  },
+  "case": "maxp-truncated",
+  "comparison_class": "exact",
+  "font_sha256": "ae542dc444f3979aae29af95dc03071a72adae1f66a7c2416ad4622e5757f258",
+  "known_reference_bug": [],
+  "read": {
+    "full/eager": {
+      "error": {
+        "class": "EOFError",
+        "message": "End of file reached"
+      }
+    }
+  },
+  "schema": 1,
+  "source": "fonttools-test-ttf"
+}

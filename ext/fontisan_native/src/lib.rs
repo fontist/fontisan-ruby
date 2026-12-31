@@ -1,4 +1,4 @@
-//! The `:native` tier of the fontisan-ruby face: the fontisan-rs engine through magnus.
+//! The `:native` tier of the fontisan gem: the fontisan-rs engine through magnus.
 //!
 //! Division of labour (decided here, see `lib/fontisan/native.rb`):
 //! * Rust walks the engine's `Json` documents straight into Ruby Hash / Array /
@@ -8,11 +8,11 @@
 //! * The GVL is released around every engine call. Nothing inside the released
 //!   section touches Ruby: inputs are copied into owned Rust values first and
 //!   the result is plain Rust data until the GVL is back.
-//! * A failure is raised as `Fontisan::Ruby::Native::Failure` carrying the engine's
+//! * A failure is raised as `Fontisan::Native::Failure` carrying the engine's
 //!   `[class, message, [[cause class, cause message], ...], error kind]`; the Ruby side
 //!   rebuilds the Ruby tier's exception class and cause chain from it. A Rust
 //!   panic is caught inside the released section and raised as
-//!   `Fontisan::Ruby::Native::Panic`.
+//!   `Fontisan::Native::Panic`.
 use fontisan::audit;
 use fontisan::convert::{self, Target};
 use fontisan::json::Json;
@@ -27,7 +27,7 @@ use std::ffi::c_void;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::path::Path;
 
-/// Bumped on any change to the functions below. `lib/fontisan/ruby/native.rb` refuses a
+/// Bumped on any change to the functions below. `lib/fontisan/native.rb` refuses a
 /// mismatch (then the tier is simply unavailable).
 const ABI_VERSION: u32 = 3;
 
@@ -141,8 +141,7 @@ where
 
 fn module(ruby: &Ruby) -> Result<RModule, Error> {
     let fontisan = ruby.define_module("Fontisan")?;
-    let face = fontisan.define_module("Ruby")?;
-    face.define_module("Native")
+    fontisan.define_module("Native")
 }
 
 /// Raise `Fontisan::Native::Failure` / `Panic` for a [`Fail`].

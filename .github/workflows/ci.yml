@@ -18,15 +18,10 @@ jobs:
         with:
           ruby-version: "3.4"
           bundler-cache: true
-      - name: Build the :native extension
+      - name: Build the native extension and the ffi cdylib
+        run: bundle exec rake compile cdylib:build
+      - name: Verify both tiers loaded
         run: |
-          cd ext/fontisan_native
-          bundle exec ruby extconf.rb
-          make
-      - name: Build the :ffi cdylib
-        run: |
-          cargo build --release --locked --manifest-path ext/fontisan_cdylib/Cargo.toml
-          mkdir -p lib/fontisan/ruby/ffi
-          cp ext/fontisan_cdylib/target/release/libfontisan_cdylib.* lib/fontisan/ruby/ffi/
-      - name: Run the specs
-        run: bundle exec rspec
+          bundle exec ruby -Ilib -e 'require "fontisan"; require "fontisan/ruby"; abort "native tier unavailable" unless Fontisan::Native.available?; abort "ffi tier unavailable" unless Fontisan::Ffi.available?'
+      - name: Run the face specs
+        run: bundle exec ruby -Ilib -S rspec --options /dev/null spec/face_entry_spec.rb

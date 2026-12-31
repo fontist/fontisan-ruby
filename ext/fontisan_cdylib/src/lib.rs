@@ -6,7 +6,7 @@ pub use fontisan::ffi::*;
 
 /// The engine rev this library was compiled against (see `build.rs`), as a
 /// NUL-terminated static string. The Ruby `:ffi` tier refuses a library that
-/// lacks this symbol or reports another version than `Fontisan::Ruby::Native::ENGINE_REV`.
+/// lacks this symbol or reports another rev than `Fontisan::Native::ENGINE_REV`.
 #[no_mangle]
 pub extern "C" fn fontisan_cdylib_engine_rev() -> *const std::ffi::c_char {
     concat!(env!("FONTISAN_ENGINE_REV"), "\0").as_ptr().cast()

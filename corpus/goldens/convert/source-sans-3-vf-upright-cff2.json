@@ -1,0 +1,230 @@
+{
+  "cases": {
+    "format:ttf": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "ttf",
+        "sha256": "3b74c0baa3efdec7544498fc1f7c991d7bc2dbad22bcb778f05edaf35fa520c9",
+        "size": 1035740
+      },
+      "params": {
+        "op": "format",
+        "to": "ttf"
+      }
+    },
+    "format:woff": {
+      "class": "decoded-exact",
+      "decoded_tables": [
+        {
+          "BASE": "db1ba3c052de28904fbe7a94c76a1ac76fa3d750157b751756982495162a8a61",
+          "CFF2": "4254405ef224735ce5ef2db2fdd74360174598db9ec7e2e407ad4838281bf1ff",
+          "DSIG": "cbbc48750debb8535093b3deaf88ac7f4cff87425576a58de2bac754acdb4616",
+          "GDEF": "0221b371aec9fbcb1f7c72cd275ea91e279a2bdd743ad29dd2384e32efb3b722",
+          "GPOS": "677fcb25ff0aae46ce843308865303863b11727010664cce6419ebcd49b40864",
+          "GSUB": "05fe3208ff4d6dd5415e58f6bae6d92e3ca7d1ffb61cf2f59de3b780d85b7267",
+          "HVAR": "9fa5d65704e706f4e3361b3a037f41bfe4c80759763c182994edbc8a1b39d057",
+          "MVAR": "c86c4ddb648c67d2a83a31103253cfd22ef25000da04aec5aa76ad0462e3ac1a",
+          "OS/2": "03f681dcc73b22d444c144df01a9bcbc98ac8ec664cc2a9f5a3545c417032fd0",
+          "STAT": "e1bafe3dfe370373a5f74448db1299d14cb3abd788274edb9c7b0c5a9431de4c",
+          "avar": "ddabd8cf3421952c7eff103b6e7dc7ceda46223876a600a2481201f369bcfcf9",
+          "cmap": "28181dedd3cc882b12eb48a308365a68e095ce8c980ffafc77b4ada8ed3d5031",
+          "fvar": "3c6ae5729e395f0f5ac739e94432e3757048fcac645c972ac83ab3fad37430cf",
+          "head": "b67e9fbc95bd393893d8241d3807258c782054c0ff82236eee5613ac6ddae658",
+          "hhea": "04851f13c9ddec50d5427caa30ea83559ed21ad9e783925227c0b3bf35d1e0ff",
+          "hmtx": "2f0acafbb108341b67c455bc2f4bc50cc8aba622b78b78995c063075a71b275d",
+          "maxp": "448cb467bdc273cd7239e8bdc841a0173d4bf2fb8a057b22503c330c26dbbf0b",
+          "name": "07cabb8655ef1fe6278b4600088f3fb4d7614d08d652b5b98c8dae4fc6ba1307",
+          "post": "781f10b0f72ed85d0e29fad5c6f1ef38b7626870e686df8d5eeb4c9ce6631fd6"
+        }
+      ],
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "woff",
+        "sha256": "a4bd1d72592fc9db6cb074360230059e572722ac6ba782b4567b9be679e6cf1e",
+        "size": 214828
+      },
+      "params": {
+        "op": "format",
+        "to": "woff"
+      }
+    },
+    "instance:0": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "otf",
+        "sha256": "e4c59c570f6ce15c4cf29d3096cad926fac84005fa7df9ac562ff6925cfa65f3",
+        "size": 626008
+      },
+      "params": {
+        "coords_raw": {
+          "wght": 13107200
+        },
+        "op": "instance"
+      }
+    },
+    "instance:1": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "otf",
+        "sha256": "82a32cc8cb047ce393573054c62df127f87282d79fe37c360c354171f1042192",
+        "size": 625608
+      },
+      "params": {
+        "coords_raw": {
+          "wght": 19660800
+        },
+        "op": "instance"
+      }
+    },
+    "instance:2": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "otf",
+        "sha256": "9be06280c7ec57ceff479e780fa3ff7a70264b5aca2f7798e4283042c68390fa",
+        "size": 624376
+      },
+      "params": {
+        "coords_raw": {
+          "wght": 26214400
+        },
+        "op": "instance"
+      }
+    },
+    "instance:3": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "otf",
+        "sha256": "3c3cf6934e015dbae8d6189ea4250a3dd7b93bde5b361dfdbef34711400c584a",
+        "size": 624588
+      },
+      "params": {
+        "coords_raw": {
+          "wght": 32768000
+        },
+        "op": "instance"
+      }
+    },
+    "instance:4": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "otf",
+        "sha256": "3a47e0615f0142a91fed997889c3052ed6e609f58a90c416747161927cd027ca",
+        "size": 626752
+      },
+      "params": {
+        "coords_raw": {
+          "wght": 39321600
+        },
+        "op": "instance"
+      }
+    },
+    "instance:5": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "otf",
+        "sha256": "1b6d6365f2f4820e6d2866da71bbab90148ce5d81f224c8d922c30166dc1b02d",
+        "size": 629780
+      },
+      "params": {
+        "coords_raw": {
+          "wght": 45875200
+        },
+        "op": "instance"
+      }
+    },
+    "instance:6": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "otf",
+        "sha256": "9f5205021a053ed5118825801a2967c9af5f1a34504b5c5b5dc4428c97421b49",
+        "size": 631280
+      },
+      "params": {
+        "coords_raw": {
+          "wght": 58982400
+        },
+        "op": "instance"
+      }
+    },
+    "subset:text-latin": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "otf",
+        "sha256": "8aec7b9da35ba0293888f2017253e7415e2dcd9f3fbec41bbde34df57fcf042f",
+        "size": 48856
+      },
+      "params": {
+        "op": "subset",
+        "text": "Hamburgefonstiv 0123"
+      }
+    },
+    "subset:unicodes-sample": {
+      "class": "exact",
+      "ots": {
+        "verdict": "pass"
+      },
+      "outcome": "ok",
+      "output": {
+        "format": "otf",
+        "sha256": "1675f7fa1fe42e85f54119ff1618e798a61326d2941701e8103168becad2b5ec",
+        "size": 46792
+      },
+      "params": {
+        "op": "subset",
+        "unicodes": [
+          32,
+          296,
+          634,
+          1012,
+          7720,
+          8011,
+          8331,
+          129302
+        ]
+      }
+    }
+  },
+  "font": "source-sans-3-vf-upright-cff2",
+  "source_format": "otf",
+  "source_sha256": "3d0dfd6a3a644ab3d462a737923ffac41fb0ae007ce9ba83c24e6bfa76aa56c7",
+  "timestamp": 1735689600
+}

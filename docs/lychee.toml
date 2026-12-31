@@ -1,0 +1,41 @@
+# Lychee Link Checker Configuration
+# https://github.com/lycheeverse/lychee
+
+############################# Cache ###############################
+cache = true
+max_cache_age = "1d"
+
+############################# Runtime #############################
+max_redirects = 10
+max_retries = 3
+max_concurrency = 8
+timeout = 20
+
+############################# Requests ############################
+accept = ["200..=299", "429"]
+user_agent = "lychee/fontisan-docs"
+scheme = ["https", "http", "file"]
+require_https = false
+include_mail = false
+include_verbatim = true
+
+############################# Exclusions ##########################
+# Exclude URLs (regex patterns)
+exclude = [
+  'github\.com/fontist/fontisan/issues',
+  'github\.com/extract_ttc',
+  # Exclude internal /fontisan/ links — these are deployment base paths that
+  # resolve correctly when deployed but fail lychee's local file:// checks
+  # (the built HTML has /fontisan/<path>; the file lives at dist/<path>).
+  '^file://.*/fontisan/',
+]
+
+# Exclude paths from checking (regex patterns)
+exclude_path = [
+  "node_modules",
+]
+
+############################# Other ###############################
+verbose = "info"
+index_files = ["index.html"]
+fallback_extensions = ["html"]

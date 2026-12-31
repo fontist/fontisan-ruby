@@ -1,8 +1,8 @@
 name: Parity
 
 # Corpus parity through the shared fontisan face workflow: install the built
-# face gem, then run fontisan's corpus specs with FONTISAN_ENGINE= native and
-# ffi in strict mode so a silent fall back to the Ruby tier fails the gate.
+# fontisan gem, then run fontisan's corpus specs with FONTISAN_ENGINE= native
+# and ffi in strict mode so a silent fall back to the Ruby tier fails the gate.
 
 on:
   push:
@@ -21,12 +21,12 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"
-      - name: Build the face gem
-        run: gem build fontisan-ruby.gemspec
+      - name: Build the gem
+        run: gem build fontisan.gemspec
       - uses: actions/upload-artifact@v4
         with:
           name: face-gem-x86_64-linux
-          path: fontisan-ruby-*.gem
+          path: fontisan-*.gem
 
   parity:
     needs: gem

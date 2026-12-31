@@ -1,9 +1,85 @@
 /.bundle/
+/.yardoc
+/_yardoc/
+/coverage/
+/doc/
 /pkg/
+/spec/reports/
 /tmp/
-/target/
-*.gem
-*.bundle
-*.so
-Gemfile.lock
+
+# rspec failure tracking
 .rspec_status
+Gemfile.lock
+
+# Rubocop cache
+.rubocop-https*
+
+# macOS
+.DS_Store
+
+# Test files
+*.swp
+*.tmp
+*.log
+
+# Transient task / TODO / proposal scratch files (per-feature working notes)
+TODO.*
+!TODO.improvements/
+!TODO.bug-fixes/
+PROPOSAL.*
+REQ-*.md
+
+# Claude Code agent state (local working files, not for version control)
+.claude/
+
+# Downloaded test fixtures (use rake fixtures:download)
+/spec/fixtures/fonts/DinaRemasterII/
+/spec/fixtures/fonts/EmojiOneColor/
+/spec/fixtures/fonts/Gilbert/
+/spec/fixtures/fonts/libertinus/
+/spec/fixtures/fonts/MonaSans/
+/spec/fixtures/fonts/NotoSans/
+/spec/fixtures/fonts/NotoSerifCJK/
+/spec/fixtures/fonts/NotoSerifCJK-VF/
+/spec/fixtures/fonts/SourceSans3/
+/spec/fixtures/fonts/TwemojiMozilla/
+/spec/fixtures/fonts/TwitterColorEmoji/
+/spec/fixtures/fonts/long_loca/
+/spec/fixtures/fonts/tamsyn/
+/spec/fixtures/fonts/type1/urw/urw-base35-fonts/
+/spec/fixtures/fonts/unifontex/
+
+CLAUDE.md
+
+.rubocop-remote*
+
+# Transient browser-based font verification scripts
+/scripts/test-*.mjs
+
+# Fetched corpus fonts (rake corpus:fetch)
+corpus/fonts/
+
+# Workspace-root cargo build output (a bare `cargo check` at the gem root)
+/target/
+
+# :native tier build output
+/lib/fontisan/native/*.bundle
+/lib/fontisan/native/*.so
+/lib/fontisan/native/*.dll
+/ext/fontisan_native/target/
+/ext/fontisan_native/Makefile
+/ext/fontisan_native/Makefile.rb_sys
+/ext/fontisan_native/mkmf.log
+/ext/fontisan_native/fontisan_native.bundle
+/ext/fontisan_native/fontisan_native.bundle.dSYM/
+
+# :ffi tier build output
+/ext/fontisan_cdylib/target/
+/lib/fontisan/ffi/*.dylib
+/lib/fontisan/ffi/*.so
+/lib/fontisan/ffi/*.dll
+/lib/fontisan/ffi/*/*.dylib
+/lib/fontisan/ffi/*/*.so
+/lib/fontisan/ffi/*/*.dll
+
+*.gem

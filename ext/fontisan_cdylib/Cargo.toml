@@ -16,4 +16,4 @@ crate-type = ["cdylib"]
 # Consumed from crates.io (fontist/fontisan-rs); build.rs embeds the version
 # as FONTISAN_ENGINE_REV. Keep it equal to the version in
 # ext/fontisan_native/Cargo.toml.
-fontisan = { version = "=0.1.2", features = ["ffi"] }
+fontisan = { version = "=0.1.3", features = ["ffi"] }

@@ -1,0 +1,220 @@
+= WOFF and WOFF2 Font Format Support
+
+== General
+
+Fontisan provides comprehensive support for Web Open Font Format (WOFF) and WOFF2,
+including reading, writing, and conversion between these and other font formats.
+
+WOFF is a wrapper around SFNT fonts (TTF/OTF) using zlib compression, while WOFF2
+uses Brotli compression for better compression ratios and table transformations.
+
+== W3C specification compliance
+
+Fontisan's WOFF and WOFF2 implementations are fully compliant with the
+W3C Recommendations:
+
+* **WOFF 1.0** (W3C Recommendation, 13 December 2012):
+  https://www.w3.org/TR/WOFF/[spec] — reading and writing
+* **WOFF 2.0** (W3C Recommendation, 08 August 2024):
+  https://www.w3.org/TR/WOFF2/[spec] — reading and writing
+
+=== WOFF 2.0 (spec section references below)
+
+Compliance covers every normative requirement of the WOFF2 spec:
+
+* *Section 3.2 (WOFF2 Header)*: 48-byte header with correct signature
+  (`wOF2`), flavor, file length, reserved=0, totalSfntSize,
+  totalCompressedSize, version, and meta/private offset/length fields.
+* *Section 4.1 (Table directory)*: flags byte structure (bits 0-5 tag
+  index, bits 6-7 transform version); optional 4-byte custom tag when
+  index=63; `transformLength` field present IFF table is transformed.
+* *Section 4.2 (Collection directory)*: full support for flavor=`ttcf`
+  font collections — CollectionHeader + CollectionFontEntry per font,
+  with deduplicated tables shared across fonts via directory indices.
+* *Section 5 (Compressed data)*: single Brotli stream of all tables in
+  directory order; `DSIG` table removed per encoder rule; `head.flags`
+  bit 11 set to indicate lossless modifying transform.
+* *Section 5.1 (Transformed glyf table)*: 36-byte header (uint16
+  version + uint16 optionFlags + uint16 numGlyphs + uint16 indexFormat
+  + 7 × uint32 stream sizes); 7 streams in spec order (nContour,
+  nPoints, flags, glyph, composite, bbox with bboxBitmap prefix,
+  instructions); optional overlapSimpleBitmap when optionFlags bit 0
+  is set; bboxBitmap semantics per spec (composite glyphs always have
+  explicit bbox, simple glyphs omit when calculated bbox matches,
+  empty glyphs MUST have all-zero bbox).
+* *Section 5.2 (Triplet coordinate encoding)*: variable-length
+  coordinate codec with all 128 flag index variants (1-4 byte
+  payloads based on coordinate magnitude); bit 7 = off-curve flag.
+* *Section 5.3 (Transformed loca table)*: `transformLength` MUST be 0;
+  loca data omitted from compressed stream (reconstructed by decoder
+  from glyf).
+* *Section 5.4 (Transformed hmtx table)*: optional version 1 transform
+  exploiting `lsb == xMin` redundancy.
+* *Section 5.5 (Table order constraints)*: loca MUST immediately
+  follow glyf in table directory; for collections, loca MUST
+  immediately follow its corresponding glyf with no other tables in
+  between.
+
+Validation: fontisan's WOFF2 output is verified byte-identical to
+fontTools' output for transformed glyf tables, and round-trips
+correctly through the W3C `woff2_decompress` reference tool.
+
+=== WOFF 1.0
+
+* *Section 4 (WOFF Header)*: 44-byte header with correct signature
+  (`wOFF`), flavor, length, numTables, reserved=0, totalSfntSize,
+  version, and meta/private offset/length fields.
+* *Section 5 (Table directory)*: 20-byte entries with tag, offset,
+  compLength, origLength, origChecksum. Tables sorted in input font
+  order per spec ("MUST be stored in the same order as the
+  well-formed input font").
+* *Section 6 (Font data tables)*: tables compressed individually with
+  zlib (compress2-compatible); each table 4-byte aligned and
+  zero-padded to next boundary ("MUST begin on 4-byte boundaries and
+  be zero-padded to the next 4-byte boundary").
+* *Section 7 (Extended metadata)*: optional block of XML data,
+  always zlib-compressed ("it is never stored in uncompressed form").
+* *Section 8 (Private data)*: optional block of arbitrary bytes,
+  always 4-byte aligned.
+
+Validation: fontisan's WOFF 1 output round-trips through fontTools
+without errors; all 4-byte alignment, padding, and compression
+requirements verified by spec-conformance specs.
+
+=== Display WOFF/WOFF2 font information
+
+Show metadata specific to WOFF/WOFF2 fonts including version, compression details,
+and original font flavor.
+
+[source,shell]
+----
+$ fontisan info FONT.woff [--format FORMAT]
+----
+
+Where,
+
+`FONT.woff`:: Path to the WOFF or WOFF2 file
+`FORMAT`:: Output format: `text` (default), `json`, or `yaml`
+
+.Major version from WOFF/WOFF2 header
+[example]
+====
+[source,shell]
+----
+$ fontisan info /path/to/your/font.woff
+
+Font type:                WOFF (TrueType)
+Family:                   Example Font
+WOFF Major Version:       1
+WOFF Minor Version:       0
+WOFF Metadata:            0 entries
+WOFF Private Data:        0 bytes
+Original Font Flavor:     TrueType
+----
+====
+
+=== WOFF2 validation
+
+Fontisan validates WOFF2 fonts according to the specification, checking:
+
+* Required table presence and order
+* Table transformation flags (glyf, loca transformations)
+* Checksum validation for transformed tables
+* Compression format validation
+
+.Validation example
+[example]
+====
+[source,shell]
+----
+$ fontisan validate font.woff2 -p web
+
+CHECK_ID                     | STATUS | SEVERITY
+--------------------------------------------------------------
+woff2_required_tables        | PASS   | error
+woff2_table_transformations  | PASS   | error
+woff2_checksum_validation    | PASS   | error
+----
+====
+
+=== Convert fonts to WOFF/WOFF2
+
+Convert TTF/OTF fonts to web-optimized formats.
+
+[source,shell]
+----
+$ fontisan convert INPUT.ttf --to woff --output output.woff
+$ fontisan convert INPUT.ttf --to woff2 --output output.woff2
+----
+
+=== Choosing between WOFF and WOFF2
+
+WOFF and WOFF2 use different compression algorithms, fixed by their specs.
+The format you choose **is** the choice of algorithm — there is no separate
+`--compression` flag.
+
+[options="header"]
+|====
+| Format | Algorithm | Compatibility              | Typical size
+| WOFF  | zlib   | All browsers (legacy-safe)    | baseline
+| WOFF2 | Brotli | Modern browsers only          | ~30% smaller than WOFF
+|====
+
+If you need to support old browsers that lack Brotli decoders, use WOFF:
+
+[source,shell]
+----
+$ fontisan convert INPUT.ttf --to woff --output out.woff --zlib-level 9
+----
+
+For modern-only delivery, WOFF2 is preferred:
+
+[source,shell]
+----
+$ fontisan convert INPUT.ttf --to woff2 --output out.woff2
+----
+
+Note: WOFF2 mandates Brotli, WOFF mandates zlib. The container format is the
+algorithm selector — you cannot mix and match.
+
+==== Per-format compression knobs
+
+Each container exposes only the knobs that apply to it. Options declared for
+the wrong target format raise a clear `ArgumentError` at convert time.
+
+[options="header"]
+|====
+| Format | Knob                       | Range / values | Default
+| WOFF   | `--zlib-level`             | 0–9            | 6
+| WOFF   | `--uncompressed`           | (flag)         | off
+| WOFF   | `--compression-threshold`  | bytes          | 100
+| WOFF2  | `--brotli-quality`         | 0–11           | 11
+| WOFF2  | `--[no-]transform-tables`  | (flag)         | off
+|====
+
+The same knobs are available on the Ruby API via keyword arguments:
+
+[source,ruby]
+----
+Fontisan.convert("f.ttf", to: :woff,  output: "f.woff",  zlib_level: 9)
+Fontisan.convert("f.ttf", to: :woff2, output: "f.woff2", brotli_quality: 11)
+----
+
+.Conversion with optimization
+[example]
+====
+[source,shell]
+----
+$ fontisan convert font.ttf --to woff2 --output font.woff2
+
+Converting font.ttf to WOFF2...
+  Input:  245.8 KB (TTF)
+  Output: 89.2 KB (WOFF2)
+  Ratio:  63.7% reduction
+
+Compression details:
+  Tables: 12
+  Brotli compression: Applied
+  Transformed tables: glyf, loca
+----
+====

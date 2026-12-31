@@ -1,0 +1,6 @@
+= Spec fixtures
+
+`kern-test.ttf` is the small synthetic test font from
+https://github.com/fontist/fontisan-rs (`crates/fontisan/tests/subset_fixtures`,
+see its README.adoc). It gives the specs a committed, corpus-independent font
+for tier parity checks.

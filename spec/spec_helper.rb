@@ -18,15 +18,17 @@ module FaceSpecHelpers
     Fontisan::Engine.reset!
   end
 
-  # A real corpus font when one is available (FONTISAN_CORPUS_DIR or the
-  # fontisan checkout's corpus/), else nil.
+  # A font for the tier parity checks: a corpus font when one is available
+  # (FONTISAN_CORPUS_FONT / FONTISAN_CORPUS_DIR), else the committed synthetic
+  # test font.
   def corpus_font
     candidates = [
       ENV["FONTISAN_CORPUS_FONT"],
       ENV["FONTISAN_CORPUS_DIR"] && File.join(ENV["FONTISAN_CORPUS_DIR"], "corpus",
                                               "fonts", "source-sans-3-regular-ttf",
                                               "SourceSans3-Regular.ttf"),
-      File.expand_path("../../corpus/fonts/source-sans-3-regular-ttf/SourceSans3-Regular.ttf", __dir__)
+      File.expand_path("../../corpus/fonts/source-sans-3-regular-ttf/SourceSans3-Regular.ttf", __dir__),
+      File.expand_path("fixtures/kern-test.ttf", __dir__)
     ].compact
     candidates.find { |path| File.file?(path) }
   end

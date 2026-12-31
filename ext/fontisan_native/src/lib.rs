@@ -19,7 +19,7 @@ use fontisan::json::Json;
 use fontisan::ErrorKind;
 use fontisan::read;
 use fontisan::scan::{self, RowStatus};
-use fontisan::sfnt::{self, Format, LoadingMode, Options};
+use fontisan::sfnt::{self, LoadingMode, Options};
 use fontisan::{instance, subset};
 use magnus::value::ReprValue;
 use magnus::{function, prelude::*, Error, IntoValue, RArray, RModule, Ruby, Value};

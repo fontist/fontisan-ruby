@@ -4,7 +4,7 @@
 # (both `cargo --version` and `rustc --version` must succeed) or the rb_sys gem,
 # or when rb_sys raises while configuring (a Cargo/Ruby target mismatch, a
 # cargo shim with no usable rustc), it writes a no-op Makefile, the gem installs
-# without the extension, and Fontisan::Ruby::Native.available? is false, so only the
+# without the extension, and Fontisan::Native.available? is false, so only the
 # :ruby tier serves. Set FONTISAN_NATIVE_REQUIRED=1 to turn that degradation
 # into a failure.
 #
@@ -30,11 +30,11 @@ def missing_rust_tool
 end
 
 def skip_native(reason)
-  abort "fontisan-ruby: cannot build the native extension: #{reason}" if ENV["FONTISAN_NATIVE_REQUIRED"] == "1"
+  abort "fontisan: cannot build the native extension: #{reason}" if ENV["FONTISAN_NATIVE_REQUIRED"] == "1"
 
   # rb_sys may have written (part of) its Makefile before raising.
   FileUtils.rm_f(["Makefile", RB_SYS_MAKEFILE])
-  warn "fontisan-ruby: skipping the native extension (#{reason}); the :ruby engine tier serves."
+  warn "fontisan: skipping the native extension (#{reason}); the :ruby engine tier serves."
   File.write("Makefile", <<~MAKEFILE)
     all:
     install:
@@ -50,7 +50,7 @@ def wrap_rust_makefile
   return if ENV["FONTISAN_NATIVE_REQUIRED"] == "1"
 
   File.rename("Makefile", RB_SYS_MAKEFILE)
-  warning = %(echo "fontisan-ruby: the native extension did not build; the :ruby engine tier serves.")
+  warning = %(echo "fontisan: the native extension did not build; the :ruby engine tier serves.")
   targets = %w[all install clean distclean].map do |target|
     "#{target}:\n\t$(MAKE) -f #{RB_SYS_MAKEFILE} #{target} || #{warning}\n"
   end
@@ -62,7 +62,7 @@ if (missing = missing_rust_tool)
 else
   begin
     require "rb_sys/mkmf"
-    create_rust_makefile("fontisan/ruby/native/fontisan_native") do |r|
+    create_rust_makefile("fontisan/native/fontisan_native") do |r|
       # rb-sys uses Ruby's `CC` as the Rust linker. mswin Ruby 4.1 builds
       # with clang-cl, whose driver does not accept the MSVC linker flags
       # rustc passes directly (`/NOLOGO`, `/DEF:...`) unless they follow

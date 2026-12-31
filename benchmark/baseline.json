@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "reference_commit": "d6bc12ad648e7a3fcca58fb3d2d0139091135c87",
+  "note": "fontisan main at d6bc12a (Phase 0), the first commit with Fontisan::Reference, so every bench op can run on it. The weekly gate compares head with this commit in one job and fails on an op the commit cannot run (NO-BASE). Move it deliberately in a reviewed change."
+}

@@ -1,0 +1,2549 @@
+{
+  "audit": {
+    "default": {
+      "ok": [
+        {
+          "axes": [
+            {
+              "default_value_raw": 26214400,
+              "max_value_raw": 58982400,
+              "min_value_raw": 6553600,
+              "name_id": 256,
+              "tag": "wght"
+            },
+            {
+              "default_value_raw": 6553600,
+              "max_value_raw": 6553600,
+              "min_value_raw": 4096000,
+              "name_id": 257,
+              "tag": "wdth"
+            }
+          ],
+          "bold": false,
+          "cmap_subtables": [
+            4,
+            12
+          ],
+          "family_name": "Noto Sans",
+          "features": [
+            "aalt",
+            "c2sc",
+            "case",
+            "ccmp",
+            "dnom",
+            "frac",
+            "kern",
+            "liga",
+            "lnum",
+            "locl",
+            "mark",
+            "mkmk",
+            "numr",
+            "onum",
+            "ordn",
+            "pnum",
+            "rtlm",
+            "salt",
+            "sinf",
+            "smcp",
+            "ss03",
+            "ss04",
+            "ss06",
+            "ss07",
+            "subs",
+            "sups",
+            "tnum",
+            "zero"
+          ],
+          "font_revision_raw": 132055,
+          "full_name": "Noto Sans Regular",
+          "is_variable": true,
+          "italic": false,
+          "num_fonts_in_source": 1,
+          "opentype_scripts": [
+            "DFLT",
+            "cyrl",
+            "grek",
+            "latn"
+          ],
+          "panose": "2 11 5 2 4 5 4 2 2 4",
+          "postscript_name": "NotoSans-Regular",
+          "source_file": "NotoSans[wdth,wght].ttf",
+          "source_format": "ttf",
+          "source_sha256": "511cc04b442ffcc3b24d65c2cc780bdffaf482b20ba0aebdc8f27b37017ff0f5",
+          "subfamily_name": "Regular",
+          "total_codepoints": 2965,
+          "total_glyphs": 3884,
+          "version": "Version 2.015",
+          "weight_class": 400,
+          "width_class": 5
+        }
+      ]
+    },
+    "fontspector": {
+      "ok": [
+        {
+          "axes": [
+            {
+              "default_value_raw": 26214400,
+              "max_value_raw": 58982400,
+              "min_value_raw": 6553600,
+              "name_id": 256,
+              "tag": "wght"
+            },
+            {
+              "default_value_raw": 6553600,
+              "max_value_raw": 6553600,
+              "min_value_raw": 4096000,
+              "name_id": 257,
+              "tag": "wdth"
+            }
+          ],
+          "bold": false,
+          "cmap_subtables": [
+            4,
+            12
+          ],
+          "family_name": "Noto Sans",
+          "features": [
+            "aalt",
+            "c2sc",
+            "case",
+            "ccmp",
+            "dnom",
+            "frac",
+            "kern",
+            "liga",
+            "lnum",
+            "locl",
+            "mark",
+            "mkmk",
+            "numr",
+            "onum",
+            "ordn",
+            "pnum",
+            "rtlm",
+            "salt",
+            "sinf",
+            "smcp",
+            "ss03",
+            "ss04",
+            "ss06",
+            "ss07",
+            "subs",
+            "sups",
+            "tnum",
+            "zero"
+          ],
+          "font_revision_raw": 132055,
+          "full_name": "Noto Sans Regular",
+          "is_variable": true,
+          "italic": false,
+          "num_fonts_in_source": 1,
+          "opentype_scripts": [
+            "DFLT",
+            "cyrl",
+            "grek",
+            "latn"
+          ],
+          "panose": "2 11 5 2 4 5 4 2 2 4",
+          "postscript_name": "NotoSans-Regular",
+          "source_file": "NotoSans[wdth,wght].ttf",
+          "source_format": "ttf",
+          "source_sha256": "511cc04b442ffcc3b24d65c2cc780bdffaf482b20ba0aebdc8f27b37017ff0f5",
+          "subfamily_name": "Regular",
+          "total_codepoints": 2965,
+          "total_glyphs": 3884,
+          "validation_issues": [
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.297.platform",
+              "message": "Please remove name ID 297 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.298.platform",
+              "message": "Please remove name ID 298 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.299.platform",
+              "message": "Please remove name ID 299 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.300.platform",
+              "message": "Please remove name ID 300 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.301.platform",
+              "message": "Please remove name ID 301 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.302.platform",
+              "message": "Please remove name ID 302 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.303.platform",
+              "message": "Please remove name ID 303 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.304.platform",
+              "message": "Please remove name ID 304 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.305.platform",
+              "message": "Please remove name ID 305 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.306.platform",
+              "message": "Please remove name ID 306 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.307.platform",
+              "message": "Please remove name ID 307 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.308.platform",
+              "message": "Please remove name ID 308 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.309.platform",
+              "message": "Please remove name ID 309 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.310.platform",
+              "message": "Please remove name ID 310 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.311.platform",
+              "message": "Please remove name ID 311 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.312.platform",
+              "message": "Please remove name ID 312 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.313.platform",
+              "message": "Please remove name ID 313 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "no_mac_entries",
+              "location": "name.nameID.314.platform",
+              "message": "Please remove name ID 314 (Macintosh platform=1 name record)",
+              "severity": "error"
+            },
+            {
+              "category": "soft_hyphen",
+              "location": "cmap.U+00AD",
+              "message": "This font has a 'Soft Hyphen' character. The 'Soft Hyphen' character is used to mark a hyphenation possibility within a word, but it is recommended to not include it in the font at all, because discretionary hyphenation should be handled at the level of the shaping engine, not the font.",
+              "severity": "warning"
+            },
+            {
+              "category": "required_tables",
+              "location": "tables",
+              "message": "This font contains the following optional tables:\n\n    prep\n    GPOS\n    GSUB\n    gasp",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1033/0",
+              "message": "Name table record 3/1/1033/0 has repeated characters `/`:\n`Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1033/11",
+              "message": "Name table record 3/1/1033/11 has repeated characters `/`:\n`http://www.google.com/get/noto/`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1033/12",
+              "message": "Name table record 3/1/1033/12 has repeated characters `/`:\n`http://www.monotype.com/studio`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1033/13",
+              "message": "Name table record 3/1/1033/13 has repeated characters `/`:\n`This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1033/14",
+              "message": "Name table record 3/1/1033/14 has repeated characters `/`:\n`https://openfontlicense.org`",
+              "severity": "info"
+            },
+            {
+              "category": "opentype/fsselection_wws",
+              "location": "OS/2.fsSelection",
+              "message": "OS/2 fsSelection WWS bit is not set, and the font does not have name IDs 21/22 (WWS Family/Subfamily). If the font's naming is WWS-conformant, the WWS bit should be set.",
+              "severity": "warning"
+            },
+            {
+              "category": "opentype/GDEF_mark_chars",
+              "location": "GDEF.glyphClassDef",
+              "message": "The following mark characters should be in the GDEF mark glyph class:\n\n* U+031A (uni031A)\n* U+1ACC (uni1ACC)\n* U+1ACD (uni1ACD)\n* U+1ACE (uni1ACE)",
+              "severity": "warning"
+            },
+            {
+              "category": "googlefonts/gasp",
+              "location": "gasp",
+              "message": "These are the ppm ranges declared on the gasp table:\n\n| PPM <= 65535 | - Use grid-fitting                                    |\n|              | \t- Use grayscale rendering                            |\n|              | \t- Use gridfitting with ClearType symmetric smoothing |\n|              | \t- Use smoothing along multiple axes with ClearType®  |\n|--------------|-------------------------------------------------------|\n",
+              "severity": "info"
+            },
+            {
+              "category": "googlefonts/old_ttfautohint",
+              "location": "name.nameID.5",
+              "message": "Could not detect which version of ttfautohint was used in this font. It is typically specified as a comment in the font version entries of the 'name' table. Such font version strings are currently: Version 2.015",
+              "severity": "info"
+            },
+            {
+              "category": "valid_glyphnames",
+              "location": "post",
+              "message": "The following glyph names are too long: \"kavykawithkavykaaboveinvertedlow\"",
+              "severity": "warning"
+            },
+            {
+              "category": "base_has_width",
+              "location": "cmap",
+              "message": "U+2060 WORD JOINER has non-zero advance width: 600",
+              "severity": "warning"
+            },
+            {
+              "category": "alt_caron",
+              "location": "glyf",
+              "message": "Lcaron is decomposed and therefore could not be checked. Please check manually.",
+              "severity": "warning"
+            },
+            {
+              "category": "alt_caron",
+              "location": "glyf",
+              "message": "dcaron is decomposed and therefore could not be checked. Please check manually.",
+              "severity": "warning"
+            },
+            {
+              "category": "alt_caron",
+              "location": "glyf",
+              "message": "lcaron is decomposed and therefore could not be checked. Please check manually.",
+              "severity": "warning"
+            },
+            {
+              "category": "alt_caron",
+              "location": "glyf",
+              "message": "tcaron is decomposed and therefore could not be checked. Please check manually.",
+              "severity": "warning"
+            },
+            {
+              "category": "contour_count",
+              "location": "outlines",
+              "message": "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are\n     inferred from the typical amounts of contours observed in a\n     large collection of reference font families. The divergences\n     listed below may simply indicate a significantly different\n     design on some of your glyphs. On the other hand, some of these\n     may flag actual bugs in the font such as glyphs mapped to an\n     incorrect codepoint. Please consider reviewing the design and\n     codepoint assignment of these to make sure they are correct.\n\n\n    The following glyphs do not have the recommended number of contours:\n* uni0224 (U+0224): found 2, expected one of: [1]\n* uni1D84 (U+1D84): found 2, expected one of: [1, 4]\n* uni202D (U+202D): found 1, expected one of: [0, 2, 8]\n* uni202E (U+202E): found 1, expected one of: [0, 2, 8]\n* uni206A (U+206A): found 1, expected one of: [0]\n* uni206B (U+206B): found 2, expected one of: [0]\n* uni206C (U+206C): found 1, expected one of: [0]\n* uni206D (U+206D): found 1, expected one of: [0]\n* uni206E (U+206E): found 2, expected one of: [0]\n* uni206F (U+206F): found 1, expected one of: [0]\n* uni051F (U+051F): found 4, expected one of: [1, 2, 3]\n* uniA734 (U+A734): found 4, expected one of: [3]\n* uniA73A (U+A73A): found 2, expected one of: [3]\n* uniA74C (U+A74C): found 4, expected one of: [3]\n* Rumrotunda (U+A75C): found 2, expected one of: [1, 3]\n* uniA76C (U+A76C): found 3, expected one of: [1, 2]\n* uniA7A0 (U+A7A0): found 1, expected one of: [2, 3]\n* uniA7A2 (U+A7A2): found 3, expected one of: [2, 4]\n* uniA737 (U+A737): found 3, expected one of: [2]\n* uniA75D (U+A75D): found 2, expected one of: [1, 3]\n* uniA76D (U+A76D): found 3, expected one of: [1, 2]\n* uniA778 (U+A778): found 2, expected one of: [1, 3]\n* uni052B (U+052B): found 6, expected one of: [3, 4, 5]\n* uni0373 (U+0373): found 3, expected one of: [1]\n* uni212D (U+212D): found 1, expected one of: [2]\n* bflourish (U+A797): found 1, expected one of: [2, 3]\n* uni2E3B (U+2E3B): found 3, expected one of: [1]\n* uni2E3A (U+2E3A): found 2, expected one of: [1]\n* uni2125 (U+2125): found 2, expected one of: [1]\n* uniA712 (U+A712): found 1, expected one of: [2]\n* uniA713 (U+A713): found 1, expected one of: [2]\n* uniA714 (U+A714): found 1, expected one of: [2]\n* uniA715 (U+A715): found 1, expected one of: [2]\n* uniA716 (U+A716): found 1, expected one of: [2]\n* uni034F (U+034F): found 24, expected one of: [0]\n* uni1DCB (U+1DCB): found 2, expected one of: [1]\n* uni1DCC (U+1DCC): found 2, expected one of: [1]\n* uni03FC (U+03FC): found 3, expected one of: [2]\n* uni1FB2.sc (unencoded): found 3, expected one of: [2, 4]\n* uni1FB4.sc (unencoded): found 3, expected one of: [2, 4]\n* uni1F80.sc (unencoded): found 3, expected one of: [2, 4]\n* uni1F81.sc (unencoded): found 3, expected one of: [2, 4]\n* uni1F82.sc (unencoded): found 3, expected one of: [2, 5]\n* uni1F83.sc (unencoded): found 3, expected one of: [2, 5]\n* uni1F84.sc (unencoded): found 3, expected one of: [2, 5]\n* uni1F85.sc (unencoded): found 3, expected one of: [2, 5]\n* uni1F86.sc (unencoded): found 3, expected one of: [2, 5]\n* uni1F87.sc (unencoded): found 3, expected one of: [2, 5]\n* uni1FB7.sc (unencoded): found 3, expected one of: [2, 4]\n* uni1FC2.sc (unencoded): found 2, expected one of: [1, 3]\n* uni1FC4.sc (unencoded): found 2, expected one of: [1, 3]\n* uni1F90.sc (unencoded): found 2, expected one of: [1, 3]\n* uni1F91.sc (unencoded): found 2, expected one of: [1, 3]\n* uni1F92.sc (unencoded): found 2, expected one of: [1, 4]\n* uni1F93.sc (unencoded): found 2, expected one of: [1, 4]\n* uni1F94.sc (unencoded): found 2, expected one of: [1, 4]\n* uni1F95.sc (unencoded): found 2, expected one of: [1, 4]\n* uni1F96.sc (unencoded): found 2, expected one of: [1, 4]\n* uni1F97.sc (unencoded): found 2, expected one of: [1, 4]\n* uni1FC7.sc (unencoded): found 2, expected one of: [1, 3]\n* uni1FD2.sc (unencoded): found 3, expected one of: [1, 4]\n* uni1FD3.sc (unencoded): found 3, expected one of: [1, 4]\n* uni1FD7.sc (unencoded): found 3, expected one of: [1, 4]\n* uni1FE2.sc (unencoded): found 3, expected one of: [1, 4, 7]\n* uni1FE3.sc (unencoded): found 3, expected one of: [1, 4, 7]\n* uni1FE7.sc (unencoded): found 3, expected one of: [1, 4, 7]\n* uni1FF2.sc (unencoded): found 2, expected one of: [1, 3]\n* uni1FF4.sc (unencoded): found 2, expected one of: [1, 3]\n* uni1FA0.sc (unencoded): found 2, expected one of: [1, 3]\n* uni1FA1.sc (unencoded): found 2, expected one of: [1, 3]\n* uni1FA2.sc (unencoded): found 2, expected one of: [1, 4]\n* uni1FA3.sc (unencoded): found 2, expected one of: [1, 4]\n* uni1FA4.sc (unencoded): found 2, expected one of: [1, 4]\n* uni1FA5.sc (unencoded): found 2, expected one of: [1, 4]\n* uni1FA6.sc (unencoded): found 2, expected one of: [1, 4]\n* uni1FA7.sc (unencoded): found 2, expected one of: [1, 4]\n* uni1FF7.sc (unencoded): found 2, expected one of: [1, 3]\n* uni1D60 (U+1D60): found 3, expected one of: [1, 2]\n* uni1DF04 (U+1DF04): found 3, expected one of: [2]\n* uni1DF08 (U+1DF08): found 2, expected one of: [1]\n* uni1DF0D (U+1DF0D): found 3, expected one of: [1, 2]\n* uni1DF12 (U+1DF12): found 3, expected one of: [4, 6]\n* uni1DF17 (U+1DF17): found 3, expected one of: [2, 4, 5]\n* u1DF19 (U+1DF19): found 3, expected one of: [4, 5]",
+              "severity": "warning"
+            },
+            {
+              "category": "googlefonts/STAT/axis_order",
+              "location": "STAT",
+              "message": "None of the fonts lack a STAT table.\n\n\tAnd these are the most common STAT axis orderings:\n\twght-wdth-ital: 1",
+              "severity": "info"
+            },
+            {
+              "category": "googlefonts/meta/script_lang_tags",
+              "location": "meta",
+              "message": "This font file does not have a 'meta' table.",
+              "severity": "warning"
+            },
+            {
+              "category": "outline_direction",
+              "location": "outlines",
+              "message": "The following glyphs have a counter-clockwise outer contour:\n\n* uniA7D3 (U+A7D3) has a counter-clockwise outer contour",
+              "severity": "warning"
+            },
+            {
+              "category": "overlapping_path_segments",
+              "location": "outlines",
+              "message": "The following glyphs have overlapping path segments:\n\n* uniA729 (U+A729): Line(Line { p0: (335.0, 467.0), p1: (335.0, 537.0) }) has the same coordinates as a previous segment.\n* Elsoftcy (U+A664): Line(Line { p0: (601.0, 0.0), p1: (511.0, 0.0) }) has the same coordinates as a previous segment.\n* elsoftcy (U+A665): Line(Line { p0: (502.0, 0.0), p1: (414.0, 0.0) }) has the same coordinates as a previous segment.\n* uni2E3B (U+2E3B): Line(Line { p0: (1880.0, 307.0), p1: (1880.0, 229.0) }) has the same coordinates as a previous segment.\n* uni2E3B (U+2E3B): Line(Line { p0: (960.0, 307.0), p1: (960.0, 229.0) }) has the same coordinates as a previous segment.\n* uni2E3A (U+2E3A): Line(Line { p0: (960.0, 307.0), p1: (960.0, 229.0) }) has the same coordinates as a previous segment.\n* uni1DF11 (U+1DF11): Line(Line { p0: (173.0, 0.0), p1: (85.0, 0.0) }) has the same coordinates as a previous segment.",
+              "severity": "warning"
+            },
+            {
+              "category": "missing_small_caps_glyphs",
+              "location": "GSUB.features",
+              "message": "The following letters did not take part in smcp substitutions:\n\n* uni00B5\n* kgreenlandic\n* napostrophe\n* longs\n* fhook\n* uni0430\n* uni0431\n* uni0432\n* uni0433\n* uni0434\n* uni0435\n* uni0436\n* uni0437\n* uni0438\n* uni0439\n* uni043A\n* uni043B\n* uni043C\n* uni043D\n* uni043E\n* uni043F\n* uni0440\n* uni0441\n* uni0442\n* uni0443\n* uni0444\n* uni0445\n* uni0446\n* uni0447\n* uni0448\n* uni0449\n* uni044A\n* uni044B\n* uni044C\n* uni044D\n* uni044E\n* uni044F\n* uni0451\n* uni0452\n* uni0453\n* uni0454\n* uni0455\n* uni0456\n* uni0457\n* uni0458\n* uni0459\n* uni045A\n* uni045B\n* uni045C\n* uni045E\n* uni045F\n* uni0491\n* uni2113\n* uni01F0\n* uni1E3F\n* uni1E01\n* ohorn\n* uhorn\n* uni0450\n* uni045D\n* uni0461\n* uni0463\n* uni0465\n* uni0467\n* uni0469\n* uni046B\n* uni046D\n* uni046F\n* uni0471\n* uni0473\n* uni0475\n* uni0477\n* uni0479\n* omegaroundcy\n* omegatitlocy\n* otcy\n* uni0481\n* uni048B\n* uni048D\n* uni048F\n* uni0493\n* uni0495\n* uni0497\n* uni0499\n* uni049B\n* uni049D\n* uni049F\n* uni04A1\n* uni04A3\n* uni04A5\n* uni04A7\n* uni04A9\n* uni04AB\n* uni04AD\n* uni04AF\n* uni04B1\n* uni04B3\n* uni04B5\n* uni04B7\n* uni04B9\n* uni04BB\n* uni04BD\n* uni04BF\n* uni04C2\n* uni04C4\n* uni04C6\n* uni04C8\n* uni04CA\n* uni04CC\n* uni04CE\n* uni04CF\n* uni04D1\n* uni04D3\n* uni04D5\n* uni04D7\n* uni04D9\n* uni04DB\n* uni04DD\n* uni04DF\n* uni04E1\n* uni04E3\n* uni04E5\n* uni04E7\n* uni04E9\n* uni04EB\n* uni04ED\n* uni04EF\n* uni04F1\n* uni04F3\n* uni04F5\n* uni04F7\n* uni04F9\n* uni04FB\n* uni04FD\n* uni04FF\n* uni0501\n* uni0503\n* uni0505\n* uni0507\n* uni0509\n* uni050B\n* uni050D\n* uni050F\n* uni0511\n* uni0513\n* uni1EA1\n* uni1EA3\n* uni1EA5\n* uni1EA7\n* uni1EA9\n* uni1EAB\n* uni1EAD\n* uni1EAF\n* uni1EB1\n* uni1EB3\n* uni1EB5\n* uni1EB7\n* uni1EB9\n* uni1EBB\n* uni1EBD\n* uni1EBF\n* uni1EC1\n* uni1EC3\n* uni1EC5\n* uni1EC7\n* uni1EC9\n* uni1ECB\n* uni1ECD\n* uni1ECF\n* uni1ED1\n* uni1ED3\n* uni1ED5\n* uni1ED7\n* uni1ED9\n* uni1EDB\n* uni1EDD\n* uni1EDF\n* uni1EE1\n* uni1EE3\n* uni1EE5\n* uni1EE7\n* uni1EE9\n* uni1EEB\n* uni1EED\n* uni1EEF\n* uni1EF1\n* uni1EF5\n* uni1EF7\n* uni1EF9\n* uni0180\n* uni0183\n* uni0185\n* uni0188\n* uni018C\n* uni018D\n* uni0195\n* uni0199\n* uni019A\n* uni019B\n* uni019E\n* uni01A3\n* uni01A5\n* uni01A8\n* uni01AA\n* uni01AB\n* uni01AD\n* uni01B4\n* uni01B6\n* uni01B9\n* uni01BA\n* uni01BD\n* uni01BE\n* uni01BF\n* uni01C6\n* uni01C9\n* uni01CC\n* uni01CE\n* uni01D0\n* uni01D2\n* uni01D4\n* uni01D6\n* uni01D8\n* uni01DA\n* uni01DC\n* uni01DF\n* uni01E1\n* uni01E3\n* uni01E5\n* gcaron\n* uni01E9\n* uni01EB\n* uni01ED\n* uni01EF\n* uni01F3\n* uni01F5\n* uni01F9\n* uni0201\n* uni0203\n* uni0205\n* uni0207\n* uni0209\n* uni020B\n* uni020D\n* uni020F\n* uni0211\n* uni0213\n* uni0215\n* uni0217\n* uni021D\n* uni021F\n* uni0221\n* uni0223\n* uni0225\n* uni0227\n* uni0229\n* uni022B\n* uni022D\n* uni022F\n* uni0231\n* uni0233\n* uni0234\n* uni0235\n* uni0236\n* uni0238\n* uni0239\n* uni023C\n* uni023F\n* uni0240\n* glottalstopcased\n* uni0247\n* uni0249\n* uni024B\n* uni024D\n* uni024F\n* uni0250\n* uni0251\n* uni0252\n* uni0253\n* uni0254\n* uni0255\n* uni0256\n* uni0257\n* uni0258\n* uni0259\n* uni025B\n* uni025E\n* uni025F\n* uni0260\n* uni0261\n* uni0262\n* uni0263\n* uni0264\n* uni0265\n* uni0266\n* uni0267\n* uni0268\n* uni0269\n* iotaserifed\n* uni026B\n* uni026C\n* uni026D\n* uni026E\n* uni026F\n* uni0270\n* uni0271\n* uni0272\n* uni0273\n* uni0274\n* uni0275\n* uni0276\n* uni0277\n* uni0278\n* uni0279\n* uni027A\n* uni027B\n* uni027C\n* uni027D\n* uni027E\n* uni027F\n* uni0280\n* uni0281\n* uni0282\n* uni0283\n* uni0284\n* uni0285\n* uni0286\n* uni0287\n* uni0288\n* uni0289\n* uni028A\n* uni028B\n* uni028C\n* uni028D\n* uni028E\n* uni028F\n* uni0290\n* uni0291\n* uni0292\n* uni0293\n* uni0296\n* uni0297\n* uni0298\n* uni0299\n* uni029A\n* uni029B\n* uni029C\n* uni029D\n* uni029E\n* uni029F\n* uni02A0\n* uni02A1\n* uni02A2\n* uni02A3\n* uni02A4\n* uni02A5\n* uni02A6\n* uni02A7\n* uni02A8\n* uni02A9\n* uni02AA\n* uni02AB\n* uni02AC\n* uni02AD\n* uni02AE\n* uni02AF\n* uni051B\n* uni051D\n* uni1D00\n* uni1D01\n* aeturned\n* Bbarredsmall\n* uni1D04\n* uni1D05\n* Ethsmall\n* uni1D07\n* eturnedopen\n* iturned\n* uni1D0A\n* uni1D0B\n* Lstrokesmall\n* uni1D0D\n* Nreversedsmall\n* uni1D0F\n* Oopensmall\n* osideways\n* osidewaysopen\n* oslashsideways\n* oeturned\n* uni1D15\n* otophalf\n* obottomhalf\n* uni1D18\n* Rreversedsmall\n* Rturnedsmall\n* uni1D1B\n* uni1D1C\n* usideways\n* udieresissideways\n* msidewaysturned\n* uni1D20\n* uni1D21\n* uni1D22\n* Ezhsmall\n* spirantvoicedlaryngeal\n* uni1D25\n* uni1D2B\n* uni1D6B\n* uni1D6C\n* uni1D6D\n* uni1D6E\n* uni1D6F\n* uni1D70\n* uni1D71\n* uni1D72\n* uni1D73\n* uni1D74\n* uni1D75\n* uni1D76\n* uni1D77\n* uni1D79\n* uni1D7A\n* iotaserifedstroke\n* uni1D7C\n* uni1D7D\n* uni1D7E\n* uni1D7F\n* uni1D80\n* uni1D81\n* uni1D82\n* uni1D83\n* uni1D84\n* uni1D85\n* uni1D86\n* uni1D87\n* uni1D88\n* uni1D89\n* uni1D8A\n* uni1D8B\n* uni1D8C\n* uni1D8D\n* uni1D8E\n* uni1D8F\n* uni1D90\n* uni1D91\n* uni1D92\n* uni1D93\n* uni1D94\n* uni1D95\n* uni1D96\n* uni1D97\n* uni1D98\n* uni1D99\n* uni1D9A\n* uni1E03\n* uni1E05\n* uni1E07\n* uni1E09\n* uni1E0B\n* uni1E0D\n* uni1E0F\n* uni1E11\n* uni1E13\n* uni1E15\n* uni1E17\n* uni1E19\n* uni1E1B\n* uni1E1D\n* uni1E1F\n* uni1E21\n* uni1E23\n* uni1E25\n* uni1E27\n* uni1E29\n* uni1E2B\n* uni1E2D\n* uni1E2F\n* uni1E31\n* uni1E33\n* uni1E35\n* uni1E37\n* uni1E39\n* uni1E3B\n* uni1E3D\n* uni1E41\n* uni1E43\n* uni1E45\n* uni1E47\n* uni1E49\n* uni1E4B\n* uni1E4D\n* uni1E4F\n* uni1E51\n* uni1E53\n* uni1E55\n* uni1E57\n* uni1E59\n* uni1E5B\n* uni1E5D\n* uni1E5F\n* uni1E61\n* uni1E63\n* uni1E65\n* uni1E67\n* uni1E69\n* uni1E6B\n* uni1E6D\n* uni1E6F\n* uni1E71\n* uni1E73\n* uni1E75\n* uni1E77\n* uni1E79\n* uni1E7B\n* uni1E7D\n* uni1E7F\n* uni1E87\n* uni1E89\n* uni1E8B\n* uni1E8D\n* uni1E8F\n* uni1E91\n* uni1E93\n* uni1E95\n* uni1E96\n* uni1E97\n* uni1E98\n* uni1E99\n* uni1E9A\n* uni1E9B\n* uni214E\n* uni2184\n* uni2C61\n* uni2C65\n* uni2C66\n* uni2C68\n* uni2C6A\n* uni2C6C\n* uni2C71\n* uni2C73\n* uni2C74\n* uni2C76\n* uni2C77\n* uniA78C\n* uni0515\n* uni0517\n* uni0519\n* uni051F\n* uni0521\n* uni0523\n* uni0525\n* uni0527\n* f_f\n* fi\n* fl\n* f_f_i\n* f_f_l\n* uniA7AF\n* uni2C7B\n* uni1E9F\n* uni2C78\n* uni025C\n* uni025D\n* uni01DD\n* uni025A\n* dotlessi\n* uni1EFB\n* longs_t\n* uni1E9C\n* uni1E9D\n* uni2C7A\n* s_t\n* uni2C79\n* uniA723\n* uniA725\n* uniA727\n* uniA729\n* uniA72B\n* uniA72D\n* uniA72F\n* uniA730\n* uniA731\n* uniA733\n* uniA735\n* uniA737\n* uniA739\n* uniA73B\n* uniA73D\n* uniA73F\n* uniA741\n* uniA743\n* uniA745\n* uniA747\n* uniA749\n* uniA74B\n* uniA74D\n* uniA74F\n* uniA751\n* uniA753\n* uniA755\n* uniA757\n* uniA759\n* uniA75B\n* uniA75D\n* uniA75F\n* uniA761\n* uniA765\n* uniA767\n* uniA769\n* uniA76B\n* uniA76D\n* _con\n* uniA771\n* uniA772\n* uniA773\n* uniA774\n* uniA775\n* uniA776\n* uniA777\n* uniA778\n* uniA77A\n* uniA77C\n* uniA77F\n* uniA781\n* uniA783\n* uniA785\n* uniA787\n* uniA78E\n* uniA791\n* uniA793\n* uniA7A1\n* uniA7A3\n* uniA7A5\n* uniA7A7\n* uniA7A9\n* uniA7B5\n* uniA7B7\n* uniA7FA\n* sakhayat\n* iotifiede\n* uniAB62\n* uniAB63\n* uniAB64\n* uni1EFD\n* uni1EFF\n* uniA641\n* uniA643\n* dzereversedcy\n* uniA647\n* uniA649\n* ukmonographcy\n* omegabroadcy\n* yerneutralcy\n* yerubackyercy\n* yatiotifiedcy\n* yureversedcy\n* uniA657\n* yusclosedlittlecy\n* yusblendedcy\n* yusiotifiedclosedlittlecy\n* uniA65F\n* tsereversedcy\n* desoftcy\n* elsoftcy\n* emsoftcy\n* omonocularcy\n* obinocularcy\n* odoublemonocularcy\n* uniA681\n* uniA683\n* uniA685\n* uniA687\n* uniA689\n* uniA68B\n* uniA68D\n* uniA68F\n* uniA691\n* uniA693\n* uniA695\n* uniA697\n* odoublecy\n* ocrossedcy\n* uni0529\n* uni052B\n* uni052D\n* uni052F\n* uni0371\n* uni0373\n* uni0377\n* uniA763\n* uni2146\n* uni2147\n* uni2148\n* uni2149\n* uni213D\n* uni213C\n* uni210E\n* uni210F\n* uni212F\n* uni2134\n* uni210A\n* cpalatalhook\n* hpalatalhook\n* bflourish\n* fstroke\n* aevolapuk\n* oevolapuk\n* uevolapuk\n* uniAB30\n* uniAB31\n* uniAB32\n* uniAB33\n* uniAB34\n* uniAB35\n* uniAB36\n* uniAB37\n* uniAB38\n* uniAB39\n* uniAB3A\n* uniAB3B\n* uniAB3C\n* uniAB3D\n* uniAB3E\n* uniAB3F\n* uniAB40\n* uniAB41\n* uniAB42\n* uniAB43\n* uniAB44\n* uniAB45\n* uniAB46\n* uniAB47\n* uniAB48\n* uniAB49\n* uniAB4A\n* uniAB4B\n* uniAB4C\n* uniAB4D\n* uniAB4E\n* uniAB4F\n* uniAB50\n* uniAB51\n* uniAB52\n* uniAB53\n* uniAB54\n* uniAB55\n* uniAB56\n* uniAB57\n* uniAB58\n* uniAB59\n* uniAB5A\n* uni2139\n* uniA7B9\n* uniA7BB\n* uniA7BD\n* uniA7BF\n* uniA7C3\n* dzdigraphretroflexhook\n* tsdigraphretroflexhook\n* uni1C80\n* uni1C81\n* uni1C82\n* uni1C83\n* uni1C84\n* uni1C85\n* uni1C86\n* uni1C87\n* uni1C88\n* dmiddlestroke\n* smiddlestroke\n* halfhturned\n* uniAB68\n* uni1D26\n* uni1D27\n* uniAB65\n* uni1D28\n* uni1D2A\n* uni1D29\n* uni037B\n* uni037C\n* uni037D\n* uni03D9\n* uni03DB\n* uni03DD\n* uni03DF\n* uni03E1\n* uni03D0\n* uni03D1\n* uni03D5\n* uni03D6\n* uni03F0\n* uni03F1\n* uni03F2\n* uni03F3\n* uni03F5\n* uni03F8\n* uni03FB\n* uni03FC\n* uni1FBE\n* uni1DF0E\n* uniA7C1\n* uniA7D1\n* uniA7D3\n* uniA7D5\n* uniA7D7\n* uniA7D9\n* uni1DF00\n* uni1DF01\n* uni1DF02\n* uni1DF03\n* uni1DF04\n* uni1DF05\n* uni1DF06\n* uni1DF07\n* uni1DF08\n* uni1DF09\n* uni1DF0B\n* uni1DF0C\n* uni1DF0D\n* uni1DF0F\n* uni1DF10\n* uni1DF11\n* uni1DF12\n* uni1DF13\n* uni1DF14\n* uni1DF15\n* uni1DF16\n* uni1DF17\n* uni1DF18\n* u1DF19\n* uni1DF1A\n* uni1DF1B\n* uni1DF1C\n* u1DF1D\n* u1DF1E",
+              "severity": "error"
+            },
+            {
+              "category": "missing_small_caps_glyphs",
+              "location": "GSUB.features",
+              "message": "The following letters did not take part in c2sc substitutions:\n\n* Cdotaccent\n* Gdotaccent\n* uni0401\n* uni0402\n* uni0403\n* uni0404\n* uni0405\n* uni0406\n* uni0407\n* uni0408\n* uni0409\n* uni040A\n* uni040B\n* uni040C\n* uni040E\n* uni040F\n* uni0410\n* uni0411\n* uni0412\n* uni0413\n* uni0414\n* uni0415\n* uni0416\n* uni0417\n* uni0418\n* uni0419\n* uni041A\n* uni041B\n* uni041C\n* uni041D\n* uni041E\n* uni041F\n* uni0420\n* uni0421\n* uni0422\n* uni0423\n* uni0424\n* uni0425\n* uni0426\n* uni0427\n* uni0428\n* uni0429\n* uni042A\n* uni042B\n* uni042C\n* uni042D\n* uni042E\n* uni042F\n* uni0490\n* uni2126\n* uni1E3E\n* uni1E00\n* Ohorn\n* Uhorn\n* uni0400\n* uni040D\n* uni0460\n* uni0462\n* uni0464\n* uni0466\n* uni0468\n* uni046A\n* uni046C\n* uni046E\n* uni0470\n* uni0472\n* uni0474\n* uni0476\n* uni0478\n* Omegaroundcy\n* Omegatitlocy\n* Otcy\n* uni0480\n* uni048A\n* uni048C\n* uni048E\n* uni0492\n* uni0494\n* uni0496\n* uni0498\n* uni049A\n* uni049C\n* uni049E\n* uni04A0\n* uni04A2\n* uni04A4\n* uni04A6\n* uni04A8\n* uni04AA\n* uni04AC\n* uni04AE\n* uni04B0\n* uni04B2\n* uni04B4\n* uni04B6\n* uni04B8\n* uni04BA\n* uni04BC\n* uni04BE\n* uni04C0\n* uni04C1\n* uni04C3\n* uni04C5\n* uni04C7\n* uni04C9\n* uni04CB\n* uni04CD\n* uni04D0\n* uni04D2\n* uni04D4\n* uni04D6\n* uni04D8\n* uni04DA\n* uni04DC\n* uni04DE\n* uni04E0\n* uni04E2\n* uni04E4\n* uni04E6\n* uni04E8\n* uni04EA\n* uni04EC\n* uni04EE\n* uni04F0\n* uni04F2\n* uni04F4\n* uni04F6\n* uni04F8\n* uni04FA\n* uni04FC\n* uni04FE\n* uni0500\n* uni0502\n* uni0504\n* uni0506\n* uni0508\n* uni050A\n* uni050C\n* uni050E\n* uni0510\n* uni0512\n* uni1EA0\n* uni1EA2\n* uni1EA4\n* uni1EA6\n* uni1EA8\n* uni1EAA\n* uni1EAC\n* uni1EAE\n* uni1EB0\n* uni1EB2\n* uni1EB4\n* uni1EB6\n* uni1EB8\n* uni1EBA\n* uni1EBC\n* uni1EBE\n* uni1EC0\n* uni1EC2\n* uni1EC4\n* uni1EC6\n* uni1EC8\n* uni1ECA\n* uni1ECC\n* uni1ECE\n* uni1ED0\n* uni1ED2\n* uni1ED4\n* uni1ED6\n* uni1ED8\n* uni1EDA\n* uni1EDC\n* uni1EDE\n* uni1EE0\n* uni1EE2\n* uni1EE4\n* uni1EE6\n* uni1EE8\n* uni1EEA\n* uni1EEC\n* uni1EEE\n* uni1EF0\n* uni1EF4\n* uni1EF6\n* uni1EF8\n* uni0181\n* uni0182\n* uni0184\n* uni0186\n* uni0187\n* uni0189\n* uni018A\n* uni018B\n* uni018E\n* uni018F\n* uni0190\n* uni0191\n* uni0193\n* uni0194\n* uni0196\n* uni0197\n* uni0198\n* uni019C\n* uni019D\n* uni019F\n* uni01A2\n* uni01A4\n* uni01A6\n* uni01A7\n* uni01A9\n* uni01AC\n* uni01AE\n* uni01B1\n* uni01B2\n* uni01B3\n* uni01B5\n* uni01B7\n* uni01B8\n* uni01BC\n* uni01C4\n* uni01C7\n* uni01CA\n* uni01CD\n* uni01CF\n* uni01D1\n* uni01D3\n* uni01D5\n* uni01D7\n* uni01D9\n* uni01DB\n* uni01DE\n* uni01E0\n* uni01E2\n* uni01E4\n* Gcaron\n* uni01E8\n* uni01EA\n* uni01EC\n* uni01EE\n* uni01F1\n* uni01F4\n* uni01F6\n* uni01F7\n* uni01F8\n* uni0200\n* uni0202\n* uni0204\n* uni0206\n* uni0208\n* uni020A\n* uni020C\n* uni020E\n* uni0210\n* uni0212\n* uni0214\n* uni0216\n* uni021C\n* uni021E\n* uni0220\n* uni0222\n* uni0224\n* uni0226\n* uni0228\n* uni022A\n* uni022C\n* uni022E\n* uni0230\n* uni0232\n* uni023A\n* uni023B\n* uni023D\n* uni023E\n* Glottalstopcased\n* uni0243\n* uni0244\n* uni0245\n* uni0246\n* uni0248\n* uni024A\n* uni024C\n* uni024E\n* uni051A\n* uni051C\n* uni1E02\n* uni1E04\n* uni1E06\n* uni1E08\n* uni1E0A\n* uni1E0C\n* uni1E0E\n* uni1E10\n* uni1E12\n* uni1E14\n* uni1E16\n* uni1E18\n* uni1E1A\n* uni1E1C\n* uni1E1E\n* uni1E20\n* uni1E22\n* uni1E24\n* uni1E26\n* uni1E28\n* uni1E2A\n* uni1E2C\n* uni1E2E\n* uni1E30\n* uni1E32\n* uni1E34\n* uni1E36\n* uni1E38\n* uni1E3A\n* uni1E3C\n* uni1E40\n* uni1E42\n* uni1E44\n* uni1E46\n* uni1E48\n* uni1E4A\n* uni1E4C\n* uni1E4E\n* uni1E50\n* uni1E52\n* uni1E54\n* uni1E56\n* uni1E58\n* uni1E5A\n* uni1E5C\n* uni1E5E\n* uni1E60\n* uni1E62\n* uni1E64\n* uni1E66\n* uni1E68\n* uni1E6A\n* uni1E6C\n* uni1E6E\n* uni1E70\n* uni1E72\n* uni1E74\n* uni1E76\n* uni1E78\n* uni1E7A\n* uni1E7C\n* uni1E7E\n* uni1E86\n* uni1E88\n* uni1E8A\n* uni1E8C\n* uni1E8E\n* uni1E90\n* uni1E92\n* uni1E94\n* uni2183\n* uni2C60\n* uni2C62\n* uni2C63\n* uni2C64\n* uni2C67\n* uni2C69\n* uni2C6B\n* uni2C6D\n* uni2C72\n* uni2C75\n* uniA78B\n* uni0514\n* uni0516\n* uni0518\n* uni051E\n* uni0520\n* uni0522\n* uni0524\n* uni0526\n* uni1EFA\n* uni2C6E\n* uni2C6F\n* uni1EFC\n* uni1EFE\n* uni2C70\n* uni2C7E\n* uni2C7F\n* uniA722\n* uniA724\n* uniA726\n* uniA728\n* uniA72A\n* uniA72C\n* uniA72E\n* uniA732\n* uniA734\n* uniA736\n* uniA738\n* uniA73A\n* uniA73C\n* uniA73E\n* uniA740\n* uniA742\n* uniA744\n* uniA746\n* uniA748\n* uniA74A\n* uniA74C\n* uniA74E\n* uniA750\n* uniA752\n* uniA754\n* uniA756\n* uniA758\n* uniA75A\n* Rumrotunda\n* uniA75E\n* uniA760\n* uniA764\n* uniA766\n* uniA768\n* uniA76A\n* uniA76C\n* uniA76E\n* uniA779\n* uniA77B\n* uniA77D\n* uniA77E\n* uniA780\n* uniA782\n* uniA784\n* uniA786\n* uniA78D\n* uniA790\n* uniA792\n* uniA7A0\n* uniA7A2\n* uniA7A4\n* uniA7A6\n* uniA7A8\n* uniA7AA\n* uniA7AB\n* uniA7AC\n* uniA7AD\n* Iotaserifed\n* uniA7B0\n* uniA7B1\n* uniA7B2\n* uniA7B3\n* uniA7B4\n* uniA7B6\n* uniA640\n* uniA642\n* Dzereversedcy\n* uniA646\n* uniA648\n* Ukmonographcy\n* Omegabroadcy\n* Yerneutralcy\n* Yerubackyercy\n* Yatiotifiedcy\n* Yureversedcy\n* Iotifiedacy\n* Yusclosedlittlecy\n* Yusblendedcy\n* Yusiotifiedclosedlittlecy\n* uniA65E\n* Tsereversedcy\n* Desoftcy\n* Elsoftcy\n* Emsoftcy\n* Omonocularcy\n* Obinocularcy\n* Odoublemonocularcy\n* uniA680\n* uniA682\n* uniA684\n* uniA686\n* uniA688\n* Tewithmiddlehookcy\n* uniA68C\n* uniA68E\n* uniA690\n* uniA692\n* uniA694\n* uniA696\n* Odoublecy\n* Ocrossedcy\n* Enlefthookcy\n* uni052A\n* uni052C\n* uni052E\n* uni0370\n* uni0372\n* uni0376\n* uni212D\n* uni210C\n* uni2111\n* uni211C\n* uni2128\n* uniA762\n* uni212C\n* uni210B\n* uni2110\n* uni2112\n* uni213F\n* uni211B\n* uni2132\n* uni212B\n* uni2102\n* uni210D\n* uni2115\n* uni2119\n* uni211A\n* uni211D\n* uni2124\n* uni2145\n* uni213E\n* uni2107\n* uni212A\n* uni2130\n* uni2131\n* uni2133\n* Bflourish\n* Fstroke\n* Aevolapuk\n* Oevolapuk\n* Uevolapuk\n* uniA7B8\n* uniA7BA\n* uniA7BC\n* uniA7BE\n* uniA7C2\n* Cpalatalhook\n* uniA7C5\n* Zpalatalhook\n* Dmiddlestroke\n* Smiddlestroke\n* Halfhturned\n* uni037F\n* uni03D8\n* uni03DA\n* uni03DC\n* uni03DE\n* uni03E0\n* uni03D2\n* uni03D3\n* uni03D4\n* uni03F7\n* uni03F9\n* uni03FA\n* uni03FD\n* uni03FE\n* uni03FF\n* uniA7C0\n* uniA7D0\n* uniA7D6\n* uniA7D8",
+              "severity": "error"
+            },
+            {
+              "category": "overlaps_bit",
+              "location": "glyf",
+              "message": "The following glyphs have overlaps but the overlaps bit is not set:\n* Aring (U+00C5)\n* Ccedilla (U+00C7)\n* ccedilla (U+00E7)\n* Aogonek (U+0104)\n* aogonek (U+0105)\n* Eogonek (U+0118)\n* eogonek (U+0119)\n* Iogonek (U+012E)\n* iogonek (U+012F)\n* Scedilla (U+015E)\n* scedilla (U+015F)\n* tbar (U+0167)\n* Uogonek (U+0172)\n* uogonek (U+0173)\n* chi (U+03C7)\n* uni0402 (U+0402)\n* uni0404 (U+0404)\n* uni040B (U+040B)\n* uni040C (U+040C)\n* uni040E (U+040E)\n* uni0416 (U+0416)\n* uni041A (U+041A)\n* uni0423 (U+0423)\n* uni0425 (U+0425)\n* uni0427 (U+0427)\n* uni042D (U+042D)\n* uni0436 (U+0436)\n* uni043A (U+043A)\n* uni043C (U+043C)\n* uni0443 (U+0443)\n* uni0444 (U+0444)\n* uni0445 (U+0445)\n* uni0447 (U+0447)\n* uni044D (U+044D)\n* uni044E (U+044E)\n* uni044F (U+044F)\n* uni0454 (U+0454)\n* uni045C (U+045C)\n* uni045E (U+045E)\n* uni0498 (U+0498)\n* uni0499 (U+0499)\n* uni049C (U+049C)\n* uni049D (U+049D)\n* uni049E (U+049E)\n* uni04AA (U+04AA)\n* uni04AB (U+04AB)\n* uni04C1 (U+04C1)\n* uni04C2 (U+04C2)\n* uni04DC (U+04DC)\n* uni04DD (U+04DD)\n* uni04EC (U+04EC)\n* uni04ED (U+04ED)\n* uni04EE (U+04EE)\n* uni04EF (U+04EF)\n* uni04F0 (U+04F0)\n* uni04F1 (U+04F1)\n* uni04F2 (U+04F2)\n* uni04F4 (U+04F4)\n* uni04F5 (U+04F5)\n* uni04FA (U+04FA)\n* uni0163 (U+0163)\n* uni01EA (U+01EA)\n* uni01EB (U+01EB)\n* uni01EC (U+01EC)\n* uni01ED (U+01ED)\n* uni0224 (U+0224)\n* uni0229 (U+0229)\n* uni023A (U+023A)\n* uni023B (U+023B)\n* uni023C (U+023C)\n* uni023D (U+023D)\n* uni023E (U+023E)\n* uni0244 (U+0244)\n* uni0246 (U+0246)\n* uni0247 (U+0247)\n* uni024C (U+024C)\n* uni024D (U+024D)\n* uni024E (U+024E)\n* uni024F (U+024F)\n* uni0268 (U+0268)\n* uni0289 (U+0289)\n* Bbarredsmall (U+1D03)\n* Bbarredmod (U+1D2F)\n* uni1D61 (U+1D61)\n* uni1D70 (U+1D70)\n* uni1D7A (U+1D7A)\n* iotaserifedstroke (U+1D7B)\n* uni1D7C (U+1D7C)\n* uni1D7D (U+1D7D)\n* uni1D7F (U+1D7F)\n* uni1D80 (U+1D80)\n* uni1D81 (U+1D81)\n* uni1D82 (U+1D82)\n* uni1D83 (U+1D83)\n* uni1D84 (U+1D84)\n* uni1D88 (U+1D88)\n* uni1D90 (U+1D90)\n* uni1DA4 (U+1DA4)\n* iotaserifedstrokemod (U+1DA7)\n* uni1DB6 (U+1DB6)\n* uni1E08 (U+1E08)\n* uni1E09 (U+1E09)\n* uni1E10 (U+1E10)\n* uni1E11 (U+1E11)\n* uni1E1D (U+1E1D)\n* uni20A2 (U+20A2)\n* uni20A5 (U+20A5)\n* uni20B2 (U+20B2)\n* uni2C65 (U+2C65)\n* uni2C66 (U+2C66)\n* uni2C68 (U+2C68)\n* uni2C69 (U+2C69)\n* uni2C6A (U+2C6A)\n* uni051E (U+051E)\n* uni051F (U+051F)\n* uni1EFE (U+1EFE)\n* uniA728 (U+A728)\n* uniA732 (U+A732)\n* uniA734 (U+A734)\n* uniA73A (U+A73A)\n* uniA740 (U+A740)\n* uniA742 (U+A742)\n* uniA744 (U+A744)\n* uniA748 (U+A748)\n* uniA74A (U+A74A)\n* uniA74C (U+A74C)\n* uniA74E (U+A74E)\n* uniA750 (U+A750)\n* uniA752 (U+A752)\n* uniA754 (U+A754)\n* uniA756 (U+A756)\n* uniA758 (U+A758)\n* Rumrotunda (U+A75C)\n* uniA75E (U+A75E)\n* uniA764 (U+A764)\n* uniA76C (U+A76C)\n* uniA77B (U+A77B)\n* uniA786 (U+A786)\n* uniA790 (U+A790)\n* uniA792 (U+A792)\n* uniA7A2 (U+A7A2)\n* uniA7A4 (U+A7A4)\n* uniA7A8 (U+A7A8)\n* uniA7AA (U+A7AA)\n* uniA7AF (U+A7AF)\n* uniA7B2 (U+A7B2)\n* Eogonek.loclNAV\n* Iogonek.loclNAV\n* Uogonek.loclNAV\n* Iogonek.salt\n* Iogonek_loclNAV.salt\n* uni025D (U+025D)\n* uni1EFB (U+1EFB)\n* uni1E9C (U+1E9C)\n* uni1E9D (U+1E9D)\n* uni2C7A (U+2C7A)\n* s_t (U+FB06)\n* uniA733 (U+A733)\n* uniA735 (U+A735)\n* uniA737 (U+A737)\n* uniA73B (U+A73B)\n* uniA741 (U+A741)\n* uniA743 (U+A743)\n* uniA745 (U+A745)\n* uniA749 (U+A749)\n* uniA74B (U+A74B)\n* uniA74F (U+A74F)\n* uniA751 (U+A751)\n* uniA753 (U+A753)\n* uniA755 (U+A755)\n* uniA757 (U+A757)\n* uniA759 (U+A759)\n* uniA75D (U+A75D)\n* uniA75F (U+A75F)\n* uniA765 (U+A765)\n* uniA767 (U+A767)\n* uniA76D (U+A76D)\n* uniA771 (U+A771)\n* uniA772 (U+A772)\n* uniA773 (U+A773)\n* uniA774 (U+A774)\n* uniA775 (U+A775)\n* uniA776 (U+A776)\n* uniA77C (U+A77C)\n* uniA787 (U+A787)\n* uniA791 (U+A791)\n* uniA793 (U+A793)\n* uniA7A1 (U+A7A1)\n* uniA7A3 (U+A7A3)\n* uniA7A5 (U+A7A5)\n* uniA7A7 (U+A7A7)\n* uniA7A9 (U+A7A9)\n* iotifiede (U+AB61)\n* uniAB62 (U+AB62)\n* uniAB63 (U+AB63)\n* uni1EFF (U+1EFF)\n* aogonek.loclNAV\n* eogonek.loclNAV\n* uogonek.loclNAV\n* iogonek_sc.salt\n* aogonek.sc\n* aringacute.sc\n* ccedilla.sc\n* eogonek.sc\n* iogonek.sc\n* scedilla.sc\n* uogonek.sc\n* uniA642 (U+A642)\n* uniA648 (U+A648)\n* Ukmonographcy (U+A64A)\n* Yusclosedlittlecy (U+A658)\n* Yusiotifiedclosedlittlecy (U+A65C)\n* Desoftcy (U+A662)\n* Elsoftcy (U+A664)\n* Emsoftcy (U+A666)\n* Odoublemonocularcy (U+A66C)\n* uniA680 (U+A680)\n* uniA684 (U+A684)\n* uniA686 (U+A686)\n* uniA688 (U+A688)\n* uniA692 (U+A692)\n* Odoublecy (U+A698)\n* Ocrossedcy (U+A69A)\n* uni052A (U+052A)\n* uni052E (U+052E)\n* uniA643 (U+A643)\n* uniA649 (U+A649)\n* yureversedcy (U+A655)\n* yusclosedlittlecy (U+A659)\n* yusiotifiedclosedlittlecy (U+A65D)\n* desoftcy (U+A663)\n* elsoftcy (U+A665)\n* emsoftcy (U+A667)\n* odoublemonocularcy (U+A66D)\n* uniA681 (U+A681)\n* uniA685 (U+A685)\n* uniA687 (U+A687)\n* uniA689 (U+A689)\n* uniA693 (U+A693)\n* odoublecy (U+A699)\n* uni052B (U+052B)\n* uni052F (U+052F)\n* uniA66E (U+A66E)\n* uniA67F (U+A67F)\n* uni0372 (U+0372)\n* uni0373 (U+0373)\n* uni212B (U+212B)\n* Bflourish (U+A796)\n* Fstroke (U+A798)\n* cpalatalhook (U+A794)\n* hpalatalhook (U+A795)\n* bflourish (U+A797)\n* fstroke (U+A799)\n* uniAB30 (U+AB30)\n* uniAB33 (U+AB33)\n* uniAB34 (U+AB34)\n* uniAB37 (U+AB37)\n* uniAB39 (U+AB39)\n* uniAB3C (U+AB3C)\n* uniAB3E (U+AB3E)\n* uniAB41 (U+AB41)\n* uniAB42 (U+AB42)\n* uniAB43 (U+AB43)\n* uniAB44 (U+AB44)\n* uniAB45 (U+AB45)\n* uniAB4F (U+AB4F)\n* uniAB53 (U+AB53)\n* uniAB5D (U+AB5D)\n* zero.slash\n* uni2045 (U+2045)\n* uni2046 (U+2046)\n* uni2041 (U+2041)\n* uni2E3F (U+2E3F)\n* solidusdotted (U+2E4A)\n* tripledagger (U+2E4B)\n* paragraphus (U+2E4D)\n* uni20B6 (U+20B6)\n* uni20BD (U+20BD)\n* uni20B7 (U+20B7)\n* uni20BB (U+20BB)\n* uni20BE (U+20BE)\n* uni20BF (U+20BF)\n* uni213B (U+213B)\n* uni2125 (U+2125)\n* uni211F (U+211F)\n* uni2123 (U+2123)\n* uni1DCB (U+1DCB)\n* uni1DD0 (U+1DD0)\n* uni1DCC (U+1DCC)\n* uni1AB0 (U+1AB0)\n* uni1ABA (U+1ABA)\n* uni1DED (U+1DED)\n* uni1DF0 (U+1DF0)\n* djervcombcy (U+2DF8)\n* uniA67D (U+A67D)\n* uni1DD5 (U+1DD5)\n* uni1DD7 (U+1DD7)\n* uni1DD3 (U+1DD3)\n* uniA7B8 (U+A7B8)\n* uniA7B9 (U+A7B9)\n* uniA7C2 (U+A7C2)\n* uniA7C3 (U+A7C3)\n* Cpalatalhook (U+A7C4)\n* uniA7C5 (U+A7C5)\n* Zpalatalhook (U+A7C6)\n* dzdigraphretroflexhook (U+AB66)\n* tsdigraphretroflexhook (U+AB67)\n* iogonekdotless\n* istrokemoddotless\n* uni1C80 (U+1C80)\n* uni1C88 (U+1C88)\n* istrokedotless\n* Dmiddlestroke (U+A7C7)\n* dmiddlestroke (U+A7C8)\n* Smiddlestroke (U+A7C9)\n* smiddlestroke (U+A7CA)\n* uni03FC (U+03FC)\n* uni03D0.alt\n* uni1D6A (U+1D6A)\n* uni1DF0E (U+1DF0E)\n* Fstroke.hist\n* zero.osf.slash\n* uni1AC5 (U+1AC5)\n* uni1ACE (U+1ACE)\n* uni2E55 (U+2E55)\n* uni2E56 (U+2E56)\n* uni2E57 (U+2E57)\n* uni2E58 (U+2E58)\n* uniA7C0 (U+A7C0)\n* uniA7C1 (U+A7C1)\n* uniA7D0 (U+A7D0)\n* uniA7D1 (U+A7D1)\n* uniA7D3 (U+A7D3)\n* uniA7D5 (U+A7D5)\n* uniA7D8 (U+A7D8)\n* uniA7D9 (U+A7D9)\n* u10780 (U+10780)\n* u10788 (U+10788)\n* u1079C (U+1079C)\n* u1079F (U+1079F)\n* u107A1 (U+107A1)\n* u107A7 (U+107A7)\n* u107AD (U+107AD)\n* u107B9 (U+107B9)\n* u107BA (U+107BA)\n* uni1DF00 (U+1DF00)\n* uni1DF04 (U+1DF04)\n* uni1DF05 (U+1DF05)\n* uni1DF06 (U+1DF06)\n* uni1DF08 (U+1DF08)\n* uni1DF0A (U+1DF0A)\n* uni1DF0B (U+1DF0B)\n* uni1DF0C (U+1DF0C)\n* uni1DF0D (U+1DF0D)\n* uni1DF11 (U+1DF11)\n* uni1DF12 (U+1DF12)\n* uni1DF13 (U+1DF13)\n* uni1DF14 (U+1DF14)\n* uni1DF15 (U+1DF15)\n* uni1DF16 (U+1DF16)\n* uni1DF17 (U+1DF17)\n* uni1DF18 (U+1DF18)\n* u1DF19 (U+1DF19)\n* uni1DF1A (U+1DF1A)\n* uni1DF1B (U+1DF1B)\n* uni1DF1C (U+1DF1C)\n* u1DF1D (U+1DF1D)\n* u1DF1E (U+1DF1E)\n* uni1DF1Adotless",
+              "severity": "warning"
+            },
+            {
+              "category": "unreachable_glyphs",
+              "location": "glyf",
+              "message": "The following glyphs could not be reached by codepoint or substitution rules:\n\n* uni1FD8.salt\n* uni1FD9.salt\n* uni03C5030803060301\n* psilivaria_macronmod\n* dasiavaria_macronmod\n* psilioxia_macronmod\n* dasiaoxia_macronmod",
+              "severity": "warning"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+019B",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+0264",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+A7D3",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+A7D5",
+              "severity": "error"
+            },
+            {
+              "category": "dotted_circle",
+              "location": "GPOS.lookups",
+              "message": "The following glyphs could not be attached to the dotted circle glyph:\n\n* uni0334\n* uni0335\n* uni0336\n* uni0337\n* uni0338\n* uni1ABE",
+              "severity": "error"
+            },
+            {
+              "category": "suspicious_sidebearings",
+              "location": "gvar",
+              "message": "Glyph \"uni2061\" has suspiciously high variation (z-score 14.59) in right sidebearings at locations:\n    wght=100.00\n    wght=200.00\n    wght=300.00",
+              "severity": "warning"
+            },
+            {
+              "category": "suspicious_sidebearings",
+              "location": "gvar",
+              "message": "Glyph \"uni2064\" has suspiciously high variation (z-score 14.59) in right sidebearings at locations:\n    wght=100.00\n    wght=200.00\n    wght=300.00",
+              "severity": "warning"
+            },
+            {
+              "category": "suspicious_sidebearings",
+              "location": "gvar",
+              "message": "Glyph \"uni2063\" has suspiciously high variation (z-score 14.59) in right sidebearings at locations:\n    wght=100.00\n    wght=200.00\n    wght=300.00",
+              "severity": "warning"
+            },
+            {
+              "category": "suspicious_sidebearings",
+              "location": "gvar",
+              "message": "Glyph \"uni2062\" has suspiciously high variation (z-score 14.59) in right sidebearings at locations:\n    wght=100.00\n    wght=200.00\n    wght=300.00",
+              "severity": "warning"
+            },
+            {
+              "category": "suspicious_sidebearings",
+              "location": "gvar",
+              "message": "Glyph \"uni2060\" has suspiciously high variation (z-score 14.59) in right sidebearings at locations:\n    wght=100.00\n    wght=200.00\n    wght=300.00\n    wght=900.00, wdth=62.50",
+              "severity": "warning"
+            },
+            {
+              "category": "suspicious_sidebearings",
+              "location": "gvar",
+              "message": "Glyph \"uni2061\" has suspiciously high variation (z-score 14.59) in advance widths at locations:\n    wght=100.00\n    wght=200.00\n    wght=300.00",
+              "severity": "warning"
+            },
+            {
+              "category": "suspicious_sidebearings",
+              "location": "gvar",
+              "message": "Glyph \"uni2064\" has suspiciously high variation (z-score 14.59) in advance widths at locations:\n    wght=100.00\n    wght=200.00\n    wght=300.00",
+              "severity": "warning"
+            },
+            {
+              "category": "suspicious_sidebearings",
+              "location": "gvar",
+              "message": "Glyph \"uni2063\" has suspiciously high variation (z-score 14.59) in advance widths at locations:\n    wght=100.00\n    wght=200.00\n    wght=300.00",
+              "severity": "warning"
+            },
+            {
+              "category": "suspicious_sidebearings",
+              "location": "gvar",
+              "message": "Glyph \"uni2062\" has suspiciously high variation (z-score 14.59) in advance widths at locations:\n    wght=100.00\n    wght=200.00\n    wght=300.00",
+              "severity": "warning"
+            },
+            {
+              "category": "suspicious_sidebearings",
+              "location": "gvar",
+              "message": "Glyph \"uni2060\" has suspiciously high variation (z-score 14.59) in advance widths at locations:\n    wght=100.00\n    wght=200.00\n    wght=300.00\n    wght=900.00, wdth=62.50",
+              "severity": "warning"
+            },
+            {
+              "category": "hinting_impact",
+              "location": "glyf",
+              "message": "Hinting filesize impact:\n\n |               | Font file     |\n |:------------- | ---------------:|\n | Dehinted Size | 1581845 |\n | Hinted Size   | 1581868   |\n | Increase      | 23      |\n | Change        | 0.0 %  |",
+              "severity": "info"
+            }
+          ],
+          "validation_summary": {
+            "error_count": 25,
+            "fatal_count": 0,
+            "info_count": 10,
+            "passed": false,
+            "total": 60,
+            "warning_count": 25
+          },
+          "version": "Version 2.015",
+          "weight_class": 400,
+          "width_class": 5
+        }
+      ]
+    },
+    "validate": {
+      "ok": [
+        {
+          "axes": [
+            {
+              "default_value_raw": 26214400,
+              "max_value_raw": 58982400,
+              "min_value_raw": 6553600,
+              "name_id": 256,
+              "tag": "wght"
+            },
+            {
+              "default_value_raw": 6553600,
+              "max_value_raw": 6553600,
+              "min_value_raw": 4096000,
+              "name_id": 257,
+              "tag": "wdth"
+            }
+          ],
+          "bold": false,
+          "cmap_subtables": [
+            4,
+            12
+          ],
+          "family_name": "Noto Sans",
+          "features": [
+            "aalt",
+            "c2sc",
+            "case",
+            "ccmp",
+            "dnom",
+            "frac",
+            "kern",
+            "liga",
+            "lnum",
+            "locl",
+            "mark",
+            "mkmk",
+            "numr",
+            "onum",
+            "ordn",
+            "pnum",
+            "rtlm",
+            "salt",
+            "sinf",
+            "smcp",
+            "ss03",
+            "ss04",
+            "ss06",
+            "ss07",
+            "subs",
+            "sups",
+            "tnum",
+            "zero"
+          ],
+          "font_revision_raw": 132055,
+          "full_name": "Noto Sans Regular",
+          "is_variable": true,
+          "italic": false,
+          "num_fonts_in_source": 1,
+          "opentype_scripts": [
+            "DFLT",
+            "cyrl",
+            "grek",
+            "latn"
+          ],
+          "panose": "2 11 5 2 4 5 4 2 2 4",
+          "postscript_name": "NotoSans-Regular",
+          "source_file": "NotoSans[wdth,wght].ttf",
+          "source_format": "ttf",
+          "source_sha256": "511cc04b442ffcc3b24d65c2cc780bdffaf482b20ba0aebdc8f27b37017ff0f5",
+          "subfamily_name": "Regular",
+          "total_codepoints": 2965,
+          "total_glyphs": 3884,
+          "validation_summary": {
+            "error_count": 0,
+            "fatal_count": 0,
+            "info_count": 0,
+            "passed": true,
+            "total": 0,
+            "warning_count": 0
+          },
+          "version": "Version 2.015",
+          "weight_class": 400,
+          "width_class": 5
+        }
+      ]
+    }
+  },
+  "comparison_class": "exact",
+  "file": "NotoSans[wdth,wght].ttf",
+  "font_sha256": "511cc04b442ffcc3b24d65c2cc780bdffaf482b20ba0aebdc8f27b37017ff0f5",
+  "generated_in": "any",
+  "id": "noto-sans-vf-wdth-wght",
+  "known_reference_bug": [
+    "MVAR-OFFSET"
+  ],
+  "read": {
+    "full/eager": {
+      "same_as": "full/lazy"
+    },
+    "full/lazy": {
+      "ok": [
+        {
+          "cmap": {
+            "count": 2965,
+            "sha256": "de201e98ce7d09038f23dd40e98ec7853bf47ea5be9ae0baa12c54806244d141",
+            "subtable_formats": [
+              4,
+              12
+            ]
+          },
+          "file_sha256": "511cc04b442ffcc3b24d65c2cc780bdffaf482b20ba0aebdc8f27b37017ff0f5",
+          "format": "ttf",
+          "fvar": {
+            "axes": [
+              {
+                "axis_name_id": 256,
+                "axis_tag": "wght",
+                "default_value_raw": 26214400,
+                "flags": 0,
+                "max_value_raw": 58982400,
+                "min_value_raw": 6553600
+              },
+              {
+                "axis_name_id": 257,
+                "axis_tag": "wdth",
+                "default_value_raw": 6553600,
+                "flags": 0,
+                "max_value_raw": 6553600,
+                "min_value_raw": 4096000
+              }
+            ],
+            "instances": [
+              {
+                "coordinates_raw": [
+                  6553600,
+                  6553600
+                ],
+                "flags": 0,
+                "name_id": 297,
+                "postscript_name_id": 298
+              },
+              {
+                "coordinates_raw": [
+                  13107200,
+                  6553600
+                ],
+                "flags": 0,
+                "name_id": 299,
+                "postscript_name_id": 300
+              },
+              {
+                "coordinates_raw": [
+                  19660800,
+                  6553600
+                ],
+                "flags": 0,
+                "name_id": 301,
+                "postscript_name_id": 302
+              },
+              {
+                "coordinates_raw": [
+                  26214400,
+                  6553600
+                ],
+                "flags": 0,
+                "name_id": 303,
+                "postscript_name_id": 304
+              },
+              {
+                "coordinates_raw": [
+                  32768000,
+                  6553600
+                ],
+                "flags": 0,
+                "name_id": 305,
+                "postscript_name_id": 306
+              },
+              {
+                "coordinates_raw": [
+                  39321600,
+                  6553600
+                ],
+                "flags": 0,
+                "name_id": 307,
+                "postscript_name_id": 308
+              },
+              {
+                "coordinates_raw": [
+                  45875200,
+                  6553600
+                ],
+                "flags": 0,
+                "name_id": 309,
+                "postscript_name_id": 310
+              },
+              {
+                "coordinates_raw": [
+                  52428800,
+                  6553600
+                ],
+                "flags": 0,
+                "name_id": 311,
+                "postscript_name_id": 312
+              },
+              {
+                "coordinates_raw": [
+                  58982400,
+                  6553600
+                ],
+                "flags": 0,
+                "name_id": 313,
+                "postscript_name_id": 314
+              }
+            ]
+          },
+          "header_fields": {
+            "OS/2": {
+              "ach_vend_id": "GOOG",
+              "fs_selection": 192,
+              "fs_type": 0,
+              "panose": [
+                2,
+                11,
+                5,
+                2,
+                4,
+                5,
+                4,
+                2,
+                2,
+                4
+              ],
+              "s_cap_height": 714,
+              "s_family_class": 0,
+              "s_typo_ascender": 1069,
+              "s_typo_descender": -293,
+              "s_typo_line_gap": 0,
+              "sx_height": 536,
+              "ul_code_page_range1": 415,
+              "ul_code_page_range2": 0,
+              "ul_unicode_range1": 3758097151,
+              "ul_unicode_range2": 1073750047,
+              "ul_unicode_range3": 134217769,
+              "ul_unicode_range4": 1048576,
+              "us_break_char": 32,
+              "us_default_char": 0,
+              "us_first_char_index": 0,
+              "us_last_char_index": 65535,
+              "us_max_context": 4,
+              "us_weight_class": 400,
+              "us_width_class": 5,
+              "us_win_ascent": 1124,
+              "us_win_descent": 395,
+              "version": 4,
+              "x_avg_char_width": 577,
+              "y_strikeout_position": 322,
+              "y_strikeout_size": 50,
+              "y_subscript_x_offset": 0,
+              "y_subscript_x_size": 650,
+              "y_subscript_y_offset": 75,
+              "y_subscript_y_size": 600,
+              "y_superscript_x_offset": 0,
+              "y_superscript_x_size": 650,
+              "y_superscript_y_offset": 350,
+              "y_superscript_y_size": 600
+            },
+            "head": {
+              "checksum_adjustment": 3866326006,
+              "created_raw": 3716207591,
+              "flags": 3,
+              "font_direction_hint": 2,
+              "font_revision_raw": 132055,
+              "glyph_data_format": 0,
+              "index_to_loc_format": 1,
+              "lowest_rec_ppem": 6,
+              "mac_style": 0,
+              "magic_number": 1594834165,
+              "modified_raw": 3814965212,
+              "units_per_em": 1000,
+              "version_raw": 65536,
+              "x_max": 2800,
+              "x_min": -621,
+              "y_max": 1067,
+              "y_min": -389
+            },
+            "hhea": {
+              "advance_width_max": 2840,
+              "ascent": 1069,
+              "caret_offset": 0,
+              "caret_slope_rise": 1000,
+              "caret_slope_run": 0,
+              "descent": -293,
+              "line_gap": 0,
+              "metric_data_format": 0,
+              "min_left_side_bearing": -621,
+              "min_right_side_bearing": -620,
+              "number_of_h_metrics": 3884,
+              "version_raw": 65536,
+              "x_max_extent": 2800
+            },
+            "maxp": {
+              "max_component_depth": 1,
+              "max_component_elements": 4,
+              "max_composite_contours": 6,
+              "max_composite_points": 113,
+              "max_contours": 24,
+              "max_function_defs": 0,
+              "max_instruction_defs": 0,
+              "max_points": 273,
+              "max_size_of_instructions": 0,
+              "max_stack_elements": 0,
+              "max_storage": 0,
+              "max_twilight_points": 0,
+              "max_zones": 1,
+              "num_glyphs": 3884,
+              "version_raw": 65536
+            }
+          },
+          "hmtx_metrics": {
+            "count": 3884,
+            "sha256": "c3f952086163e637f536ade9ad0f8054e1a54be8dc200a76a369757926294829"
+          },
+          "index": 0,
+          "layout": {
+            "GPOS": {
+              "features": {
+                "DFLT": [
+                  "kern",
+                  "mark",
+                  "mkmk"
+                ],
+                "cyrl": [
+                  "kern",
+                  "mark",
+                  "mkmk"
+                ],
+                "grek": [
+                  "kern",
+                  "mark",
+                  "mkmk"
+                ],
+                "latn": [
+                  "kern",
+                  "mark",
+                  "mkmk"
+                ]
+              },
+              "scripts": [
+                "DFLT",
+                "cyrl",
+                "grek",
+                "latn"
+              ]
+            },
+            "GSUB": {
+              "features": {
+                "DFLT": [
+                  "aalt",
+                  "c2sc",
+                  "case",
+                  "ccmp",
+                  "dnom",
+                  "frac",
+                  "liga",
+                  "lnum",
+                  "numr",
+                  "onum",
+                  "ordn",
+                  "pnum",
+                  "rtlm",
+                  "sinf",
+                  "smcp",
+                  "ss03",
+                  "ss06",
+                  "ss07",
+                  "subs",
+                  "sups",
+                  "tnum",
+                  "zero"
+                ],
+                "cyrl": [
+                  "aalt",
+                  "c2sc",
+                  "case",
+                  "ccmp",
+                  "dnom",
+                  "frac",
+                  "liga",
+                  "lnum",
+                  "locl",
+                  "numr",
+                  "onum",
+                  "ordn",
+                  "pnum",
+                  "rtlm",
+                  "salt",
+                  "sinf",
+                  "smcp",
+                  "ss03",
+                  "ss04",
+                  "ss06",
+                  "ss07",
+                  "subs",
+                  "sups",
+                  "tnum",
+                  "zero"
+                ],
+                "grek": [
+                  "aalt",
+                  "c2sc",
+                  "case",
+                  "ccmp",
+                  "dnom",
+                  "frac",
+                  "liga",
+                  "lnum",
+                  "numr",
+                  "onum",
+                  "ordn",
+                  "pnum",
+                  "rtlm",
+                  "salt",
+                  "sinf",
+                  "smcp",
+                  "ss03",
+                  "ss04",
+                  "ss06",
+                  "ss07",
+                  "subs",
+                  "sups",
+                  "tnum",
+                  "zero",
+                  "locl"
+                ],
+                "latn": [
+                  "aalt",
+                  "c2sc",
+                  "case",
+                  "ccmp",
+                  "dnom",
+                  "frac",
+                  "liga",
+                  "lnum",
+                  "numr",
+                  "onum",
+                  "ordn",
+                  "pnum",
+                  "rtlm",
+                  "salt",
+                  "sinf",
+                  "smcp",
+                  "ss03",
+                  "ss04",
+                  "ss06",
+                  "ss07",
+                  "subs",
+                  "sups",
+                  "tnum",
+                  "zero",
+                  "locl"
+                ]
+              },
+              "scripts": [
+                "DFLT",
+                "cyrl",
+                "grek",
+                "latn"
+              ]
+            }
+          },
+          "lazy": true,
+          "mode": "full",
+          "names": [
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 297,
+              "platform_id": 1,
+              "string": "Thin"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 298,
+              "platform_id": 1,
+              "string": "NotoSans-Thin"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 299,
+              "platform_id": 1,
+              "string": "ExtraLight"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 300,
+              "platform_id": 1,
+              "string": "NotoSans-ExtraLight"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 301,
+              "platform_id": 1,
+              "string": "Light"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 302,
+              "platform_id": 1,
+              "string": "NotoSans-Light"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 303,
+              "platform_id": 1,
+              "string": "Regular"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 304,
+              "platform_id": 1,
+              "string": "NotoSans-Regular"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 305,
+              "platform_id": 1,
+              "string": "Medium"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 306,
+              "platform_id": 1,
+              "string": "NotoSans-Medium"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 307,
+              "platform_id": 1,
+              "string": "SemiBold"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 308,
+              "platform_id": 1,
+              "string": "NotoSans-SemiBold"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 309,
+              "platform_id": 1,
+              "string": "Bold"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 310,
+              "platform_id": 1,
+              "string": "NotoSans-Bold"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 311,
+              "platform_id": 1,
+              "string": "ExtraBold"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 312,
+              "platform_id": 1,
+              "string": "NotoSans-ExtraBold"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 313,
+              "platform_id": 1,
+              "string": "Black"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 314,
+              "platform_id": 1,
+              "string": "NotoSans-Black"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 0,
+              "platform_id": 3,
+              "string": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 1,
+              "platform_id": 3,
+              "string": "Noto Sans"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 2,
+              "platform_id": 3,
+              "string": "Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 3,
+              "platform_id": 3,
+              "string": "2.015;GOOG;NotoSans-Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 4,
+              "platform_id": 3,
+              "string": "Noto Sans Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 5,
+              "platform_id": 3,
+              "string": "Version 2.015"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 6,
+              "platform_id": 3,
+              "string": "NotoSans-Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 7,
+              "platform_id": 3,
+              "string": "Noto is a trademark of Google LLC."
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 8,
+              "platform_id": 3,
+              "string": "Monotype Imaging Inc."
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 9,
+              "platform_id": 3,
+              "string": "Monotype Design Team"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 10,
+              "platform_id": 3,
+              "string": "Designed by Monotype design team, Irene Vlachou."
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 11,
+              "platform_id": 3,
+              "string": "http://www.google.com/get/noto/"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 12,
+              "platform_id": 3,
+              "string": "http://www.monotype.com/studio"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 13,
+              "platform_id": 3,
+              "string": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 14,
+              "platform_id": 3,
+              "string": "https://openfontlicense.org"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 25,
+              "platform_id": 3,
+              "string": "NotoSans"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 256,
+              "platform_id": 3,
+              "string": "Weight"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 257,
+              "platform_id": 3,
+              "string": "Width"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 293,
+              "platform_id": 3,
+              "string": "florin symbol"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 294,
+              "platform_id": 3,
+              "string": "Titling Alternates I and J for titling and all cap settings"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 295,
+              "platform_id": 3,
+              "string": "Accented Greek SC"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 296,
+              "platform_id": 3,
+              "string": "iota adscript"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 297,
+              "platform_id": 3,
+              "string": "Thin"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 298,
+              "platform_id": 3,
+              "string": "NotoSans-Thin"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 299,
+              "platform_id": 3,
+              "string": "ExtraLight"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 300,
+              "platform_id": 3,
+              "string": "NotoSans-ExtraLight"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 301,
+              "platform_id": 3,
+              "string": "Light"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 302,
+              "platform_id": 3,
+              "string": "NotoSans-Light"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 303,
+              "platform_id": 3,
+              "string": "Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 304,
+              "platform_id": 3,
+              "string": "NotoSans-Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 305,
+              "platform_id": 3,
+              "string": "Medium"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 306,
+              "platform_id": 3,
+              "string": "NotoSans-Medium"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 307,
+              "platform_id": 3,
+              "string": "SemiBold"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 308,
+              "platform_id": 3,
+              "string": "NotoSans-SemiBold"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 309,
+              "platform_id": 3,
+              "string": "Bold"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 310,
+              "platform_id": 3,
+              "string": "NotoSans-Bold"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 311,
+              "platform_id": 3,
+              "string": "ExtraBold"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 312,
+              "platform_id": 3,
+              "string": "NotoSans-ExtraBold"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 313,
+              "platform_id": 3,
+              "string": "Black"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 314,
+              "platform_id": 3,
+              "string": "NotoSans-Black"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 315,
+              "platform_id": 3,
+              "string": "ExtraCondensed"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 316,
+              "platform_id": 3,
+              "string": "Condensed"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 317,
+              "platform_id": 3,
+              "string": "SemiCondensed"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 318,
+              "platform_id": 3,
+              "string": "Normal"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 319,
+              "platform_id": 3,
+              "string": "Italic"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 320,
+              "platform_id": 3,
+              "string": "Roman"
+            }
+          ],
+          "outlines": {
+            "count": 3884,
+            "digest": "cb32668dedc3aed316e63e0423d11e0d5419bdf3edd59cd3ae723c3c299b6216",
+            "kind": "glyf"
+          },
+          "post": {
+            "glyph_name_count": 3884,
+            "glyph_names_sha256": "87a3f1332122e47de237aea7efd603b5b0bd4196be1c601ed5fa5d74066ac1c3",
+            "is_fixed_pitch": 0,
+            "italic_angle_raw": 0,
+            "max_mem_type1": 0,
+            "max_mem_type42": 0,
+            "min_mem_type1": 0,
+            "min_mem_type42": 0,
+            "underline_position": -100,
+            "underline_thickness": 50,
+            "version_raw": 131072
+          },
+          "tables": [
+            {
+              "error": null,
+              "length": 24391,
+              "sha256": "55741939547df1b0452e00d2af66367984a85cfd6f64d5ac8dccfdee4da84b22",
+              "tag": "GDEF"
+            },
+            {
+              "error": null,
+              "length": 178006,
+              "sha256": "58bd7b04e01d3aea91ecd4411ead1bc71b8012f83de2ceb6b86d98b7e41215dc",
+              "tag": "GPOS"
+            },
+            {
+              "error": null,
+              "length": 11960,
+              "sha256": "27a3868cbcdbebcd6400ca0ffd3524e9a5c7084f5ad8f02cfe73f2211112cf13",
+              "tag": "GSUB"
+            },
+            {
+              "error": null,
+              "length": 18603,
+              "sha256": "92ce6f68cbe599a91b6f69910c6d0651ca1ad58f97cd1ece6fd328ab5b3e103f",
+              "tag": "HVAR"
+            },
+            {
+              "error": null,
+              "length": 130,
+              "sha256": "38294fbf7c1ead01ab88db2d63700f1c2657f12c6d00b39a3e6e36febbc40207",
+              "tag": "MVAR"
+            },
+            {
+              "error": null,
+              "length": 96,
+              "sha256": "2b102b8b6868dd057b970eb9414c4fa96c03c3679a80d8217982eab6ebe04320",
+              "tag": "OS/2"
+            },
+            {
+              "error": null,
+              "length": 248,
+              "sha256": "18b7467499d22841c4bdaa1d29993c7a89e2fccafda5770f110ad948f3aa1f2f",
+              "tag": "STAT"
+            },
+            {
+              "error": null,
+              "length": 68,
+              "sha256": "c3d2c163db57497211b1b53e78c3796dfedb43fc66dcfe8482e17091833df4e0",
+              "tag": "avar"
+            },
+            {
+              "error": null,
+              "length": 12760,
+              "sha256": "7c95acef1f24ab4ae149bf00c9bb5c07dc717fc5478086efa7f92230aa06ae6c",
+              "tag": "cmap"
+            },
+            {
+              "error": null,
+              "length": 182,
+              "sha256": "fb999a3065f1d1b7c0197ef7a4df7493dfdb731b768061ecc5ce18a3b651e2be",
+              "tag": "fvar"
+            },
+            {
+              "error": null,
+              "length": 8,
+              "sha256": "4ca731f86ad506ac0e320283dc9461926346de3c4d91d539ea7f6620d3826940",
+              "tag": "gasp"
+            },
+            {
+              "error": null,
+              "length": 260037,
+              "sha256": "2fbab70c9a456005abff47dabfc3f620673e9f5fdc834a1c9b633fee747ea33d",
+              "tag": "glyf"
+            },
+            {
+              "error": null,
+              "length": 998112,
+              "sha256": "907d87ae095f181f5c17c4a345c1d141dcf6cc40f3240efb2d9cd21b16738ca3",
+              "tag": "gvar"
+            },
+            {
+              "error": null,
+              "length": 54,
+              "sha256": "b537b465139e37cfe0c0da40330ae6cdb25c946d3d9ad594d6f3749c502b68ce",
+              "tag": "head"
+            },
+            {
+              "error": null,
+              "length": 36,
+              "sha256": "57daba16bc6b16c9164a01aa704c77b3f4f5999db06ae89dfedf7179c567d634",
+              "tag": "hhea"
+            },
+            {
+              "error": null,
+              "length": 15536,
+              "sha256": "a8c9ba5869469877aa94582de814e2de97bf40f2d82f0149bf275cd9c4519c00",
+              "tag": "hmtx"
+            },
+            {
+              "error": null,
+              "length": 15540,
+              "sha256": "193ecbb547558ea0dba3b89722dfcbd2860ecdc877ca058afef0cad222f2ebbf",
+              "tag": "loca"
+            },
+            {
+              "error": null,
+              "length": 32,
+              "sha256": "d3509db708e8aa3ff0a90b4ee3001da23f5af8124f917d7cf70d32ada4a62ace",
+              "tag": "maxp"
+            },
+            {
+              "error": null,
+              "length": 2739,
+              "sha256": "c9a669b88c71496e69e32a4563b8eaad6b9aaa2a715057970b756fb35e3c8e97",
+              "tag": "name"
+            },
+            {
+              "error": null,
+              "length": 42975,
+              "sha256": "e3f312c08d0ddbca3248b95c748ccc034d987955a3ad0e9ff8abfc8565abc1f9",
+              "tag": "post"
+            },
+            {
+              "error": null,
+              "length": 7,
+              "sha256": "907c4106ff9989c1805827d5581bdf107a253b098cb71eb374f5e47c35604452",
+              "tag": "prep"
+            }
+          ],
+          "variation": {
+            "HVAR": {
+              "advance_mapping": {
+                "entry_format": 24,
+                "format": 0,
+                "map_count": 3884,
+                "sha256": "4532e25a832c55c580b5ddd2b1a22bd01c2de3539097e4310a36d930c25070df"
+              },
+              "item_variation_store": {
+                "data_digest": "2dd29dcc38e7014ca7a19ee98d9476d56789f09dabb628c27249381561e20e54",
+                "data_sha256": [
+                  "0b587ed53ae194d64829e24ad2775c7db2ecba4d2b99ff5b8ee3d238fa73fda8",
+                  "9d3061f2fe6075e6cf0ab29316d9585ae502a4ab2970679d37950c0fbaa89d6b",
+                  "a33aaed125c2f1f79415319f2b14f79cce716612b4cf94ad68da71aec3813426",
+                  "edcc76f718597a63856bde237106b76fb3a86ae3df68393c1cf6a165f7e23c60",
+                  "209028c2d2bd1bf3b9a7583ee480c54449b5b4f08f8fc0ac78fcc2c715168b87",
+                  "e8654c89addca68d12f572a3aaaa2a8cd5877b33a8c715f83ee7863c0181dac2",
+                  "142725d0e17b372726edc24b28450e60066855d5a97490713d569668a604ff54",
+                  "4780174d00dc395aae6a29ae5385e924d8e68a869d1513681e9870759a8f3c90",
+                  "cc1eb43bdf1cae229e05fdb4c20f8550a21f29d863d03940b6a00b6ee3576a47",
+                  "d4602baf23c09f41df0b97a087cb4c4928894cb0ff3548f934a3c6924d9418f3",
+                  "9a00c39630ced6e5d9207368c2f50d23c9aed50859042b18f454dc2826b0fb1c",
+                  "3189bea8e14b9a99c3f2db11bf1307d940de903c1a85c76ad8104d8628b0fc36",
+                  "248d9929127bacaefbf00a8dda3b5213feb2498e501dbea2ab7d495fb8ab5fd6",
+                  "8da17edde48bab3a03b6eff49f9430c4e474bd5ed6795dbe6792b39c93df755a",
+                  "9432cfabd550c3f190e15bce7fa334be23f9c79077cdef38c767f0a1b66a016d",
+                  "b3d1dc92ac2503675f8ef688b420608830676deecc2282b57d3bc16fcb363ada",
+                  "312d0cd07468f6413efcef90f43f0adbe0f06e9c853b1b69db85d9b8e8a948ed",
+                  "2f525c61fae7afcb721d8d2d2ef5a3bcbe1d1045fabf751cc6c3c3910a59ac45",
+                  "a918fd7171ff50119fbb4b337066799eb29e77aef5224b7b64625c2289353cbf",
+                  "a4446aaa5f9d3c5e957ae1c936dcd273aadb86d007326baac1d38f7ba5771f08",
+                  "84bee55da67c0bf16544a68c427b89475aae91679afe7c871497061d5a75d0d8",
+                  "edf193e25e3996cacab46203080c9d923992b0517afc2119c92b44b229f6eae2"
+                ],
+                "item_data_count": 22,
+                "region_count": 9,
+                "regions_sha256": "b4267a94ccab4d6149f5fa2bc960dd2fc787b822d2084c38e096da98524083c0"
+              },
+              "lsb_mapping": null,
+              "rsb_mapping": null,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "MVAR": {
+              "item_variation_store": {
+                "data_digest": "4d7693bb4cc412dc564565f39bd4e0b7e39ba91ea247f1d43a9e060e93f5f373",
+                "data_sha256": [
+                  "6738db528ce9033c376e599712bdae795807da9eaa4a1caf6828bde20a02be5d"
+                ],
+                "item_data_count": 1,
+                "region_count": 5,
+                "regions_sha256": "6f32ccfa4bcc8ec115c7ff32d2ca03d65fec9dbd0aa5d6fcce151d773ec20d88"
+              },
+              "value_records": [
+                {
+                  "inner": 1,
+                  "outer": 0,
+                  "tag": "stro"
+                },
+                {
+                  "inner": 0,
+                  "outer": 0,
+                  "tag": "xhgt"
+                }
+              ],
+              "version": [
+                1,
+                0
+              ]
+            },
+            "STAT": {
+              "axes": [
+                {
+                  "name_id": 256,
+                  "ordering": 0,
+                  "tag": "wght"
+                },
+                {
+                  "name_id": 257,
+                  "ordering": 1,
+                  "tag": "wdth"
+                },
+                {
+                  "name_id": 319,
+                  "ordering": 2,
+                  "tag": "ital"
+                }
+              ],
+              "axis_values": [
+                {
+                  "axis_index": 0,
+                  "flags": 0,
+                  "format": 1,
+                  "value_name_id": 297,
+                  "value_raw": 6553600
+                },
+                {
+                  "axis_index": 0,
+                  "flags": 0,
+                  "format": 1,
+                  "value_name_id": 299,
+                  "value_raw": 13107200
+                },
+                {
+                  "axis_index": 0,
+                  "flags": 0,
+                  "format": 1,
+                  "value_name_id": 301,
+                  "value_raw": 19660800
+                },
+                {
+                  "axis_index": 0,
+                  "flags": 2,
+                  "format": 3,
+                  "linked_value_raw": 45875200,
+                  "value_name_id": 2,
+                  "value_raw": 26214400
+                },
+                {
+                  "axis_index": 0,
+                  "flags": 0,
+                  "format": 1,
+                  "value_name_id": 305,
+                  "value_raw": 32768000
+                },
+                {
+                  "axis_index": 0,
+                  "flags": 0,
+                  "format": 1,
+                  "value_name_id": 307,
+                  "value_raw": 39321600
+                },
+                {
+                  "axis_index": 0,
+                  "flags": 0,
+                  "format": 1,
+                  "value_name_id": 309,
+                  "value_raw": 45875200
+                },
+                {
+                  "axis_index": 0,
+                  "flags": 0,
+                  "format": 1,
+                  "value_name_id": 311,
+                  "value_raw": 52428800
+                },
+                {
+                  "axis_index": 0,
+                  "flags": 0,
+                  "format": 1,
+                  "value_name_id": 313,
+                  "value_raw": 58982400
+                },
+                {
+                  "axis_index": 1,
+                  "flags": 0,
+                  "format": 1,
+                  "value_name_id": 315,
+                  "value_raw": 4096000
+                },
+                {
+                  "axis_index": 1,
+                  "flags": 0,
+                  "format": 1,
+                  "value_name_id": 316,
+                  "value_raw": 4915200
+                },
+                {
+                  "axis_index": 1,
+                  "flags": 0,
+                  "format": 1,
+                  "value_name_id": 317,
+                  "value_raw": 5734400
+                },
+                {
+                  "axis_index": 1,
+                  "flags": 2,
+                  "format": 1,
+                  "value_name_id": 318,
+                  "value_raw": 6553600
+                },
+                {
+                  "axis_index": 2,
+                  "flags": 2,
+                  "format": 3,
+                  "linked_value_raw": 65536,
+                  "value_name_id": 320,
+                  "value_raw": 0
+                }
+              ],
+              "elided_fallback_name_id": 2,
+              "version": [
+                1,
+                1
+              ]
+            },
+            "VVAR": null,
+            "gvar": {
+              "axis_count": 2,
+              "flags": 1,
+              "glyph_count": 3884,
+              "glyphs_digest": "621dd2b7bc2e94fc7ae467d7b006a93f809998ab20cb642681c680dffe8307bc",
+              "glyphs_with_data": 3642,
+              "shared_tuple_count": 7,
+              "shared_tuples_sha256": "eb28b4b01e504ba44abc5c6ccaadb0c1f417b3a30887d41166f200f195ac5116",
+              "version": [
+                1,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "metadata/eager": {
+      "same_as": "metadata/lazy"
+    },
+    "metadata/lazy": {
+      "ok": [
+        {
+          "cmap": null,
+          "file_sha256": "511cc04b442ffcc3b24d65c2cc780bdffaf482b20ba0aebdc8f27b37017ff0f5",
+          "format": "ttf",
+          "fvar": null,
+          "header_fields": {
+            "OS/2": {
+              "ach_vend_id": "GOOG",
+              "fs_selection": 192,
+              "fs_type": 0,
+              "panose": [
+                2,
+                11,
+                5,
+                2,
+                4,
+                5,
+                4,
+                2,
+                2,
+                4
+              ],
+              "s_cap_height": 714,
+              "s_family_class": 0,
+              "s_typo_ascender": 1069,
+              "s_typo_descender": -293,
+              "s_typo_line_gap": 0,
+              "sx_height": 536,
+              "ul_code_page_range1": 415,
+              "ul_code_page_range2": 0,
+              "ul_unicode_range1": 3758097151,
+              "ul_unicode_range2": 1073750047,
+              "ul_unicode_range3": 134217769,
+              "ul_unicode_range4": 1048576,
+              "us_break_char": 32,
+              "us_default_char": 0,
+              "us_first_char_index": 0,
+              "us_last_char_index": 65535,
+              "us_max_context": 4,
+              "us_weight_class": 400,
+              "us_width_class": 5,
+              "us_win_ascent": 1124,
+              "us_win_descent": 395,
+              "version": 4,
+              "x_avg_char_width": 577,
+              "y_strikeout_position": 322,
+              "y_strikeout_size": 50,
+              "y_subscript_x_offset": 0,
+              "y_subscript_x_size": 650,
+              "y_subscript_y_offset": 75,
+              "y_subscript_y_size": 600,
+              "y_superscript_x_offset": 0,
+              "y_superscript_x_size": 650,
+              "y_superscript_y_offset": 350,
+              "y_superscript_y_size": 600
+            },
+            "head": {
+              "checksum_adjustment": 3866326006,
+              "created_raw": 3716207591,
+              "flags": 3,
+              "font_direction_hint": 2,
+              "font_revision_raw": 132055,
+              "glyph_data_format": 0,
+              "index_to_loc_format": 1,
+              "lowest_rec_ppem": 6,
+              "mac_style": 0,
+              "magic_number": 1594834165,
+              "modified_raw": 3814965212,
+              "units_per_em": 1000,
+              "version_raw": 65536,
+              "x_max": 2800,
+              "x_min": -621,
+              "y_max": 1067,
+              "y_min": -389
+            },
+            "hhea": {
+              "advance_width_max": 2840,
+              "ascent": 1069,
+              "caret_offset": 0,
+              "caret_slope_rise": 1000,
+              "caret_slope_run": 0,
+              "descent": -293,
+              "line_gap": 0,
+              "metric_data_format": 0,
+              "min_left_side_bearing": -621,
+              "min_right_side_bearing": -620,
+              "number_of_h_metrics": 3884,
+              "version_raw": 65536,
+              "x_max_extent": 2800
+            },
+            "maxp": {
+              "max_component_depth": 1,
+              "max_component_elements": 4,
+              "max_composite_contours": 6,
+              "max_composite_points": 113,
+              "max_contours": 24,
+              "max_function_defs": 0,
+              "max_instruction_defs": 0,
+              "max_points": 273,
+              "max_size_of_instructions": 0,
+              "max_stack_elements": 0,
+              "max_storage": 0,
+              "max_twilight_points": 0,
+              "max_zones": 1,
+              "num_glyphs": 3884,
+              "version_raw": 65536
+            }
+          },
+          "hmtx_metrics": null,
+          "index": 0,
+          "layout": {
+            "GPOS": null,
+            "GSUB": null
+          },
+          "lazy": true,
+          "mode": "metadata",
+          "names": [
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 297,
+              "platform_id": 1,
+              "string": "Thin"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 298,
+              "platform_id": 1,
+              "string": "NotoSans-Thin"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 299,
+              "platform_id": 1,
+              "string": "ExtraLight"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 300,
+              "platform_id": 1,
+              "string": "NotoSans-ExtraLight"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 301,
+              "platform_id": 1,
+              "string": "Light"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 302,
+              "platform_id": 1,
+              "string": "NotoSans-Light"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 303,
+              "platform_id": 1,
+              "string": "Regular"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 304,
+              "platform_id": 1,
+              "string": "NotoSans-Regular"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 305,
+              "platform_id": 1,
+              "string": "Medium"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 306,
+              "platform_id": 1,
+              "string": "NotoSans-Medium"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 307,
+              "platform_id": 1,
+              "string": "SemiBold"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 308,
+              "platform_id": 1,
+              "string": "NotoSans-SemiBold"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 309,
+              "platform_id": 1,
+              "string": "Bold"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 310,
+              "platform_id": 1,
+              "string": "NotoSans-Bold"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 311,
+              "platform_id": 1,
+              "string": "ExtraBold"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 312,
+              "platform_id": 1,
+              "string": "NotoSans-ExtraBold"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 313,
+              "platform_id": 1,
+              "string": "Black"
+            },
+            {
+              "encoding_id": 0,
+              "language_id": 0,
+              "name_id": 314,
+              "platform_id": 1,
+              "string": "NotoSans-Black"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 0,
+              "platform_id": 3,
+              "string": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 1,
+              "platform_id": 3,
+              "string": "Noto Sans"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 2,
+              "platform_id": 3,
+              "string": "Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 3,
+              "platform_id": 3,
+              "string": "2.015;GOOG;NotoSans-Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 4,
+              "platform_id": 3,
+              "string": "Noto Sans Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 5,
+              "platform_id": 3,
+              "string": "Version 2.015"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 6,
+              "platform_id": 3,
+              "string": "NotoSans-Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 7,
+              "platform_id": 3,
+              "string": "Noto is a trademark of Google LLC."
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 8,
+              "platform_id": 3,
+              "string": "Monotype Imaging Inc."
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 9,
+              "platform_id": 3,
+              "string": "Monotype Design Team"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 10,
+              "platform_id": 3,
+              "string": "Designed by Monotype design team, Irene Vlachou."
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 11,
+              "platform_id": 3,
+              "string": "http://www.google.com/get/noto/"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 12,
+              "platform_id": 3,
+              "string": "http://www.monotype.com/studio"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 13,
+              "platform_id": 3,
+              "string": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 14,
+              "platform_id": 3,
+              "string": "https://openfontlicense.org"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 25,
+              "platform_id": 3,
+              "string": "NotoSans"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 256,
+              "platform_id": 3,
+              "string": "Weight"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 257,
+              "platform_id": 3,
+              "string": "Width"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 293,
+              "platform_id": 3,
+              "string": "florin symbol"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 294,
+              "platform_id": 3,
+              "string": "Titling Alternates I and J for titling and all cap settings"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 295,
+              "platform_id": 3,
+              "string": "Accented Greek SC"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 296,
+              "platform_id": 3,
+              "string": "iota adscript"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 297,
+              "platform_id": 3,
+              "string": "Thin"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 298,
+              "platform_id": 3,
+              "string": "NotoSans-Thin"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 299,
+              "platform_id": 3,
+              "string": "ExtraLight"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 300,
+              "platform_id": 3,
+              "string": "NotoSans-ExtraLight"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 301,
+              "platform_id": 3,
+              "string": "Light"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 302,
+              "platform_id": 3,
+              "string": "NotoSans-Light"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 303,
+              "platform_id": 3,
+              "string": "Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 304,
+              "platform_id": 3,
+              "string": "NotoSans-Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 305,
+              "platform_id": 3,
+              "string": "Medium"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 306,
+              "platform_id": 3,
+              "string": "NotoSans-Medium"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 307,
+              "platform_id": 3,
+              "string": "SemiBold"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 308,
+              "platform_id": 3,
+              "string": "NotoSans-SemiBold"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 309,
+              "platform_id": 3,
+              "string": "Bold"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 310,
+              "platform_id": 3,
+              "string": "NotoSans-Bold"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 311,
+              "platform_id": 3,
+              "string": "ExtraBold"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 312,
+              "platform_id": 3,
+              "string": "NotoSans-ExtraBold"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 313,
+              "platform_id": 3,
+              "string": "Black"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 314,
+              "platform_id": 3,
+              "string": "NotoSans-Black"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 315,
+              "platform_id": 3,
+              "string": "ExtraCondensed"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 316,
+              "platform_id": 3,
+              "string": "Condensed"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 317,
+              "platform_id": 3,
+              "string": "SemiCondensed"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 318,
+              "platform_id": 3,
+              "string": "Normal"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 319,
+              "platform_id": 3,
+              "string": "Italic"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 320,
+              "platform_id": 3,
+              "string": "Roman"
+            }
+          ],
+          "outlines": {
+            "count": 0,
+            "digest": null,
+            "kind": null
+          },
+          "post": {
+            "glyph_name_count": 3884,
+            "glyph_names_sha256": "87a3f1332122e47de237aea7efd603b5b0bd4196be1c601ed5fa5d74066ac1c3",
+            "is_fixed_pitch": 0,
+            "italic_angle_raw": 0,
+            "max_mem_type1": 0,
+            "max_mem_type42": 0,
+            "min_mem_type1": 0,
+            "min_mem_type42": 0,
+            "underline_position": -100,
+            "underline_thickness": 50,
+            "version_raw": 131072
+          },
+          "tables": [
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "GDEF"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "GPOS"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "GSUB"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "HVAR"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "MVAR"
+            },
+            {
+              "error": null,
+              "length": 96,
+              "sha256": "2b102b8b6868dd057b970eb9414c4fa96c03c3679a80d8217982eab6ebe04320",
+              "tag": "OS/2"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "STAT"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "avar"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "cmap"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "fvar"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "gasp"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "glyf"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "gvar"
+            },
+            {
+              "error": null,
+              "length": 54,
+              "sha256": "b537b465139e37cfe0c0da40330ae6cdb25c946d3d9ad594d6f3749c502b68ce",
+              "tag": "head"
+            },
+            {
+              "error": null,
+              "length": 36,
+              "sha256": "57daba16bc6b16c9164a01aa704c77b3f4f5999db06ae89dfedf7179c567d634",
+              "tag": "hhea"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "hmtx"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "loca"
+            },
+            {
+              "error": null,
+              "length": 32,
+              "sha256": "d3509db708e8aa3ff0a90b4ee3001da23f5af8124f917d7cf70d32ada4a62ace",
+              "tag": "maxp"
+            },
+            {
+              "error": null,
+              "length": 2739,
+              "sha256": "c9a669b88c71496e69e32a4563b8eaad6b9aaa2a715057970b756fb35e3c8e97",
+              "tag": "name"
+            },
+            {
+              "error": null,
+              "length": 42975,
+              "sha256": "e3f312c08d0ddbca3248b95c748ccc034d987955a3ad0e9ff8abfc8565abc1f9",
+              "tag": "post"
+            },
+            {
+              "error": null,
+              "length": null,
+              "sha256": null,
+              "tag": "prep"
+            }
+          ],
+          "variation": {
+            "HVAR": null,
+            "MVAR": null,
+            "STAT": null,
+            "VVAR": null,
+            "gvar": null
+          }
+        }
+      ]
+    }
+  },
+  "schema": 1,
+  "tier": "ci"
+}

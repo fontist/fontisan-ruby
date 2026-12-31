@@ -1,0 +1,279 @@
+= Font Validation Framework
+
+== General
+
+Fontisan validates fonts with one profile-driven runner. A profile is YAML data
+(a named, ordered list of requirements) under
+`lib/fontisan/validation/profiles/`; the files are byte-identical to the Rust
+engine's profiles. Every entry point runs the same profile data and returns the
+same issues: `Fontisan.validate`, the CLI, `Fontisan::Reference.audit`,
+`Scan` indexability and the Rust native/ffi engine tiers.
+
+See `docs/validation-unification.md` for the design and
+`docs/guide/validation/` for the website documentation.
+
+== Validation profiles
+
+`indexability`:: Fast font discovery and indexing (10 requirements, metadata-only)
+
+`usability`:: Font installation compatibility (34 requirements)
+
+`production`:: Comprehensive production quality (42 requirements)
+
+`web`:: Web font embedding readiness (26 requirements: web-font requirements plus the web audit checks)
+
+`spec_compliance`:: Full OpenType specification compliance (42 requirements)
+
+`fontspector`:: The Fontspector universal profile (41 audit checks)
+
+`default`:: Basic model requirements + the 21 default audit checks (31 requirements; the default)
+
+`basic`:: 10 requirements (metadata-only core identity checks)
+
+`font_book`:: 34 requirements (imports `basic`)
+
+`opentype`:: 42 requirements (imports `font_book`)
+
+`web_font`:: 24 requirements (imports `basic`)
+
+`audit_default`:: 21 default audit checks
+
+`structural`, `ots`, `layout`, `variable`, `hinting`, `spec`, `per_table`:: Audit check sub-profiles (3, 1, 4, 1, 1, 12 and 10 checks)
+
+[source,shell]
+----
+$ fontisan validate --list
+Available validation profiles:
+  audit_default        - The 21 default audit checks (legacy CheckRegistry :default)
+  ...
+  default              - Default validation profile: the basic model requirements plus the default audit checks
+----
+
+== Command-line validation
+
+.Validate with default profile
+[example]
+====
+[source,shell]
+----
+$ fontisan validate font.ttf
+
+Font: font.ttf
+Status: VALID
+
+Summary:
+  Checks performed: 31
+  Passed: 31
+  Failed: 0
+
+Errors: 0
+Warnings: 0
+Info: 0
+----
+====
+
+.Validate for web use with summary
+[example]
+====
+[source,shell]
+----
+$ fontisan validate font.ttf -p web -S
+----
+====
+
+.Validation with table format output
+[example]
+====
+[source,shell]
+----
+$ fontisan validate font.ttf -T
+
+CHECK_ID                    | STATUS | SEVERITY | TABLE
+------------------------------------------------------------
+required_tables             | PASS   | error    | N/A
+name_version                | PASS   | error    | name
+family_name                 | PASS   | error    | name
+----
+====
+
+=== CLI options
+
+-p, --profile NAME:: Select the validation profile (default: `default`)
+
+-l, --list:: List available profiles
+
+-e, --exclude CHECKS:: Exclude specific requirement ids
+
+-f, --format FORMAT:: Output format: `text` (default), `yaml` or `json`
+
+-o, --output FILE:: Write the report to a file
+
+-r, --full-report:: Generate the full report
+
+-S, --summary-report:: Generate a brief summary
+
+-T, --table-report:: Generate the tabular report
+
+-R, --return-value-results:: Use the exit code to report the result (0=none,
+1=execution error, 2=fatal, 3=error, 4=warning, 5=info)
+
+-v, --verbose:: Verbose output
+
+-W, --suppress-warnings:: Suppress warning output
+
+-i, --font-index N:: Font index for TTC input (default: 0)
+
+-q, --quiet:: Suppress non-error output
+
+== Ruby API usage
+
+=== Using predefined profiles
+
+[source,ruby]
+----
+require 'fontisan'
+
+# Validate with the default profile
+report = Fontisan.validate('font.ttf')
+puts report.valid?  # => true or false
+
+# Validate with a specific profile
+report = Fontisan.validate('font.ttf', profile: :web)
+puts "Errors: #{report.summary.errors}"
+puts "Warnings: #{report.summary.warnings}"
+
+if report.valid?
+  puts "Font is valid for web use!"
+else
+  puts "Font has #{report.summary.errors} errors"
+end
+----
+
+=== Query validation results
+
+[source,ruby]
+----
+report = Fontisan.validate('font.ttf', profile: :production)
+
+# Get issues by severity
+fatal_issues = report.fatal_errors
+error_issues = report.errors_only
+warning_issues = report.warnings_only
+info_issues = report.info_only
+
+# Get issues by category (the requirement id)
+family_issues = report.issues_by_category('family_name')
+
+# Get check results
+failed_ids = report.failed_check_ids
+pass_rate = report.pass_rate
+failed_checks = report.failed_checks
+result = report.result_of(:family_name)
+
+# Export to different formats
+yaml_output = report.to_yaml
+json_output = report.to_json
+summary = report.to_summary  # "2 errors, 3 warnings, 0 info"
+----
+
+=== Reference facade
+
+[source,ruby]
+----
+Fontisan::Reference.audit('font.ttf', validate: true)         # default profile
+Fontisan::Reference.audit('font.ttf', validate: :fontspector)
+Fontisan::Reference.audit('font.ttf', validate: :production)  # any profile name
+----
+
+== Requirements
+
+A profile is an ordered list of requirements. Every requirement has an `id`
+(unique in the resolved profile; the issue `category`), a `type`, an optional
+`description`, and a `severity` (`error` by default).
+
+=== Generic model requirements
+
+Read the typed table model (`head`, `hhea`, `maxp`, `OS/2`, `post`, `name`,
+`cmap`) through `Fontisan::Validation::Model`:
+
+`tables_required`:: `tables: [tag, ...]` — every listed table is present
+
+`field_one_of`:: `table`, `field`, `values: [...]` — the value is one of `values`
+
+`field_range`:: `table`, `field`, `min?`, `max?`, `abs?` — the value (or its
+absolute value) is inside the inclusive range
+
+`field_relation`:: `left`, `op`, `right` — model paths compared with `<`, `<=`,
+`>`, `>=`, `==` or `!=`
+
+`field_any_nonzero`, `field_all_nonzero`:: `table`, `fields: [...]` — at least
+one / every listed field is non-zero
+
+`field_nonempty`:: `table`, `field` — the text/byte field is not empty
+
+`name_record`:: `platform_id`, `encoding_id`, `language_id` — the `name` table
+has such a record
+
+`name_value`:: `name_id`, `pattern?` — the English name value exists and
+matches the regex
+
+=== Semantic requirements
+
+`cmap_unicode_mapping`, `cmap_bmp_coverage`, `cmap_format4`,
+`cmap_glyph_indices`, `glyf_accessible`, `glyf_no_clipping`,
+`glyf_valid_contours`.
+
+=== Named checks
+
+`type: check` with `check: <code>` runs the audit check registered under
+`<code>` (`Fontisan::Audit::CheckRegistry.check_for(code)`). A check emits its
+own issues and severities.
+
+== Creating custom validation
+
+=== Profile YAML
+
+Add a YAML file under `lib/fontisan/validation/profiles/` (the `name` matches
+the file name) that imports existing profiles and adds requirements:
+
+[source,yaml]
+----
+name: my_release
+description: "Release gate"
+import: [opentype, fontspector]
+loading_mode: full
+severity_threshold: warning
+requirements:
+  - id: family_name
+    type: name_value
+    name_id: 1
+    severity: error
+----
+
+=== Explicit requirement lists
+
+[source,ruby]
+----
+font = Fontisan::FontLoader.load('font.ttf', mode: :metadata)
+
+requirements = [
+  Fontisan::Validation::Requirements::FieldRangeRequirement.new(
+    id: "units_per_em", severity: "error",
+    table: "head", field: "units_per_em", min: 16, max: 16384
+  ),
+]
+
+result = Fontisan::Validation::Runner.validate_requirements(font, requirements)
+result.issues.each { |issue| puts "#{issue.category}: #{issue.message}" }
+----
+
+Custom requirements subclass `Fontisan::Validation::Requirement` and implement
+`#evaluate(font)` returning `Models::ValidationReport::Issue` records (`#issue`
+builds one with the requirement's id and severity).
+
+=== Audit checks
+
+Named checks subclass `Fontisan::Audit::Check` and implement `.call(font)` and
+`.code`; add a `when :<code>` branch to
+`Fontisan::Audit::CheckRegistry.check_for` to make the code resolvable from a
+profile.

@@ -1,9 +1,8 @@
 //! Embeds the engine version this binary is compiled against, read from the
 //! `fontisan` dependency's `version = "..."` in this crate's own Cargo.toml
 //! (the one place a repin edits), as `FONTISAN_ENGINE_REV`. The Ruby side
-//! compares it with `Fontisan::Ruby::Native::ENGINE_REV`, so a binary built
-//! from an older engine version counts as unavailable instead of serving old
-//! behaviour.
+//! compares it with `Fontisan::Native::ENGINE_REV`, so a binary built from an
+//! older engine version counts as unavailable instead of serving old behaviour.
 use std::{env, fs, path::PathBuf};
 
 fn main() {

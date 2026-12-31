@@ -1,5 +1,5 @@
 # Workspace root for rb-sys (it infers the crate from `cargo metadata` at the gem
-# root). The only member is the :native tier of the fontisan-ruby face.
+# root). The only member is the :native tier.
 [workspace]
 members = ["ext/fontisan_native"]
 resolver = "2"

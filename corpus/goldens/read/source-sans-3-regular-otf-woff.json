@@ -1,0 +1,2145 @@
+{
+  "audit": {
+    "default": {
+      "ok": [
+        {
+          "axes": [],
+          "bold": false,
+          "cmap_subtables": [
+            4,
+            6,
+            12
+          ],
+          "family_name": "Source Sans 3",
+          "features": [
+            "aalt",
+            "c2sc",
+            "case",
+            "ccmp",
+            "cv01",
+            "cv02",
+            "cv03",
+            "cv04",
+            "cv05",
+            "cv06",
+            "cv07",
+            "cv08",
+            "cv09",
+            "cv10",
+            "cv11",
+            "cv12",
+            "cv13",
+            "cv14",
+            "cv15",
+            "cv16",
+            "cv17",
+            "cv18",
+            "cv19",
+            "dlig",
+            "dnom",
+            "frac",
+            "hlig",
+            "kern",
+            "liga",
+            "locl",
+            "mark",
+            "mkmk",
+            "numr",
+            "onum",
+            "ordn",
+            "pnum",
+            "salt",
+            "sinf",
+            "size",
+            "smcp",
+            "ss01",
+            "ss02",
+            "ss03",
+            "ss04",
+            "ss05",
+            "ss06",
+            "ss07",
+            "ss08",
+            "ss09",
+            "ss10",
+            "subs",
+            "sups",
+            "titl",
+            "zero"
+          ],
+          "font_revision_raw": 200015,
+          "full_name": "Source Sans 3",
+          "is_variable": false,
+          "italic": false,
+          "num_fonts_in_source": 1,
+          "opentype_scripts": [
+            "DFLT",
+            "cyrl",
+            "grek",
+            "latn"
+          ],
+          "panose": "2 11 5 3 3 4 3 2 2 4",
+          "postscript_name": "SourceSans3-Regular",
+          "source_file": "SourceSans3-Regular.otf.woff",
+          "source_format": "woff",
+          "source_sha256": "1e4d7d425e9ace7d40defb608000157205b82b5edb2f966bbcd04b55d674b719",
+          "subfamily_name": "Regular",
+          "total_codepoints": 1614,
+          "total_glyphs": 2478,
+          "version": "Version 3.052;hotconv 1.1.0;makeotfexe 2.6.0",
+          "weight_class": 400,
+          "width_class": 5
+        }
+      ]
+    },
+    "fontspector": {
+      "ok": [
+        {
+          "axes": [],
+          "bold": false,
+          "cmap_subtables": [
+            4,
+            6,
+            12
+          ],
+          "family_name": "Source Sans 3",
+          "features": [
+            "aalt",
+            "c2sc",
+            "case",
+            "ccmp",
+            "cv01",
+            "cv02",
+            "cv03",
+            "cv04",
+            "cv05",
+            "cv06",
+            "cv07",
+            "cv08",
+            "cv09",
+            "cv10",
+            "cv11",
+            "cv12",
+            "cv13",
+            "cv14",
+            "cv15",
+            "cv16",
+            "cv17",
+            "cv18",
+            "cv19",
+            "dlig",
+            "dnom",
+            "frac",
+            "hlig",
+            "kern",
+            "liga",
+            "locl",
+            "mark",
+            "mkmk",
+            "numr",
+            "onum",
+            "ordn",
+            "pnum",
+            "salt",
+            "sinf",
+            "size",
+            "smcp",
+            "ss01",
+            "ss02",
+            "ss03",
+            "ss04",
+            "ss05",
+            "ss06",
+            "ss07",
+            "ss08",
+            "ss09",
+            "ss10",
+            "subs",
+            "sups",
+            "titl",
+            "zero"
+          ],
+          "font_revision_raw": 200015,
+          "full_name": "Source Sans 3",
+          "is_variable": false,
+          "italic": false,
+          "num_fonts_in_source": 1,
+          "opentype_scripts": [
+            "DFLT",
+            "cyrl",
+            "grek",
+            "latn"
+          ],
+          "panose": "2 11 5 3 3 4 3 2 2 4",
+          "postscript_name": "SourceSans3-Regular",
+          "source_file": "SourceSans3-Regular.otf.woff",
+          "source_format": "woff",
+          "source_sha256": "1e4d7d425e9ace7d40defb608000157205b82b5edb2f966bbcd04b55d674b719",
+          "subfamily_name": "Regular",
+          "total_codepoints": 1614,
+          "total_glyphs": 2478,
+          "validation_issues": [
+            {
+              "category": "sfnt_version",
+              "message": "Check sfnt_version failed to execute: NoMethodError: undefined method 'sfnt_version' for an instance of Fontisan::WoffHeader",
+              "severity": "fatal"
+            },
+            {
+              "category": "dsig",
+              "location": "tables.DSIG",
+              "message": "This font has a digital signature (DSIG table) which is only required on old programs like MS Office 2013 in order to work properly. The current recommendation is to completely remove the DSIG table.",
+              "severity": "warning"
+            },
+            {
+              "category": "soft_hyphen",
+              "location": "cmap.U+00AD",
+              "message": "This font has a 'Soft Hyphen' character. The 'Soft Hyphen' character is used to mark a hyphenation possibility within a word, but it is recommended to not include it in the font at all, because discretionary hyphenation should be handled at the level of the shaping engine, not the font.",
+              "severity": "warning"
+            },
+            {
+              "category": "math_signs_width",
+              "location": "hmtx.advanceWidth",
+              "message": "The most common width is 497 among a set of 16 math glyphs. The following math glyphs have a different width, though:\nwidth=540: uni2237",
+              "severity": "warning"
+            },
+            {
+              "category": "required_tables",
+              "message": "Check required_tables failed to execute: NoMethodError: undefined method 'sfnt_version' for an instance of Fontisan::WoffHeader",
+              "severity": "fatal"
+            },
+            {
+              "category": "mandatory_glyphs",
+              "location": "glyph.0.outline",
+              "message": ".notdef has 5 contours. It looks like it is a TOFU with a cross.",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/261",
+              "message": "Name table record 3/1/1032/261 has repeated characters `μ`:\n`Γράμμα Ενγκ σε σχήμα Ν [ Ŋ ] (Σάμη)`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/262",
+              "message": "Name table record 3/1/1032/262 has repeated characters `λ`:\n`Εναλλακτικά φωνητικά γράμματα [ ɑ ꞵ ɣ ɩ ʊ ɸ ꭓ ] (ΔΦΑ)`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/262",
+              "message": "Name table record 3/1/1032/262 has repeated characters `μ`:\n`Εναλλακτικά φωνητικά γράμματα [ ɑ ꞵ ɣ ɩ ʊ ɸ ꭓ ] (ΔΦΑ)`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/264",
+              "message": "Name table record 3/1/1032/264 has repeated characters `λ`:\n`Εναλλακτικό θ`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/265",
+              "message": "Name table record 3/1/1032/265 has repeated characters `λ`:\n`Εναλλακτικό φ`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/266",
+              "message": "Name table record 3/1/1032/266 has repeated characters `λ`:\n`Κυριλλικό μικρό γράμμα με κάθετη επέκταση [ ж к ю ] (Βουλγαρικά)`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/266",
+              "message": "Name table record 3/1/1032/266 has repeated characters `μ`:\n`Κυριλλικό μικρό γράμμα με κάθετη επέκταση [ ж к ю ] (Βουλγαρικά)`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/267",
+              "message": "Name table record 3/1/1032/267 has repeated characters `λ`:\n`Κυριλλικό ρέων μπε [ б ] (Σέρβικα)`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/268",
+              "message": "Name table record 3/1/1032/268 has repeated characters `λ`:\n`Κυριλλικά ρέων γράμματα [ в г д з и й п т ц ш щ ѝ ]`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/268",
+              "message": "Name table record 3/1/1032/268 has repeated characters `μ`:\n`Κυριλλικά ρέων γράμματα [ в г д з и й п т ц ш щ ѝ ]`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/269",
+              "message": "Name table record 3/1/1032/269 has repeated characters `λ`:\n`Κυριλλικά γεωμετρικά γράμματα [ Д Л Љ д л љ ]`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/269",
+              "message": "Name table record 3/1/1032/269 has repeated characters `μ`:\n`Κυριλλικά γεωμετρικά γράμματα [ Д Л Љ д л љ ]`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/270",
+              "message": "Name table record 3/1/1032/270 has repeated characters `λ`:\n`Κυριλλικά απλά γράμματα [ Ж К ж к ӏ ]`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/270",
+              "message": "Name table record 3/1/1032/270 has repeated characters `μ`:\n`Κυριλλικά απλά γράμματα [ Ж К ж к ӏ ]`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/276",
+              "message": "Name table record 3/1/1032/276 has repeated characters `λ`:\n`Εναλλακτικά β θ φ`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/278",
+              "message": "Name table record 3/1/1032/278 has repeated characters `λ`:\n`Εναλλακτικό θ`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/279",
+              "message": "Name table record 3/1/1032/279 has repeated characters `λ`:\n`Εναλλακτικό φ`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1032/282",
+              "message": "Name table record 3/1/1032/282 has repeated characters `μ`:\n`ΓράμμαΕνγκ σε σχήμα Ν [ Ŋ ] (Σάμη)`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1033/0",
+              "message": "Name table record 3/1/1033/0 has repeated characters `/`:\n`© 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1033/11",
+              "message": "Name table record 3/1/1033/11 has repeated characters `/`:\n`http://www.adobe.com/type`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1033/13",
+              "message": "Name table record 3/1/1033/13 has repeated characters `/`:\n`This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL. This Font Software is distributed on an ‘AS IS’ BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1033/14",
+              "message": "Name table record 3/1/1033/14 has repeated characters `/`:\n`http://scripts.sil.org/OFL`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1049/260",
+              "message": "Name table record 3/1/1049/260 has repeated characters `н`:\n`Огонэки центрированные [ Ą Ę ą ę ų ] (На-Дене)`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1049/261",
+              "message": "Name table record 3/1/1049/261 has repeated characters `а`:\n`Энг N-образная [ Ŋ ] (Саамская)`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1049/269",
+              "message": "Name table record 3/1/1049/269 has repeated characters `л`:\n`Кириллические курсивные буквы [ в г д з и й п т ц ш щ ѝ ]`",
+              "severity": "info"
+            },
+            {
+              "category": "name/repeating_characters",
+              "location": "name.3/1/1049/278",
+              "message": "Name table record 3/1/1049/278 has repeated characters `л`:\n`Кириллические курсивные буквы [ в г д з и й п т ц ш щ ѝ ]`",
+              "severity": "info"
+            },
+            {
+              "category": "opentype/fsselection_wws",
+              "location": "OS/2.fsSelection",
+              "message": "OS/2 fsSelection WWS bit is not set, and the font does not have name IDs 21/22 (WWS Family/Subfamily). If the font's naming is WWS-conformant, the WWS bit should be set.",
+              "severity": "warning"
+            },
+            {
+              "category": "opentype/xavgcharwidth",
+              "location": "OS/2.xAvgCharWidth",
+              "message": "OS/2 xAvgCharWidth is 519 but it should be 520 which corresponds to the average of the widths of all glyphs in the font. These are similar values, which may be a symptom of the slightly different calculation of the xAvgCharWidth value in font editors. There's further discussion on this at https://github.com/fonttools/fontbakery/issues/1622",
+              "severity": "info"
+            },
+            {
+              "category": "ligature_carets",
+              "location": "GDEF.ligCaretList",
+              "message": "This font lacks caret position values for ligature glyphs on its GDEF table.",
+              "severity": "warning"
+            },
+            {
+              "category": "googlefonts/separator_glyphs",
+              "location": "cmap",
+              "message": "Missing separator glyph U+2028",
+              "severity": "warning"
+            },
+            {
+              "category": "googlefonts/separator_glyphs",
+              "location": "cmap",
+              "message": "Missing separator glyph U+2029",
+              "severity": "warning"
+            },
+            {
+              "category": "googlefonts/use_typo_metrics",
+              "location": "OS/2.fsSelection",
+              "message": "OS/2.fsSelection bit 7 (USE_TYPO_METRICS) was NOT set.",
+              "severity": "error"
+            },
+            {
+              "category": "opentype/GDEF_mark_chars",
+              "location": "GDEF.glyphClassDef",
+              "message": "The following mark characters should be in the GDEF mark glyph class:\n\n* U+0310 (uni0310)\n* U+0337 (uni0337)\n* U+0338 (uni0338)\n* U+034F (uni034F)\n* U+035C (uni035C)\n* U+035E (uni035E)\n* U+035F (uni035F)\n* U+0361 (uni0361)\n* U+1DCD (uni1DCD)",
+              "severity": "warning"
+            },
+            {
+              "category": "opentype/hmtx_cff_num_glyphs",
+              "location": "hmtx.numberOfHMetrics",
+              "message": "Mismatch in number of glyphs between the \"hmtx\" table and the \"cff\" table.",
+              "severity": "error"
+            },
+            {
+              "category": "googlefonts/old_ttfautohint",
+              "location": "name.nameID.5",
+              "message": "Could not detect which version of ttfautohint was used in this font. It is typically specified as a comment in the font version entries of the 'name' table. Such font version strings are currently: Version 3.052;hotconv 1.1.0;makeotfexe 2.6.0",
+              "severity": "info"
+            },
+            {
+              "category": "googlefonts/name/license_url",
+              "location": "name.nameID.13",
+              "message": "Please consider using HTTPS URLs in the license description",
+              "severity": "warning"
+            },
+            {
+              "category": "valid_glyphnames",
+              "message": "Check valid_glyphnames failed to execute: NoMethodError: undefined method 'sfnt_version' for an instance of Fontisan::WoffHeader",
+              "severity": "fatal"
+            },
+            {
+              "category": "contour_count",
+              "location": "outlines",
+              "message": "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are\n     inferred from the typical amounts of contours observed in a\n     large collection of reference font families. The divergences\n     listed below may simply indicate a significantly different\n     design on some of your glyphs. On the other hand, some of these\n     may flag actual bugs in the font such as glyphs mapped to an\n     incorrect codepoint. Please consider reviewing the design and\n     codepoint assignment of these to make sure they are correct.\n\n\n    The following glyphs do not have the recommended number of contours:\n* uniA782 (U+A782): found 2, expected one of: [1]\n* uni2641 (U+2641): found 5, expected one of: [2, 3]",
+              "severity": "warning"
+            },
+            {
+              "category": "googlefonts/STAT/axis_order",
+              "location": "STAT",
+              "message": "All of the fonts lack a STAT table.",
+              "severity": "info"
+            },
+            {
+              "category": "googlefonts/meta/script_lang_tags",
+              "location": "meta",
+              "message": "This font file does not have a 'meta' table.",
+              "severity": "warning"
+            },
+            {
+              "category": "outline_jaggy_segments",
+              "location": "outlines",
+              "message": "The following glyphs have jaggy segments:\n\n* u1F16F (U+1F16F): Cubic(CubicBez { p0: (432.0, 88.0), p1: (436.0, 134.0), p2: (439.0, 174.0), p3: (440.0, 231.0) })/Line(Line { p0: (440.0, 231.0), p1: (440.0, 230.0) }) = 1.00508601 degrees\n* u1F16F (U+1F16F): Line(Line { p0: (304.0, 230.0), p1: (304.0, 231.0) })/Cubic(CubicBez { p0: (304.0, 231.0), p1: (305.0, 174.0), p2: (308.0, 134.0), p3: (312.0, 88.0) }) = 1.00508601 degrees",
+              "severity": "warning"
+            },
+            {
+              "category": "outline_semi_vertical",
+              "location": "outlines",
+              "message": "The following glyphs have semi-vertical/semi-horizontal lines:\n\n* uni0260 (U+0260): Line(Line { p0: (392.0, 578.0), p1: (393.0, 442.0) }) (angle: -89.58 degrees, expected: -90.00 degrees)\n* uni0256 (U+0256): Line(Line { p0: (394.0, 56.0), p1: (393.0, -80.0) }) (angle: -90.42 degrees, expected: -90.00 degrees)\n* uni0257 (U+0257): Line(Line { p0: (393.0, 575.0), p1: (394.0, 442.0) }) (angle: -89.57 degrees, expected: -90.00 degrees)\n* male (U+2642): Line(Line { p0: (611.0, 373.0), p1: (613.0, 645.0) }) (angle: 89.58 degrees, expected: 90.00 degrees)",
+              "severity": "warning"
+            },
+            {
+              "category": "missing_small_caps_glyphs",
+              "location": "GSUB.features",
+              "message": "The following letters did not take part in smcp substitutions:\n\n* uni0237\n* kgreenlandic\n* napostrophe\n* uni0250\n* uni0251\n* uni0252\n* uni0299\n* uniA7B5\n* uni0255\n* uni0256\n* uni02A3\n* uni02A4\n* uni02A5\n* uniAB66\n* uni1E9F\n* uni018D\n* uni0258\n* uni025A\n* uni025C\n* uni025D\n* uni025E\n* uni025F\n* uni0261\n* uni0262\n* uni029B\n* uni0265\n* uni0266\n* uni0267\n* uni029C\n* uni026A\n* uni1D7B\n* uni029D\n* uni029E\n* uni026D\n* uni026E\n* uni029F\n* uni026F\n* uni0270\n* uni0271\n* uni1D6F\n* uni0272\n* uni0273\n* uni1D70\n* uni0274\n* uni0264\n* uni0275\n* uni0276\n* uni0277\n* uni0278\n* uni0279\n* uni027A\n* uni027B\n* uni027D\n* uni027E\n* uni0280\n* uni0281\n* uni0282\n* uni0283\n* uni0284\n* uni0287\n* uni0288\n* uni02A6\n* uni02A7\n* uni02A8\n* uniAB67\n* uni1D7F\n* uni028B\n* uni2C71\n* uni028D\n* uni028E\n* uni028F\n* uni0290\n* uni0291\n* uni1D25\n* uni02A1\n* uni02A2\n* uni0298\n* uni027F\n* uni0285\n* f_f\n* f_f_i\n* f_f_l\n* uni03D9\n* uni03DB\n* uni03DD\n* uni03E1\n* uni1FBE\n* uni0192\n* uni2113\n* fi\n* fl",
+              "severity": "error"
+            },
+            {
+              "category": "missing_small_caps_glyphs",
+              "location": "GSUB.features",
+              "message": "The following letters did not take part in c2sc substitutions:\n\n* uniA7AE",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+019B",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+0256",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+0264",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+0265",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+0266",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+026F",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+0272",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+0275",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+027D",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+0280",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+0283",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+0288",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+028B",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+029D",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+03D9",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+03DB",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+03DD",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+03E1",
+              "severity": "error"
+            },
+            {
+              "category": "case_mapping",
+              "location": "cmap",
+              "message": "Missing case-swapping counterpart for U+A7B5",
+              "severity": "error"
+            },
+            {
+              "category": "soft_dotted",
+              "message": "The dot of soft dotted characters used in orthographies _must_ disappear in the following strings:\n\n* i̐\n* і́The dot of soft dotted characters _should_ disappear in other cases, for example:\n\n* j̐\n* į̐\n* ɉ̀\n* ɉ́\n* ɉ̂\n* ɉ̃\n* ɉ̄\n* ɉ̅\n* ɉ̆\n... and 104 others",
+              "severity": "warning"
+            },
+            {
+              "category": "googlefonts/font_names",
+              "location": "name.nameID.4",
+              "message": "Regular missing from full name",
+              "severity": "warning"
+            },
+            {
+              "category": "googlefonts/font_names",
+              "location": "name",
+              "message": "Font names are incorrect:\n\n| Name                       | Current             | Expected                  |\n|----------------------------|---------------------|---------------------------|\n| Family Name                | Source Sans 3       | Source Sans 3             |\n| Subfamily Name             | Regular             | Regular                   |\n| Full Name                  | **Source Sans 3**   | **Source Sans 3 Regular** |\n| Postscript Name            | SourceSans3-Regular | SourceSans3-Regular       |\n| Typographic Family Name    | N/A                 | N/A                       |\n| Typographic Subfamily Name | N/A                 | N/A                       |",
+              "severity": "error"
+            }
+          ],
+          "validation_summary": {
+            "error_count": 24,
+            "fatal_count": 3,
+            "info_count": 30,
+            "passed": false,
+            "total": 72,
+            "warning_count": 15
+          },
+          "version": "Version 3.052;hotconv 1.1.0;makeotfexe 2.6.0",
+          "weight_class": 400,
+          "width_class": 5
+        }
+      ]
+    },
+    "validate": {
+      "ok": [
+        {
+          "axes": [],
+          "bold": false,
+          "cmap_subtables": [
+            4,
+            6,
+            12
+          ],
+          "family_name": "Source Sans 3",
+          "features": [
+            "aalt",
+            "c2sc",
+            "case",
+            "ccmp",
+            "cv01",
+            "cv02",
+            "cv03",
+            "cv04",
+            "cv05",
+            "cv06",
+            "cv07",
+            "cv08",
+            "cv09",
+            "cv10",
+            "cv11",
+            "cv12",
+            "cv13",
+            "cv14",
+            "cv15",
+            "cv16",
+            "cv17",
+            "cv18",
+            "cv19",
+            "dlig",
+            "dnom",
+            "frac",
+            "hlig",
+            "kern",
+            "liga",
+            "locl",
+            "mark",
+            "mkmk",
+            "numr",
+            "onum",
+            "ordn",
+            "pnum",
+            "salt",
+            "sinf",
+            "size",
+            "smcp",
+            "ss01",
+            "ss02",
+            "ss03",
+            "ss04",
+            "ss05",
+            "ss06",
+            "ss07",
+            "ss08",
+            "ss09",
+            "ss10",
+            "subs",
+            "sups",
+            "titl",
+            "zero"
+          ],
+          "font_revision_raw": 200015,
+          "full_name": "Source Sans 3",
+          "is_variable": false,
+          "italic": false,
+          "num_fonts_in_source": 1,
+          "opentype_scripts": [
+            "DFLT",
+            "cyrl",
+            "grek",
+            "latn"
+          ],
+          "panose": "2 11 5 3 3 4 3 2 2 4",
+          "postscript_name": "SourceSans3-Regular",
+          "source_file": "SourceSans3-Regular.otf.woff",
+          "source_format": "woff",
+          "source_sha256": "1e4d7d425e9ace7d40defb608000157205b82b5edb2f966bbcd04b55d674b719",
+          "subfamily_name": "Regular",
+          "total_codepoints": 1614,
+          "total_glyphs": 2478,
+          "validation_issues": [
+            {
+              "category": "table_directory",
+              "message": "Check table_directory failed to execute: NoMethodError: undefined method 'search_range' for an instance of Fontisan::WoffHeader",
+              "severity": "fatal"
+            },
+            {
+              "category": "naming_consistency",
+              "location": "name.consistency.full_name",
+              "message": "Full name 'Source Sans 3' doesn't match Family + Subfamily 'Source Sans 3 Regular'",
+              "severity": "info"
+            }
+          ],
+          "validation_summary": {
+            "error_count": 0,
+            "fatal_count": 1,
+            "info_count": 1,
+            "passed": false,
+            "total": 2,
+            "warning_count": 0
+          },
+          "version": "Version 3.052;hotconv 1.1.0;makeotfexe 2.6.0",
+          "weight_class": 400,
+          "width_class": 5
+        }
+      ]
+    }
+  },
+  "comparison_class": "exact",
+  "file": "SourceSans3-Regular.otf.woff",
+  "font_sha256": "1e4d7d425e9ace7d40defb608000157205b82b5edb2f966bbcd04b55d674b719",
+  "generated_in": "any",
+  "id": "source-sans-3-regular-otf-woff",
+  "known_reference_bug": [
+    "NAME-FULL-REGULAR",
+    "WOFF-CHECKS"
+  ],
+  "read": {
+    "full/eager": {
+      "same_as": "metadata/lazy"
+    },
+    "full/lazy": {
+      "same_as": "metadata/lazy"
+    },
+    "metadata/eager": {
+      "same_as": "metadata/lazy"
+    },
+    "metadata/lazy": {
+      "ok": [
+        {
+          "cmap": {
+            "count": 1614,
+            "sha256": "4725c6a9b462aee17761c8ea5b6c0b115477f57d933cb2ce165dc556197c7527",
+            "subtable_formats": [
+              4,
+              6,
+              12
+            ]
+          },
+          "file_sha256": "1e4d7d425e9ace7d40defb608000157205b82b5edb2f966bbcd04b55d674b719",
+          "format": "woff",
+          "fvar": null,
+          "header_fields": {
+            "OS/2": {
+              "ach_vend_id": "ADBO",
+              "fs_selection": 64,
+              "fs_type": 0,
+              "panose": [
+                2,
+                11,
+                5,
+                3,
+                3,
+                4,
+                3,
+                2,
+                2,
+                4
+              ],
+              "s_cap_height": 660,
+              "s_family_class": 0,
+              "s_typo_ascender": 1000,
+              "s_typo_descender": -326,
+              "s_typo_line_gap": 0,
+              "sx_height": 486,
+              "ul_code_page_range1": 536871327,
+              "ul_code_page_range2": 0,
+              "ul_unicode_range1": 3758097151,
+              "ul_unicode_range2": 8195,
+              "ul_unicode_range3": 0,
+              "ul_unicode_range4": 0,
+              "us_break_char": 32,
+              "us_default_char": 0,
+              "us_first_char_index": 32,
+              "us_last_char_index": 65535,
+              "us_max_context": 5,
+              "us_weight_class": 400,
+              "us_width_class": 5,
+              "us_win_ascent": 1000,
+              "us_win_descent": 326,
+              "version": 3,
+              "x_avg_char_width": 519,
+              "y_strikeout_position": 291,
+              "y_strikeout_size": 50,
+              "y_subscript_x_offset": 0,
+              "y_subscript_x_size": 650,
+              "y_subscript_y_offset": 75,
+              "y_subscript_y_size": 600,
+              "y_superscript_x_offset": 0,
+              "y_superscript_x_size": 650,
+              "y_superscript_y_offset": 350,
+              "y_superscript_y_size": 600
+            },
+            "head": {
+              "checksum_adjustment": 284896303,
+              "created_raw": 3763026312,
+              "flags": 3,
+              "font_direction_hint": 2,
+              "font_revision_raw": 200015,
+              "glyph_data_format": 0,
+              "index_to_loc_format": 0,
+              "lowest_rec_ppem": 3,
+              "mac_style": 0,
+              "magic_number": 1594834165,
+              "modified_raw": 3763026312,
+              "units_per_em": 1000,
+              "version_raw": 65536,
+              "x_max": 2159,
+              "x_min": -614,
+              "y_max": 958,
+              "y_min": -295
+            },
+            "hhea": {
+              "advance_width_max": 2200,
+              "ascent": 1000,
+              "caret_offset": 0,
+              "caret_slope_rise": 1,
+              "caret_slope_run": 0,
+              "descent": -326,
+              "line_gap": 0,
+              "metric_data_format": 0,
+              "min_left_side_bearing": -614,
+              "min_right_side_bearing": -454,
+              "number_of_h_metrics": 2477,
+              "version_raw": 65536,
+              "x_max_extent": 2159
+            },
+            "maxp": {
+              "num_glyphs": 2478,
+              "version_raw": 20480
+            }
+          },
+          "hmtx_metrics": {
+            "count": 2478,
+            "sha256": "9c35c81d3233ccc1ec4d9a3f74a87babbdfa225b89e3822681f9e7ce53c2f5d1"
+          },
+          "index": 0,
+          "layout": {
+            "GPOS": {
+              "features": {
+                "DFLT": [
+                  "kern",
+                  "mark",
+                  "mkmk",
+                  "size"
+                ],
+                "cyrl": [
+                  "kern",
+                  "mark",
+                  "mkmk",
+                  "size"
+                ],
+                "grek": [
+                  "kern",
+                  "mark",
+                  "mkmk",
+                  "size"
+                ],
+                "latn": [
+                  "kern",
+                  "mark",
+                  "mkmk",
+                  "size"
+                ]
+              },
+              "scripts": [
+                "DFLT",
+                "cyrl",
+                "grek",
+                "latn"
+              ]
+            },
+            "GSUB": {
+              "features": {
+                "DFLT": [
+                  "aalt",
+                  "c2sc",
+                  "case",
+                  "ccmp",
+                  "cv01",
+                  "cv02",
+                  "cv03",
+                  "cv04",
+                  "cv05",
+                  "cv06",
+                  "cv07",
+                  "cv08",
+                  "cv09",
+                  "cv10",
+                  "cv11",
+                  "cv12",
+                  "cv13",
+                  "cv14",
+                  "cv15",
+                  "cv16",
+                  "cv17",
+                  "cv18",
+                  "cv19",
+                  "dlig",
+                  "dnom",
+                  "frac",
+                  "hlig",
+                  "liga",
+                  "numr",
+                  "onum",
+                  "ordn",
+                  "pnum",
+                  "salt",
+                  "sinf",
+                  "smcp",
+                  "ss01",
+                  "ss02",
+                  "ss03",
+                  "ss04",
+                  "ss05",
+                  "ss06",
+                  "ss07",
+                  "ss08",
+                  "ss09",
+                  "ss10",
+                  "subs",
+                  "sups",
+                  "titl",
+                  "zero"
+                ],
+                "cyrl": [
+                  "aalt",
+                  "c2sc",
+                  "case",
+                  "ccmp",
+                  "cv01",
+                  "cv02",
+                  "cv03",
+                  "cv04",
+                  "cv05",
+                  "cv06",
+                  "cv07",
+                  "cv08",
+                  "cv09",
+                  "cv10",
+                  "cv11",
+                  "cv12",
+                  "cv13",
+                  "cv14",
+                  "cv15",
+                  "cv16",
+                  "cv17",
+                  "cv18",
+                  "cv19",
+                  "dlig",
+                  "dnom",
+                  "frac",
+                  "hlig",
+                  "liga",
+                  "locl",
+                  "numr",
+                  "onum",
+                  "ordn",
+                  "pnum",
+                  "salt",
+                  "sinf",
+                  "smcp",
+                  "ss01",
+                  "ss02",
+                  "ss03",
+                  "ss04",
+                  "ss05",
+                  "ss06",
+                  "ss07",
+                  "ss08",
+                  "ss09",
+                  "ss10",
+                  "subs",
+                  "sups",
+                  "titl",
+                  "zero"
+                ],
+                "grek": [
+                  "aalt",
+                  "c2sc",
+                  "case",
+                  "ccmp",
+                  "cv01",
+                  "cv02",
+                  "cv03",
+                  "cv04",
+                  "cv05",
+                  "cv06",
+                  "cv07",
+                  "cv08",
+                  "cv09",
+                  "cv10",
+                  "cv11",
+                  "cv12",
+                  "cv13",
+                  "cv14",
+                  "cv15",
+                  "cv16",
+                  "cv17",
+                  "cv18",
+                  "cv19",
+                  "dlig",
+                  "dnom",
+                  "frac",
+                  "hlig",
+                  "liga",
+                  "locl",
+                  "numr",
+                  "onum",
+                  "ordn",
+                  "pnum",
+                  "salt",
+                  "sinf",
+                  "smcp",
+                  "ss01",
+                  "ss02",
+                  "ss03",
+                  "ss04",
+                  "ss05",
+                  "ss06",
+                  "ss07",
+                  "ss08",
+                  "ss09",
+                  "ss10",
+                  "subs",
+                  "sups",
+                  "titl",
+                  "zero"
+                ],
+                "latn": [
+                  "aalt",
+                  "c2sc",
+                  "case",
+                  "ccmp",
+                  "cv01",
+                  "cv02",
+                  "cv03",
+                  "cv04",
+                  "cv05",
+                  "cv06",
+                  "cv07",
+                  "cv08",
+                  "cv09",
+                  "cv10",
+                  "cv11",
+                  "cv12",
+                  "cv13",
+                  "cv14",
+                  "cv15",
+                  "cv16",
+                  "cv17",
+                  "cv18",
+                  "cv19",
+                  "dlig",
+                  "dnom",
+                  "frac",
+                  "hlig",
+                  "liga",
+                  "locl",
+                  "numr",
+                  "onum",
+                  "ordn",
+                  "pnum",
+                  "salt",
+                  "sinf",
+                  "smcp",
+                  "ss01",
+                  "ss02",
+                  "ss03",
+                  "ss04",
+                  "ss05",
+                  "ss06",
+                  "ss07",
+                  "ss08",
+                  "ss09",
+                  "ss10",
+                  "subs",
+                  "sups",
+                  "titl",
+                  "zero"
+                ]
+              },
+              "scripts": [
+                "DFLT",
+                "cyrl",
+                "grek",
+                "latn"
+              ]
+            }
+          },
+          "lazy": true,
+          "mode": "metadata",
+          "names": [
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 256,
+              "platform_id": 3,
+              "string": "Απλό λατινικό a"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 257,
+              "platform_id": 3,
+              "string": "Απλό λατινικό g"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 258,
+              "platform_id": 3,
+              "string": "Απλό λατινικό l (▼ L)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 259,
+              "platform_id": 3,
+              "string": "Λατινικό a με πατούρα"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 260,
+              "platform_id": 3,
+              "string": "Κεντρικά ογκονεκ [ Ą Ę ą ę ų ] (Να-Ντενέ)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 261,
+              "platform_id": 3,
+              "string": "Γράμμα Ενγκ σε σχήμα Ν [ Ŋ ] (Σάμη)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 262,
+              "platform_id": 3,
+              "string": "Εναλλακτικά φωνητικά γράμματα [ ɑ ꞵ ɣ ɩ ʊ ɸ ꭓ ] (ΔΦΑ)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 263,
+              "platform_id": 3,
+              "string": "Ρέων β"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 264,
+              "platform_id": 3,
+              "string": "Εναλλακτικό θ"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 265,
+              "platform_id": 3,
+              "string": "Εναλλακτικό φ"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 266,
+              "platform_id": 3,
+              "string": "Κυριλλικό μικρό γράμμα με κάθετη επέκταση [ ж к ю ] (Βουλγαρικά)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 267,
+              "platform_id": 3,
+              "string": "Κυριλλικό ρέων μπε [ б ] (Σέρβικα)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 268,
+              "platform_id": 3,
+              "string": "Κυριλλικά ρέων γράμματα [ в г д з и й п т ц ш щ ѝ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 269,
+              "platform_id": 3,
+              "string": "Κυριλλικά γεωμετρικά γράμματα [ Д Л Љ д л љ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 270,
+              "platform_id": 3,
+              "string": "Κυριλλικά απλά γράμματα [ Ж К ж к ӏ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 271,
+              "platform_id": 3,
+              "string": "Κεφαλαίοι αριθμοί"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 272,
+              "platform_id": 3,
+              "string": "Μηδέν με κεντρική τελεία [ 0 ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 273,
+              "platform_id": 3,
+              "string": "Μηδέν με κάθετο [ 0 ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 274,
+              "platform_id": 3,
+              "string": "Ι με πατούρα (▲ ι )"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 275,
+              "platform_id": 3,
+              "string": "Ι με πατούρα (▲ ι )"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 276,
+              "platform_id": 3,
+              "string": "Εναλλακτικά β θ φ"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 277,
+              "platform_id": 3,
+              "string": "Ρέων β"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 278,
+              "platform_id": 3,
+              "string": "Εναλλακτικό θ"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 279,
+              "platform_id": 3,
+              "string": "Εναλλακτικό φ"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 280,
+              "platform_id": 3,
+              "string": "Λατινικό a με πατούρα"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 281,
+              "platform_id": 3,
+              "string": "Κεντρικά ογκονεκ [ Ą Ę ą ę ų ] (Να-Ντενέ)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 282,
+              "platform_id": 3,
+              "string": "ΓράμμαΕνγκ σε σχήμα Ν [ Ŋ ] (Σάμη)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 283,
+              "platform_id": 3,
+              "string": "Κεφαλαίοι αριθμοί"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1032,
+              "name_id": 284,
+              "platform_id": 3,
+              "string": "Μηδέν με κεντρική τελεία [ 0 ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 0,
+              "platform_id": 3,
+              "string": "© 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 1,
+              "platform_id": 3,
+              "string": "Source Sans 3"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 2,
+              "platform_id": 3,
+              "string": "Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 3,
+              "platform_id": 3,
+              "string": "3.052;ADBO;SourceSans3-Regular;ADOBE"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 4,
+              "platform_id": 3,
+              "string": "Source Sans 3"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 5,
+              "platform_id": 3,
+              "string": "Version 3.052;hotconv 1.1.0;makeotfexe 2.6.0"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 6,
+              "platform_id": 3,
+              "string": "SourceSans3-Regular"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 7,
+              "platform_id": 3,
+              "string": "Source is a trademark of Adobe in the United States and/or other countries."
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 8,
+              "platform_id": 3,
+              "string": "Adobe"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 9,
+              "platform_id": 3,
+              "string": "Paul D. Hunt"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 11,
+              "platform_id": 3,
+              "string": "http://www.adobe.com/type"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 13,
+              "platform_id": 3,
+              "string": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL. This Font Software is distributed on an ‘AS IS’ BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 14,
+              "platform_id": 3,
+              "string": "http://scripts.sil.org/OFL"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 256,
+              "platform_id": 3,
+              "string": "Simple a"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 257,
+              "platform_id": 3,
+              "string": "Simple g"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 258,
+              "platform_id": 3,
+              "string": "Simple l (▼ L)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 259,
+              "platform_id": 3,
+              "string": "Serifed a"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 260,
+              "platform_id": 3,
+              "string": "Centered ogoneks [ Ą Ę ą ę ų ] (Na-Dené)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 261,
+              "platform_id": 3,
+              "string": "N-shaped Eng [ Ŋ ] (Sami)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 262,
+              "platform_id": 3,
+              "string": "Greek alternates for phonetics [ ɑ ꞵ ɣ ɩ ʊ ɸ ꭓ ] (IPA)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 263,
+              "platform_id": 3,
+              "string": "Greek cursive beta [ β ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 264,
+              "platform_id": 3,
+              "string": "Greek alternate theta [ θ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 265,
+              "platform_id": 3,
+              "string": "Greek alternate phi [ φ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 266,
+              "platform_id": 3,
+              "string": "Cyrillic lowercase alternates with ascenders [ ж к ю ] (Bulgarian)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 267,
+              "platform_id": 3,
+              "string": "Cyrillic cursive be [ б ] (Serbian)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 268,
+              "platform_id": 3,
+              "string": "Cyrillic cursive forms [ в г д з и й п т ц ш щ ѝ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 269,
+              "platform_id": 3,
+              "string": "Cyrillic geometric forms [ Д Л Љ д л љ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 270,
+              "platform_id": 3,
+              "string": "Cyrillic simple forms [ Ж К ж к ӏ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 271,
+              "platform_id": 3,
+              "string": "Capital figures"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 272,
+              "platform_id": 3,
+              "string": "Dotted zero [ 0 ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 273,
+              "platform_id": 3,
+              "string": "Slashed zero [ 0 ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 274,
+              "platform_id": 3,
+              "string": "Serifed I (▲ i)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 275,
+              "platform_id": 3,
+              "string": "Serifed I (▲ i)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 276,
+              "platform_id": 3,
+              "string": "Simple a g l"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 277,
+              "platform_id": 3,
+              "string": "Simple a"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 278,
+              "platform_id": 3,
+              "string": "Simple g"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 279,
+              "platform_id": 3,
+              "string": "Simple l (▼ L)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 280,
+              "platform_id": 3,
+              "string": "Serifed a"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 281,
+              "platform_id": 3,
+              "string": "Centered ogoneks [ Ą Ę ą ę ų ] (Na-Dené)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 282,
+              "platform_id": 3,
+              "string": "N-shaped Eng [ Ŋ ] (Sami)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 283,
+              "platform_id": 3,
+              "string": "Capital figures"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1033,
+              "name_id": 284,
+              "platform_id": 3,
+              "string": "Dotted zero [ 0 ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 256,
+              "platform_id": 3,
+              "string": "Простая а"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 257,
+              "platform_id": 3,
+              "string": "Простая латинская g"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 258,
+              "platform_id": 3,
+              "string": "Простая ӏ (▼ Ӏ)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 259,
+              "platform_id": 3,
+              "string": "а с засечкам"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 260,
+              "platform_id": 3,
+              "string": "Огонэки центрированные [ Ą Ę ą ę ų ] (На-Дене)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 261,
+              "platform_id": 3,
+              "string": "Энг N-образная [ Ŋ ] (Саамская)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 262,
+              "platform_id": 3,
+              "string": "Греческие альтернативные буквы для фонетики [ ɑ ꞵ ɣ ɩ ʊ ɸ ꭓ ] (МФА)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 263,
+              "platform_id": 3,
+              "string": "Греческая бета курсивная [ β ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 264,
+              "platform_id": 3,
+              "string": "Греческая тета альтернативная [ θ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 265,
+              "platform_id": 3,
+              "string": "Греческая фита альтернативная [ φ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 266,
+              "platform_id": 3,
+              "string": "Строчные альтернативные с восходящими [ ж к ю ] (Болгарские)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 267,
+              "platform_id": 3,
+              "string": "Курсивная б (Сербская)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 268,
+              "platform_id": 3,
+              "string": "Курсивные буквы [ в г д з и й п т ц ш щ ѝ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 269,
+              "platform_id": 3,
+              "string": "Кириллические курсивные буквы [ в г д з и й п т ц ш щ ѝ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 270,
+              "platform_id": 3,
+              "string": "Простые буквы [ Ж К ж к ӏ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 271,
+              "platform_id": 3,
+              "string": "Заглавные цифры"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 272,
+              "platform_id": 3,
+              "string": "Ноль с пунктиром [ 0 ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 273,
+              "platform_id": 3,
+              "string": "Перечеркнутый ноль [ 0 ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 274,
+              "platform_id": 3,
+              "string": "І с засечками (▲ і)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 275,
+              "platform_id": 3,
+              "string": "І с засечками (▲ і)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 276,
+              "platform_id": 3,
+              "string": "Простые, геометрические буквы [ Д Ж К Л Љ д ж к л љ ӏ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 277,
+              "platform_id": 3,
+              "string": "Простая а"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 278,
+              "platform_id": 3,
+              "string": "Кириллические курсивные буквы [ в г д з и й п т ц ш щ ѝ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 279,
+              "platform_id": 3,
+              "string": "Простые буквы [ Ж К ж к ӏ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 280,
+              "platform_id": 3,
+              "string": "а с засечкам"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 281,
+              "platform_id": 3,
+              "string": "Курсивные буквы [ в г д з и й п т ц ш щ ѝ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 282,
+              "platform_id": 3,
+              "string": "Сербский б"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 283,
+              "platform_id": 3,
+              "string": "Заглавные цифры"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 1049,
+              "name_id": 284,
+              "platform_id": 3,
+              "string": "Ноль с пунктиром [ 0 ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 256,
+              "platform_id": 3,
+              "string": "Simple a"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 257,
+              "platform_id": 3,
+              "string": "Simple g"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 258,
+              "platform_id": 3,
+              "string": "Simple l (▼ L)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 259,
+              "platform_id": 3,
+              "string": "Serifed a"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 260,
+              "platform_id": 3,
+              "string": "Centered ogoneks [ Ą Ę ą ę ų ] (Na-Dené)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 261,
+              "platform_id": 3,
+              "string": "N-shaped Eng [ Ŋ ] (Sami)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 262,
+              "platform_id": 3,
+              "string": "Greek alternates for phonetics [ ɑ ꞵ ɣ ɩ ʊ ɸ ꭓ ] (IPA)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 263,
+              "platform_id": 3,
+              "string": "Greek cursive beta [ β ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 264,
+              "platform_id": 3,
+              "string": "Greek alternate theta [ θ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 265,
+              "platform_id": 3,
+              "string": "Greek alternate phi [ φ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 266,
+              "platform_id": 3,
+              "string": "Cyrillic lowercase alternates with ascenders [ ж к ю ] (Bulgarian)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 267,
+              "platform_id": 3,
+              "string": "Cyrillic cursive be [ б ] (Serbian)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 268,
+              "platform_id": 3,
+              "string": "Cyrillic cursive forms [ в г д з и й п т ц ш щ ѝ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 269,
+              "platform_id": 3,
+              "string": "Cyrillic geometric forms [ Д Л Љ д л љ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 270,
+              "platform_id": 3,
+              "string": "Cyrillic simple forms [ Ж К ж к ӏ ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 271,
+              "platform_id": 3,
+              "string": "Capital figures"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 272,
+              "platform_id": 3,
+              "string": "Dotted zero [ 0 ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 273,
+              "platform_id": 3,
+              "string": "Slashed zero [ 0 ]"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 274,
+              "platform_id": 3,
+              "string": "Serifed I (▲ i)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 275,
+              "platform_id": 3,
+              "string": "Serifed I (▲ i)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 276,
+              "platform_id": 3,
+              "string": "Simple a g l"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 277,
+              "platform_id": 3,
+              "string": "Simple a"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 278,
+              "platform_id": 3,
+              "string": "Simple g"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 279,
+              "platform_id": 3,
+              "string": "Simple l (▼ L)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 280,
+              "platform_id": 3,
+              "string": "Serifed a"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 281,
+              "platform_id": 3,
+              "string": "Centered ogoneks [ Ą Ę ą ę ų ] (Na-Dené)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 282,
+              "platform_id": 3,
+              "string": "N-shaped Eng [ Ŋ ] (Sami)"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 283,
+              "platform_id": 3,
+              "string": "Capital figures"
+            },
+            {
+              "encoding_id": 1,
+              "language_id": 2057,
+              "name_id": 284,
+              "platform_id": 3,
+              "string": "Dotted zero [ 0 ]"
+            }
+          ],
+          "outlines": {
+            "count": 2478,
+            "digest": "c02230bcced2ccaa3f716b582a5a1b8ca8d37dfb24fcd7f514bf288137cbe6c2",
+            "kind": "cff"
+          },
+          "post": {
+            "glyph_name_count": 0,
+            "glyph_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "is_fixed_pitch": 0,
+            "italic_angle_raw": 0,
+            "max_mem_type1": 0,
+            "max_mem_type42": 0,
+            "min_mem_type1": 0,
+            "min_mem_type42": 0,
+            "underline_position": -50,
+            "underline_thickness": 50,
+            "version_raw": 196608
+          },
+          "tables": [
+            {
+              "error": null,
+              "length": 70,
+              "sha256": "db1ba3c052de28904fbe7a94c76a1ac76fa3d750157b751756982495162a8a61",
+              "tag": "BASE"
+            },
+            {
+              "error": null,
+              "length": 162621,
+              "sha256": "7ddec9f13bf43818ea226e5d933d81b895220160c795938d934705179d0a94bb",
+              "tag": "CFF "
+            },
+            {
+              "error": null,
+              "length": 8,
+              "sha256": "cbbc48750debb8535093b3deaf88ac7f4cff87425576a58de2bac754acdb4616",
+              "tag": "DSIG"
+            },
+            {
+              "error": null,
+              "length": 1514,
+              "sha256": "60de4c9f79edc6340c0f6511cb3fa81af997625b40eb8631a1a3b5ddf4bc5718",
+              "tag": "GDEF"
+            },
+            {
+              "error": null,
+              "length": 96520,
+              "sha256": "ef96af43be5e180e7553ea5679d33bd0751630717072fa9b58002414c13b94ca",
+              "tag": "GPOS"
+            },
+            {
+              "error": null,
+              "length": 39734,
+              "sha256": "a7a37ef5c6549bb956545bc70ded05224edfa5c3a8483e9b701a37375df23da6",
+              "tag": "GSUB"
+            },
+            {
+              "error": null,
+              "length": 96,
+              "sha256": "f161b737b96a7cfd7f66e1179c21f8fd10c9967c4a76793bddf1b20841f1985c",
+              "tag": "OS/2"
+            },
+            {
+              "error": null,
+              "length": 17466,
+              "sha256": "5ec656eed350eaf5f5b19cd87ff14a282150f075e54ebbe2e310ebe493d8a9aa",
+              "tag": "cmap"
+            },
+            {
+              "error": null,
+              "length": 54,
+              "sha256": "6a6a02a2c1e2a9830f4c30877694c21598647f5e882dd83ea19ec45fdf11d959",
+              "tag": "head"
+            },
+            {
+              "error": null,
+              "length": 36,
+              "sha256": "944d0454f16d2a5a9b893e3c6604669b0bb00699e54855f35f67d0526ef2c3c5",
+              "tag": "hhea"
+            },
+            {
+              "error": null,
+              "length": 9910,
+              "sha256": "e9a7b2ace72164f05101127344ce39d361cd7e4dca0cc1dd5eb073500ce47920",
+              "tag": "hmtx"
+            },
+            {
+              "error": null,
+              "length": 6,
+              "sha256": "448cb467bdc273cd7239e8bdc841a0173d4bf2fb8a057b22503c330c26dbbf0b",
+              "tag": "maxp"
+            },
+            {
+              "error": null,
+              "length": 6602,
+              "sha256": "2f319951c1b63daba830a2ef913d5997d360f5db9ada3c5ceb0fc1e87e7b1c75",
+              "tag": "name"
+            },
+            {
+              "error": null,
+              "length": 32,
+              "sha256": "a884d5ca6f3f1c957a513c4075d0f620ee618a243f428ec62013a314a9c77833",
+              "tag": "post"
+            }
+          ],
+          "variation": {
+            "HVAR": null,
+            "MVAR": null,
+            "STAT": null,
+            "VVAR": null,
+            "gvar": null
+          }
+        }
+      ]
+    }
+  },
+  "schema": 1,
+  "tier": "ci"
+}

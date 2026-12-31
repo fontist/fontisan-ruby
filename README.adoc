@@ -1,66 +1,2580 @@
-= fontisan-ruby
+= Fontisan: Font analysis tools and utilities
 
-Ruby face for the Fontisan Rust engine: the `:native` and `:ffi` engine tiers
-for https://github.com/fontist/fontisan[fontisan], built from the published
-https://crates.io/crates/fontisan[`fontisan` crate] (fontist/fontisan-rs).
+image:https://img.shields.io/gem/v/fontisan.svg[RubyGems Version, link=https://rubygems.org/gems/fontisan]
+image:https://img.shields.io/github/license/fontist/fontisan.svg[License]
+image:https://github.com/fontist/fontisan-ruby/actions/workflows/ci.yml/badge.svg[Build Status, link=https://github.com/fontist/fontisan-ruby/actions/workflows/ci.yml]
 
-The `:ruby` tier lives in the `fontisan` gem and stays both the fallback and
-the parity reference. Installing this gem adds the two Rust-backed tiers:
-`fontisan`'s engine registry loads `fontisan/ruby` lazily when it probes a
-replaceable tier and this gem's tiers register themselves.
+== Purpose
 
-== Tiers
+Fontisan is a Ruby gem providing font analysis tools and utilities.
 
-* `:native` — the fontisan-rs engine through a magnus extension
-  (`ext/fontisan_native`, built by rb-sys), one binary per Ruby minor.
-* `:ffi` — the same engine through its C ABI (`ext/fontisan_cdylib`), loaded
-  through the optional `ffi` gem.
-* `:ruby` — the pure-Ruby engine in the `fontisan` gem (fallback and parity
-  reference; never deleted).
+It is designed as a pure Ruby implementation with full object-oriented
+architecture, supporting extraction of information from OpenType, TrueType,
+and Adobe Type 1 fonts (OTF, TTF, OTC, TTC, dfont, PFB, PFA).
 
-Both extensions degrade cleanly: without a Rust toolchain the gem still
-installs and the `:ruby` tier serves. Tier selection is governed solely by
-`FONTISAN_ENGINE=ruby|native|ffi|auto` in the `fontisan` gem.
+The gem provides both a Ruby library API and a command-line interface, with
+structured output formats (YAML, JSON, text) via lutaml-model.
 
-== Installing
+Fontisan is designed to replace the following tools (see
+link:docs/FEATURE_PARITY.adoc[Feature Parity] for the full list and
+per-tool coverage):
 
-[source,sh]
+* `otfinfo` from http://www.lcdf.org/type/[LCDF Typetools]. Fontisan supports
+all features provided by `otfinfo`, including extraction of font metadata,
+OpenType tables, glyph names, Unicode mappings, variable font axes, optical size
+information, supported scripts, OpenType features, and raw table dumps.
+
+* `extract_ttc` from https://github.com/fontist/extract_ttc[ExtractTTC].
+Fontisan fully supersedes extract_ttc with Docker-like commands (`ls`, `info`,
+`unpack`) that work on both collections and individual fonts. Fontisan provides
+all `extract_ttc` functionality plus comprehensive font analysis, subsetting,
+validation, format conversion, and collection creation. See
+link:docs/EXTRACT_TTC_MIGRATION.md[extract_ttc Migration Guide] for detailed
+command mappings and usage examples.
+
+* **Adobe AFDKO** — `makeotf`, `otf2ttf`, `ttx`, `mergeFonts`,
+  `checkOutlinesUFO`, `rotateFont`. See
+  link:docs/AFDKO_MIGRATION.adoc[AFDKO Migration Guide].
+
+* **Python fontTools + ufoLib2 + ufo2ft** — UFO model layer, UFO
+  compile pipeline (TTF/OTF/CFF2 + variable), glyph filters (8/8),
+  feature writers (GDEF, kern, mark, mkmk, curs), `pyftsubset`,
+  `pyftmerge`, `varLib`. See link:docs/UFO_COMPILATION.adoc[UFO Compilation Guide].
+
+* **`ttx` (TTX format)** — full read/write of the FontTools XML
+  format. See link:docs/TTX.adoc[TTX Support].
+
+* **Google `woff2_compress` / `woff2_decompress`** — WOFF and
+  WOFF2 compression/decompression in pure Ruby. See
+  link:docs/WOFF_WOFF2_FORMATS.adoc[WOFF/WOFF2 Formats Guide].
+
+* **Type 1 utilities** (`t1disasm`, `t1asm`, `t1embed`, `pfm2afm`)
+  — full PFB/PFA parse/generate, eexec decryption, PFM↔AFM
+  round-trip. See link:docs/TYPE1_FONTS.adoc[Type 1 Fonts Guide].
+
+
+== Engine
+
+Fontisan can serve its read, audit, scan, convert, extract, instance and subset
+operations from three tiers: `native` (a precompiled Rust extension), `ffi` (the
+bundled Rust shared library, loaded through the `ffi` gem) and `ruby` (the pure
+Ruby implementation, always present).
+
+The default is `auto`: the first available tier in the order `native`, `ffi`,
+`ruby` (the phase-3 gates passed; see fontist/fontisan#160). Platforms without
+the bundled extension keep the `ruby` tier as the floor.
+
+[cols="1,3"]
+|===
+|Variable |Effect
+
+|`FONTISAN_ENGINE=auto\|native\|ffi\|ruby`
+|Pick the tier. Unset or empty means `auto`. `ruby` never uses the Rust tiers.
+A forced tier that is not available falls back to `ruby`.
+
+|`FONTISAN_ENGINE_STRICT=1`
+|No fallback: a forced tier that is not available raises
+`Fontisan::Engine::TierUnavailable` at setup. `1`, `true`, `yes` and `on` enable it;
+unset, empty, `0`, `false`, `no` and `off` leave it off; any other value raises
+`Fontisan::Engine::ConfigError`.
+|===
+
+`Fontisan::Engine.served_by(:read)` reports which tier served the last call of
+an operation. All facade operations also work inside non-main Ractors: the
+ruby tier is used there, with Ractor-local served/counter state. See
+link:docs/guide/engines.md[Engines] for tiers, platforms, Ractors and
+troubleshooting.
+
+=== Subsetting
+
+The web subset profile (`Reference.subset` with default `profile: "web"`,
+`fontisan subset --profile web`, and `Subset::Options.new(profile: "web")`) is
+layout-aware by default: GSUB, GPOS and GDEF are rewritten to the retained
+glyph set with glyph-ID and class remapping and empty lookups/features pruned,
+GSUB closure runs over the standard shaping features, `post` is rewritten to
+version 3 (no glyph names) and `name` keeps IDs 0-6. Pass `layout_subset: false`
+to `Reference.subset` or `Subset::Options` to keep the legacy pass-through
+tables.
+
+=== Python face
+
+https://github.com/fontist/fontisan-py[fontisan-py] is the Python face
+of fontisan. It is a setuptools package that rides the same Rust cdylib the
+`ffi` tier loads, shipped as per-platform package data and bound with
+`ctypes`. It is not a second engine and adds no new FFI surface.
+
+It binds the batch audit and table-read operations. Anything the C ABI does not
+expose returns an explicit `unsupported` result rather than a guess.
+
+Its results are held to the same parity contract as the other faces: they are
+compared against the Ruby-tier goldens in `corpus/` (see
+link:https://github.com/fontist/fontisan/issues/166[fontist/fontisan#166]).
+
+The PyPI distribution is `fontisan` (import name `fontisan`) with a Python
+floor of 3.9 (owner decision, fontist/fontisan#166); the repo is
+fontist/fontisan-py.
+
+=== Ruby face
+
+The `fontisan` gem is built from
+https://github.com/fontist/fontisan-ruby[fontist/fontisan-ruby], the Ruby face
+repository: the pure-Ruby engine (`lib/fontisan/`), the `:native` magnus
+extension (`ext/fontisan_native`) and the `:ffi` C-ABI cdylib
+(`ext/fontisan_cdylib`) built from the published
+https://crates.io/crates/fontisan[`fontisan` crate] (version 0.1.3).
+`lib/fontisan/ruby.rb` registers the tiers through
+`Fontisan::Engine.register_tier`; the `ruby` tier stays the fallback and the
+parity reference. The shared corpus and the corpus specs live in
+fontist/fontisan.
+
+== Installation
+
+Add this line to your application's Gemfile:
+
+[source,ruby]
 ----
-gem install fontisan-ruby
+gem "fontisan"
 ----
 
-Requires the `fontisan` gem (`~> 0.4.75`). The `:native` and `:ffi` tiers are
-built at install when a Rust toolchain is available; the `:ffi` tier
-additionally needs the optional `ffi` gem and the built cdylib.
+And then execute:
 
-== Engine pin
-
-Both extensions consume the `fontisan` crate from crates.io. `ENGINE_REV` in
-`lib/fontisan/ruby/native.rb` names the crate version (`0.1.2`), matching the
-`fontisan` dependency in both `ext/*/Cargo.toml`; each build embeds the same
-version and the tier refuses a binary built from another one.
-
-== Development
-
-[source,sh]
+[source,shell]
 ----
 bundle install
-
-# Build the :native extension into lib/fontisan/ruby/native/
-(cd ext/fontisan_native && bundle exec ruby extconf.rb && make)
-
-# Build the :ffi cdylib into lib/fontisan/ruby/ffi/
-cargo build --release --locked --manifest-path ext/fontisan_cdylib/Cargo.toml
-mkdir -p lib/fontisan/ruby/ffi
-cp ext/fontisan_cdylib/target/release/libfontisan_cdylib.* lib/fontisan/ruby/ffi/  # .so/.dylib/.dll
-
-bundle exec rspec
-bundle exec rubocop
 ----
 
-Corpus parity runs through the shared `parity-face` workflow in
-`fontist/fontisan` (`.github/workflows/parity-face.yml`), which installs the
-built gem and runs the corpus specs with `FONTISAN_ENGINE=native` and
-`FONTISAN_ENGINE=ffi` in strict mode.
+Or install it yourself as:
 
-Part of https://github.com/fontist/fontisan/issues/167[fontist/fontisan#167].
+[source,shell]
+----
+gem install fontisan
+----
+
+== Features
+
+Font compilation and assembly::
+* UFO → TTF compilation with cubic-to-quadratic conversion and winding-order correction (see link:docs/UFO_COMPILATION.adoc[UFO Compilation Guide])
+* UFO → OTF (CFF1) compilation with Type 2 charstring encoding
+* UFO → OTF (CFF2) compilation with variable-font blend/vsindex operators (see link:docs/CFF2_SUPPORT.adoc[CFF2 Support Guide])
+* UFO → all binary formats via the `Ufo::Convert` dispatcher: TTF, OTF, OTF2, WOFF, WOFF2, dfont, TTC, OTC, PFB, PFA
+* UFO feature writers: GDEF glyph classification, GPOS kern/mark/mkmk/curs (see link:docs/UFO_COMPILATION.adoc[UFO Compilation Guide — Filters + Feature Writers])
+* Glyph-processing filters: cubic_to_quadratic, decompose_components, flatten_components, reverse_contour_direction, transformations, sort_contours, propagate_anchors, remove_overlaps
+* Multi-source font stitching with explicit subfont declaration and TTC/OTC collection output (see link:docs/STITCHER_GUIDE.adoc[Stitcher Guide])
+* SVG path → UFO glyph conversion for chart-extracted glyphs (see link:docs/SVG_TO_GLYF.adoc[SVG to Glyph Guide])
+* Variable font compilation: fvar, gvar, HVAR, MVAR, avar, STAT tables
+* Signature-based glyph deduplication with 65,535 glyph cap enforcement
+* Compound (composite) TrueType glyph flattening
+* AFDKO migration: drop-in replacement for `makeotf`, `otf2ttf`, `ttx`, `mergeFonts`, `checkOutlinesUFO` (see link:docs/AFDKO_MIGRATION.adoc[AFDKO Migration Guide])
+
+Color fonts and collections::
+* Color font table builders: COLR v0, CPAL, SVG table, sbix, CBDT/CBLC (see link:docs/COLOR_FONTS.adoc[Color Fonts Guide])
+* Font collection management: pack/unpack TTC/OTC with table deduplication (see link:docs/COLLECTION_VALIDATION.adoc[Collection Validation Guide])
+
+Font analysis and information::
+* Comprehensive per-face font metadata extraction (replaces `otfinfo`) covering identity, style, metrics, codepoint coverage, licensing, hinting, color capabilities, variable-font detail, and OpenType layout features
+* Bidirectional font hint conversion (see link:docs/FONT_HINTING.adoc[Font Hinting Guide])
+* Extract comprehensive font metadata (name, version, designer, license, etc.)
+* Brief mode for fast font indexing (5x faster, metadata-only loading)
+* List OpenType tables with checksums and offsets
+* Extract glyph names from post table
+* Display Unicode codepoint to glyph index mappings
+* Analyze variable font axes and named instances
+* Display optical size information
+* List supported scripts from GSUB/GPOS tables
+* List OpenType features (ligatures, kerning, etc.) by script
+* Dump raw binary table data for analysis
+
+Font operations::
+* Generate static font instances from variable fonts
+* Font subsetting with multiple profiles (PDF, web, minimal)
+* Font validation with one unified, profile-driven runner: 19 YAML profiles (default, indexability, usability, production, web, spec_compliance, fontspector, …) shared by the Ruby, native and FFI tiers (see link:docs/VALIDATION.adoc[Validation Guide])
+* Collection management (pack/unpack TTC/OTC/dfont files with table deduplication)
+
+Font format support::
+* TTF, OTF (CFF1), OTF2 (CFF2), TTC, OTC font formats (production ready)
+* CFF2 with variable-font blend/vsindex operators, FDSelect, subroutines
+* Adobe Type 1 fonts (PFB/PFA) with bidirectional conversion (see link:docs/TYPE1_FONTS.adoc[Type 1 Fonts Guide])
+* WOFF/WOFF2 format support with reading, writing, and conversion — fully compliant with W3C WOFF 1.0 (https://www.w3.org/TR/WOFF/[Recommendation 13 December 2012]) and WOFF 2.0 (https://www.w3.org/TR/WOFF2/[Recommendation 08 August 2024]) specifications. See link:docs/WOFF_WOFF2_FORMATS.adoc[WOFF/WOFF2 Guide].
+* Apple legacy font support: 'true' signature TrueType fonts and dfont format (see link:docs/APPLE_LEGACY_FONTS.adoc[Apple Legacy Fonts Guide])
+* SVG font generation and SVG-to-glyph conversion (complete)
+
+Font engineering::
+* Universal outline model for format-agnostic glyph representation
+* CFF/CFF2 CharString encoding/decoding with blend operator support
+* CFF/CFF2 INDEX structure building (uint16 for CFF1, uint32 for CFF2)
+* CFF/CFF2 DICT structure building
+* TrueType curve converter for bi-directional quadratic/cubic conversion (complete)
+* Compound glyph decomposition with affine transformation flattening (complete)
+* CFF2 subroutine bias calculation and INDEX management
+* FDSelect (format 0, 3) for CID-keyed CFF2 fonts
+* Bidirectional hint conversion (TrueType ↔ PostScript) with validation (complete)
+* MATH table builder for mathematical formula layout
+* Meta table builder for tagged metadata
+* Glyph signature-based deduplication across donor fonts
+* CFF2 variable font support for PostScript hint conversion (complete)
+
+Export and interfaces::
+* TTX/YAML/JSON export (complete)
+* Command-line interface with 19 commands
+* Ruby library API for programmatic access
+* Structured output in YAML, JSON, and text formats
+
+
+== Font audit
+
+[NOTE]
+====
+The `audit` and `ucd` subsystems have moved to the `ucode` gem. See
+the `ucode` documentation for the equivalent commands.
+====
+
+
+== Font information
+
+=== General
+
+Extract comprehensive metadata from font files. This includes font names,
+version information, designer credits, vendor details, licensing information,
+and font metrics.
+
+[source,shell]
+----
+
+$ fontisan info FONT_FILE [--format FORMAT] [--brief]
+----
+
+Where,
+
+`FONT_FILE`:: Path to the font file (OTF, TTF, TTC, OTC, dfont)
+`FORMAT`:: Output format: `text` (default), `json`, or `yaml`
+`--brief`:: Show only basic font information
+
+
+=== Brief mode
+
+==== General
+
+For font indexing systems that need to scan thousands of fonts quickly, use the
+`--brief` flag to get essential metadata only. This mode uses metadata loading
+and is **5x faster** than full mode.
+
+Brief mode provides significant performance improvements for font indexing:
+
+* **5x faster** than full mode by using the `metadata` load mode
+* **Loads only 6 tables** instead of 15-20 (name, head, hhea, maxp, OS/2, post)
+* **Lower memory usage** through reduced table loading
+* **Optimized for batch processing** of many fonts
+
+Brief mode populates only the following 13 essential attributes:
+
+Font identification::
+* `font_format` - Font format (truetype, cff)
+* `is_variable` - Whether font is variable
+
+Essential names::
+* `family_name` - Font family name
+* `subfamily_name` - Font subfamily/style
+* `full_name` - Full font name
+* `postscript_name` - PostScript name
+
+Version info::
+* `version` - Version string
+
+Metrics::
+* `font_revision` - Font revision number
+* `units_per_em` - Units per em
+
+Vendor::
+* `vendor_id` - Vendor/foundry ID
+
+
+==== Command-line usage
+
+Syntax:
+
+[source,shell]
+----
+$ fontisan info FONT_FILE --brief [--format FORMAT]
+----
+
+[source,shell]
+----
+# Individual font
+$ fontisan info font.ttf --brief
+Font type:                TrueType (Not Variable)
+Family:                   Noto Sans
+...
+
+# Collection
+$ fontisan info fonts.ttc --brief
+Collection: fonts.ttc
+Fonts: 35
+
+Font 0 (offset: 152):
+Font type:                OpenType (CFF) (Not Variable)
+Family:                   Noto Serif CJK JP ExtraLight
+...
+----
+
+
+.Brief mode with default text output
+[example]
+====
+[source,shell]
+----
+$ fontisan info spec/fixtures/fonts/MonaSans/variable/MonaSans[wdth,wght].ttf --brief
+
+Font type:                TrueType (Variable)
+Family:                   Mona Sans ExtraLight
+Subfamily:                Regular
+Full name:                Mona Sans ExtraLight
+PostScript name:          MonaSans-ExtraLight
+Version:                  Version 2.001
+Vendor ID:                GTHB
+Font revision:            2.00101
+Units per em:             1000
+----
+====
+
+.Brief mode with JSON output
+[example]
+====
+[source,shell]
+----
+$ fontisan info font.ttf --brief --format json
+----
+
+[source,json]
+----
+{
+  "font_format": "truetype",
+  "is_variable": false,
+  "family_name": "Open Sans",
+  "subfamily_name": "Regular",
+  "full_name": "Open Sans Regular",
+  "postscript_name": "OpenSans-Regular",
+  "version": "Version 3.000",
+  "font_revision": 3.0,
+  "vendor_id": "2001",
+  "units_per_em": 2048
+}
+----
+====
+
+
+==== Ruby API usage
+
+.Basic brief info access
+[example]
+====
+[source,ruby]
+----
+require 'fontisan'
+
+info = Fontisan.info("font.ttf", brief: true)
+
+# Access populated fields
+puts info.family_name       # "Open Sans"
+puts info.postscript_name   # "OpenSans-Regular"
+puts info.is_variable       # false
+
+# Non-essential fields are nil
+puts info.copyright         # nil (not populated)
+puts info.designer          # nil (not populated)
+
+# Serialize to YAML/JSON
+puts info.to_yaml
+puts info.to_json
+----
+====
+
+.Brief info for font collections
+[example]
+====
+[source,ruby]
+----
+require 'fontisan'
+
+# Specify font index for TTC/OTC files
+info = Fontisan.info("/path/to/fonts.ttc", brief: true, font_index: 0)
+puts info.family_name
+----
+====
+
+=== Full mode
+
+==== General
+
+In full mode, these additional attributes are populated (remain `nil` in brief
+mode):
+
+* `postscript_cid_name`, `preferred_family`, `preferred_subfamily`, `mac_font_menu_name`
+* `unique_id`, `description`, `designer`, `designer_url`
+* `manufacturer`, `vendor_url`, `trademark`, `copyright`
+* `license_description`, `license_url`, `sample_text`, `permissions`
+
+==== Command-line usage
+
+Syntax:
+
+[source,shell]
+----
+$ fontisan info FONT_FILE [--format FORMAT]
+----
+
+.Font information for Libertinus Serif Regular
+[example]
+====
+[source,shell]
+----
+$ fontisan info spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf
+
+Font type:                TrueType
+Family:                   Libertinus Serif
+Subfamily:                Regular
+Full name:                Libertinus Serif Regular
+PostScript name:          LibertinusSerif-Regular
+Version:                  Version 7.051;RELEASE
+Unique ID:                5.000;QUE ;LibertinusSerif-Regular
+Designer:                 Philipp H. Poll, Khaled Hosny
+Manufacturer:             Caleb Maclennan
+Vendor URL:               https://github.com/alerque/libertinus
+Vendor ID:                QUE
+License Description:      This Font Software is licensed under the SIL Open Font
+                          License, Version 1.1. This license is available with a
+                          FAQ at: https://openfontlicense.org
+License URL:              https://openfontlicense.org
+Font revision:            7.05099
+Permissions:              Installable
+Units per em:             1000
+----
+====
+
+
+.Output in structured YAML format
+[example]
+====
+[source,shell]
+----
+$ fontisan info spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf --format yaml
+----
+
+[source,yaml]
+----
+font_format: truetype
+is_variable: false
+family_name: Libertinus Serif
+subfamily_name: Regular
+full_name: Libertinus Serif Regular
+postscript_name: LibertinusSerif-Regular
+version: Version 7.051;RELEASE
+unique_id: 5.000;QUE ;LibertinusSerif-Regular
+designer: Philipp H. Poll, Khaled Hosny
+manufacturer: Caleb Maclennan
+vendor_url: https://github.com/alerque/libertinus
+vendor_id: QUE
+license_description: 'This Font Software is licensed under the SIL Open Font License,
+  Version 1.1. This license is available with a FAQ at: https://openfontlicense.org'
+license_url: https://openfontlicense.org
+font_revision: 7.050994873046875
+permissions: Installable
+units_per_em: 1000
+----
+====
+
+
+
+
+== List OpenType tables
+
+=== General
+
+To understanding font structure and verifying table integrity, Fontisan provides
+detailed table listings.
+
+Display the font's table directory, showing all OpenType tables with their
+sizes, offsets, and checksums.
+
+=== Command-line usage
+
+Syntax:
+
+[source,shell]
+----
+$ fontisan tables FONT_FILE [--format FORMAT]
+----
+
+Where,
+
+`FONT_FILE`:: Path to the font file (OTF, TTF, TTC, OTC, dfont)
+`FORMAT`:: Output format: `text` (default), `json`, or `yaml`
+
+.List of OpenType tables in Libertinus Serif Regular
+[example]
+====
+[source,shell]
+----
+$ fontisan tables spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf
+----
+
+[source,text]
+----
+SFNT Version: TrueType (0x00010000)
+Number of tables: 16
+
+Tables:
+  GDEF         834 bytes  (offset: 542156, checksum: 0x429C5C0C)
+  GPOS       17870 bytes  (offset: 542992, checksum: 0x29CE4200)
+  OS/2          96 bytes  (offset: 392, checksum: 0x4830F1C3)
+  cmap        3620 bytes  (offset: 11412, checksum: 0x03AD3899)
+  cvt          248 bytes  (offset: 18868, checksum: 0x3098127E)
+  fpgm        3596 bytes  (offset: 15032, checksum: 0x622F0781)
+  gasp           8 bytes  (offset: 542148, checksum: 0x00000010)
+  glyf      484900 bytes  (offset: 30044, checksum: 0x0FF34594)
+  head          54 bytes  (offset: 268, checksum: 0x18F5BDD0)
+  hhea          36 bytes  (offset: 324, checksum: 0x191E2264)
+  hmtx       10924 bytes  (offset: 488, checksum: 0x1F9D892B)
+  loca       10928 bytes  (offset: 19116, checksum: 0x230B1A58)
+  maxp          32 bytes  (offset: 360, checksum: 0x0EF919E7)
+  name         894 bytes  (offset: 514944, checksum: 0x4E9173E6)
+  post       26308 bytes  (offset: 515840, checksum: 0xE3D70231)
+  prep         239 bytes  (offset: 18628, checksum: 0x8B4AB356)
+----
+====
+
+.Output in structured YAML format
+[example]
+====
+[source,shell]
+----
+$ fontisan tables spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf --format yaml
+----
+
+[source,yaml]
+----
+---
+sfnt_version: TrueType (0x00010000)
+num_tables: 16
+tables:
+- tag: GDEF
+  length: 834
+  offset: 542156
+  checksum: 1117543436
+- tag: GPOS
+  length: 17870
+  offset: 542992
+  checksum: 701383168
+...
+----
+====
+
+
+== List glyph names
+
+=== General
+
+Show all glyph names defined in the font's post table. Each glyph is listed with
+its index and name, useful for understanding the font's character coverage.
+
+=== Command-line usage
+
+Syntax:
+
+[source,shell]
+----
+$ fontisan glyphs FONT_FILE [--format FORMAT]
+----
+
+Where,
+
+`FONT_FILE`:: Path to the font file (OTF, TTF, TTC, OTC, dfont)
+`FORMAT`:: Output format: `text` (default), `json`, or `yaml`
+
+
+.List of glyph names in Libertinus Serif Regular
+[example]
+====
+[source,shell]
+----
+$ fontisan glyphs spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf
+----
+
+[source,text]
+----
+Glyph count: 2731
+Source: post-2.0
+
+Glyph names:
+      0  .notdef
+      1  space
+      2  exclam
+      3  quotedbl
+      4  numbersign
+      5  dollar
+      6  percent
+      7  ampersand
+      8  quotesingle
+      9  parenleft
+     10  parenright
+     11  asterisk
+     12  plus
+     13  comma
+     14  hyphen
+     15  period
+     16  slash
+     17  zero
+     18  one
+     19  two
+     20  three
+     ...
+----
+====
+
+
+== Show Unicode mappings
+
+=== General
+
+Display Unicode codepoint to glyph index mappings from the cmap table. Shows
+which glyphs are assigned to which Unicode characters.
+
+=== Command-line usage
+Syntax:
+
+[source,shell]
+----
+$ fontisan unicode FONT_FILE [--format FORMAT]
+----
+
+Where:
+
+`FONT_FILE`:: Path to the font file (OTF, TTF, TTC, OTC, dfont)
+`FORMAT`:: Output format: `text` (default), `json`, or `yaml`
+
+
+.Unicode to glyph mappings in Libertinus Serif Regular
+[example]
+====
+[source,shell]
+----
+$ fontisan unicode spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf
+----
+
+[source,text]
+----
+Unicode mappings: 2382
+
+U+0020  glyph 1  space
+U+0021  glyph 2  exclam
+U+0022  glyph 3  quotedbl
+U+0023  glyph 4  numbersign
+U+0024  glyph 5  dollar
+U+0025  glyph 6  percent
+U+0026  glyph 7  ampersand
+U+0027  glyph 8  quotesingle
+U+0028  glyph 9  parenleft
+U+0029  glyph 10  parenright
+U+002A  glyph 11  asterisk
+U+002B  glyph 12  plus
+U+002C  glyph 13  comma
+U+002D  glyph 14  hyphen
+U+002E  glyph 15  period
+U+002F  glyph 16  slash
+U+0030  glyph 17  zero
+U+0031  glyph 18  one
+...
+----
+====
+
+
+== Variable font information
+
+=== General
+
+Display variation axes and named instances for variable fonts. Shows the design
+space and predefined styles available in the font.
+
+=== Command-line usage
+
+Syntax:
+
+[source,shell]
+----
+$ fontisan variable FONT_FILE [--format FORMAT]
+----
+
+Where,
+
+`FONT_FILE`:: Path to the variable font file
+`FORMAT`:: Output format: `text` (default), `json`, or `yaml`
+
+
+.Variable font axes and instances in Mona Sans
+[example]
+====
+[source,shell]
+----
+$ fontisan variable spec/fixtures/fonts/MonaSans/variable/MonaSans[wdth,wght].ttf
+----
+
+[source,text]
+----
+Axis 0:                 wdth
+Axis 0 name:            Width
+Axis 0 range:           75 125
+Axis 0 default:         100
+Axis 1:                 wght
+Axis 1 name:            Weight
+Axis 1 range:           200 900
+Axis 1 default:         400
+Instance 0 name:        Mona Sans Narrow Thin
+Instance 0 position:    75 200
+Instance 1 name:        Mona Sans Narrow ExtraLight
+Instance 1 position:    75 250
+Instance 2 name:        Mona Sans Narrow Light
+Instance 2 position:    75 300
+...
+----
+====
+
+
+== Generate static instances from variable fonts
+
+=== General
+
+Generate static font instances from variable fonts at specific variation
+coordinates and output in any supported format (TTF, OTF, WOFF).
+
+=== Command-line usage
+
+Syntax:
+
+[source,shell]
+----
+$ fontisan instance VARIABLE_FONT [OPTIONS]
+----
+
+Where,
+
+`VARIABLE_FONT`:: Path to the variable font file
+`OPTIONS`:: Instance generation options
+
+Options:
+
+`--wght VALUE`:: Weight axis value
+`--wdth VALUE`:: Width axis value
+`--slnt VALUE`:: Slant axis value
+`--ital VALUE`:: Italic axis value
+`--opsz VALUE`:: Optical size axis value
+`--to FORMAT`:: Output format: `ttf` (default), `otf`, `woff`, or `woff2`
+`--output FILE`:: Output file path
+`--optimize`:: Enable CFF optimization for OTF output
+`--named-instance INDEX`:: Use named instance by index
+`--list-instances`:: List available named instances
+`--validate`:: Validate font before generation
+`--dry-run`:: Preview instance without generating
+`--progress`:: Show progress during generation
+
+
+.Generate bold instance at wght=700
+[example]
+====
+[source,shell]
+----
+$ fontisan instance variable.ttf --wght 700 --output bold.ttf
+
+Generating instance... done
+Writing output... done
+Static font instance written to: bold.ttf
+----
+====
+
+.Generate instance and convert to OTF
+[example]
+====
+[source,shell]
+----
+$ fontisan instance variable.ttf --wght 300 --to otf --output light.otf
+
+Generating instance... done
+Writing output... done
+Static font instance written to: light.otf
+----
+====
+
+.Generate instance and convert to WOFF
+[example]
+====
+[source,shell]
+----
+$ fontisan instance variable.ttf --wght 600 --to woff --output semibold.woff
+
+Generating instance... done
+Writing output... done
+Static font instance written to: semibold.woff
+----
+====
+
+.Generate instance with multiple axes
+[example]
+====
+[source,shell]
+----
+$ fontisan instance variable.ttf --wght 600 --wdth 75 --output condensed.ttf
+
+Generating instance... done
+Writing output... done
+Static font instance written to: condensed.ttf
+----
+====
+
+.List available named instances
+[example]
+====
+[source,shell]
+----
+$ fontisan instance variable.ttf --list-instances
+
+Available named instances:
+
+  [0] Instance 4
+    Coordinates:
+      wdth: 75.0
+      wght: 200.0
+
+  [1] Instance 5
+    Coordinates:
+      wdth: 75.0
+      wght: 250.0
+
+  [2] Instance 6
+    Coordinates:
+      wdth: 75.0
+      wght: 300.0
+----
+====
+
+.Use named instance
+[example]
+====
+[source,shell]
+----
+$ fontisan instance variable.ttf --named-instance 0 --output thin.ttf
+----
+====
+
+.Preview instance generation (dry-run)
+[example]
+====
+[source,shell]
+----
+$ fontisan instance variable.ttf --wght 700 --dry-run
+
+Dry-run mode: Preview of instance generation
+
+Coordinates:
+  wght: 700.0
+
+Output file: variable-instance.ttf
+Format: same as input
+
+Use without --dry-run to actually generate the instance.
+----
+====
+
+
+== Optical size information
+
+=== General
+
+Display optical size range from the OS/2 table for fonts designed for specific
+point sizes.
+
+=== Command-line usage
+
+Syntax:
+
+[source,shell]
+----
+$ fontisan optical-size FONT_FILE [--format FORMAT]
+----
+
+Where,
+
+`FONT_FILE`:: Path to the font file with optical sizing
+`FORMAT`:: Output format: `text` (default), `json`, or `yaml`
+
+
+.Optical size information in Libertinus Serif Display
+[example]
+====
+[source,shell]
+----
+$ fontisan optical-size spec/fixtures/fonts/libertinus/ttf/LibertinusSerifDisplay-Regular.ttf
+----
+
+[source,text]
+----
+Size range: [18, 72) pt  (source: OS/2_usLowerOpticalPointSize)
+----
+====
+
+
+== List supported scripts
+
+=== General
+
+Show all scripts (writing systems) supported by the font, extracted from GSUB
+and GPOS tables. Useful for understanding language coverage.
+
+=== Command-line usage
+
+Syntax:
+
+[source,shell]
+----
+$ fontisan scripts FONT_FILE [--format FORMAT]
+----
+
+Where,
+
+`FONT_FILE`:: Path to the font file (OTF, TTF, TTC, OTC, dfont)
+`FORMAT`:: Output format: `text` (default), `json`, or `yaml`
+
+
+.Supported scripts in Libertinus Serif Regular
+[example]
+====
+[source,shell]
+----
+$ fontisan scripts spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf
+----
+
+[source,text]
+----
+Script count: 5
+
+DFLT  Default
+cyrl  Cyrillic
+grek  Greek
+hebr  Hebrew
+latn  Latin
+----
+====
+
+
+== List OpenType features
+
+=== General
+
+Show OpenType layout features (typography features like ligatures, kerning,
+small capitals) available for specific scripts or all scripts.
+
+=== Command-line usage
+
+Syntax:
+
+[source,shell]
+----
+$ fontisan features FONT_FILE [--script SCRIPT] [--format FORMAT]
+----
+
+Where,
+
+`FONT_FILE`:: Path to the font file (OTF, TTF, TTC, OTC, dfont)
+`SCRIPT`:: Optional 4-character script tag (e.g., `latn`, `cyrl`, `arab`). If not specified, shows features for all scripts
+`FORMAT`:: Output format: `text` (default), `json`, or `yaml`
+
+
+.OpenType features for Latin script
+[example]
+====
+[source,shell]
+----
+$ fontisan features spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf --script latn
+----
+
+[source,text]
+----
+Script: latn
+Feature count: 4
+
+cpsp  Capital Spacing
+kern  Kerning
+mark  Mark Positioning
+mkmk  Mark to Mark Positioning
+----
+====
+
+
+.OpenType features for all scripts
+[example]
+====
+[source,shell]
+----
+$ fontisan features spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf
+----
+
+[source,text]
+----
+Script: DFLT
+Feature count: 4
+
+  cpsp  Capital Spacing
+  kern  Kerning
+  mark  Mark Positioning
+  mkmk  Mark to Mark Positioning
+
+Script: cyrl
+Feature count: 4
+
+  cpsp  Capital Spacing
+  kern  Kerning
+  mark  Mark Positioning
+  mkmk  Mark to Mark Positioning
+
+Script: grek
+Feature count: 4
+
+  cpsp  Capital Spacing
+  kern  Kerning
+  mark  Mark Positioning
+  mkmk  Mark to Mark Positioning
+
+Script: hebr
+Feature count: 2
+
+  mark  Mark Positioning
+  mkmk  Mark to Mark Positioning
+
+Script: latn
+Feature count: 4
+
+  cpsp  Capital Spacing
+  kern  Kerning
+  mark  Mark Positioning
+  mkmk  Mark to Mark Positioning
+----
+====
+
+
+== Dump raw table data
+
+=== General
+
+Extract raw binary data from a specific OpenType table. Useful for detailed
+analysis or debugging font issues.
+
+=== Command-line usage
+
+TODO: should support output to file directly with `--output FILE`.
+
+Syntax:
+
+[source,shell]
+----
+$ fontisan dump-table FONT_FILE TABLE_TAG
+----
+
+Where,
+
+`FONT_FILE`:: Path to the font file (OTF, TTF, TTC, OTC, dfont)
+`TABLE_TAG`:: Four-character table tag (e.g., `name`, `head`, `GSUB`, `GPOS`)
+
+
+.Dump raw table data to files
+[example]
+====
+[source,shell]
+----
+$ fontisan dump-table spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf name > name_table.bin
+$ fontisan dump-table spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf GPOS > gpos_table.bin
+$ fontisan dump-table spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf head > head_table.bin
+----
+
+The output is binary data written directly to stdout, which can be redirected to
+a file for further analysis.
+====
+
+
+== Export font structure
+
+=== General
+
+Export font structure to TTX (FontTools XML), YAML, or JSON formats for
+analysis, interchange, or version control. Supports selective table export and
+configurable binary data encoding.
+
+=== Command-line usage
+
+Syntax:
+
+[source,shell]
+----
+$ fontisan export FONT_FILE [--output FILE] [--format FORMAT] [--tables TABLES] [--binary-format FORMAT]
+----
+
+Where,
+
+`FONT_FILE`:: Path to the font file (OTF, TTF, TTC, OTC, dfont)
+`--output FILE`:: Output file path (default: stdout)
+`--format FORMAT`:: Export format: `yaml` (default), `json`, or `ttx`
+`--tables TABLES`:: Specific tables to export (space-separated list)
+`--binary-format FORMAT`:: Binary encoding: `hex` (default) or `base64`
+
+
+.Export font to YAML format
+[example]
+====
+[source,shell]
+----
+$ fontisan export spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf --output font.yaml
+
+# Output: font.yaml with complete font structure in YAML
+----
+====
+
+.Export specific tables to TTX format
+[example]
+====
+[source,shell]
+----
+$ fontisan export spec/fixtures/fonts/libertinus/ttf/LibertinusSerif-Regular.ttf \
+  --format ttx --tables head hhea maxp name --output font.ttx
+----
+
+Exports only the specified tables in FontTools TTX XML format for compatibility
+with fonttools.
+====
+
+.Export to JSON with base64 binary encoding
+[example]
+====
+[source,shell]
+----
+$ fontisan export font.ttf --format json --binary-format base64 --output font.json
+----
+
+Uses base64 encoding for binary data instead of hexadecimal, useful for
+JSON-based workflows.
+====
+
+== Font validation
+
+=== General
+
+Fontisan validates fonts with one profile-driven runner. A profile is YAML
+data (a named, ordered list of requirements) under
+`lib/fontisan/validation/profiles/`; the files are byte-identical to the Rust
+engine's profiles. `Fontisan.validate`, the CLI, `Fontisan::Reference.audit`,
+`Scan` indexability and the Rust native/ffi engine tiers all run the same
+profiles and return the same issues.
+
+Requirements are generic checks over the typed table models (table presence,
+field ranges/relations/values, name values, cmap/glyf semantic checks) or
+named audit checks from `Fontisan::Audit::CheckRegistry`. See
+link:docs/VALIDATION.adoc[Validation Guide] and
+link:docs/guide/validation/index.md[the validation guide].
+
+=== Predefined profiles
+
+Fontisan includes 19 validation profiles; `fontisan validate --list` prints
+them all. The main ones:
+
+[cols="1,1,3"]
+|===
+|Profile |Requirements |Purpose
+
+|`default` |31 |Basic model requirements + the 21 default audit checks (CLI and API default)
+|`indexability` |10 |Fast font discovery and indexing (metadata-only loading)
+|`usability` |34 |Font installation compatibility
+|`production` |42 |Comprehensive production quality
+|`web` |26 |Web embedding readiness (web-font requirements + `ots_compatibility`, `woff2_validation`)
+|`spec_compliance` |42 |Full OpenType specification compliance
+|`fontspector` |41 |The Fontspector universal checks
+|===
+
+The other profiles are `basic`, `font_book`, `opentype`, `web_font`,
+`audit_default`, and the audit sub-profiles `structural`, `ots`, `layout`,
+`variable`, `hinting`, `spec` and `per_table`. See
+link:docs/guide/validation/profiles.md[Validation Profiles] for their imports
+and requirement counts.
+
+=== Command-line usage
+
+.Validate a font file against a profile
+[example]
+====
+[source,shell]
+----
+$ fontisan validate font.ttf
+$ fontisan validate font.ttf -p web
+$ fontisan validate font.ttf --profile fontspector
+----
+====
+
+.List available profiles
+[example]
+====
+[source,shell]
+----
+$ fontisan validate --list
+Available validation profiles:
+  audit_default        - The 21 default audit checks (legacy CheckRegistry :default)
+  basic                - Essential identity and structural checks (legacy BasicValidator)
+  ...
+  default              - Default validation profile: the basic model requirements plus the default audit checks
+----
+====
+
+.Full report to file
+[example]
+====
+[source,shell]
+----
+$ fontisan validate font.ttf -p production -r -o report.txt
+----
+====
+
+.Summary with return value
+[example]
+====
+[source,shell]
+----
+$ fontisan validate font.ttf -S -R
+$ echo $?
+4  # Exit code 4 indicates warnings found
+----
+====
+
+.Table format output
+[example]
+====
+[source,shell]
+----
+$ fontisan validate font.ttf -T
+CHECK_ID | STATUS | SEVERITY | TABLE
+------------------------------------------------------------
+required_tables | PASS | error | N/A
+name_version | PASS | error | name
+family_name | PASS | error | name
+...
+----
+====
+
+==== CLI options
+
+-p, --profile NAME:: Select validation profile (default: `default`)
+
+-l, --list:: List available validation profiles
+
+-e, --exclude CHECKS:: Exclude specific requirement ids
+
+-f, --format FORMAT:: Output format: `text` (default), `yaml` or `json`
+
+-o, --output FILE:: Write report to file instead of stdout
+
+-r, --full-report:: Generate full detailed report
+
+-R, --return-value-results:: Use return value to indicate results (0=none,
+1=execution error, 2=fatal, 3=error, 4=warning, 5=info)
+
+-S, --summary-report:: Generate brief summary report
+
+-T, --table-report:: Generate tabular format report
+
+-v, --verbose:: Enable verbose output
+
+-W, --suppress-warnings:: Suppress warning output
+
+-i, --font-index N:: Font index for TTC input (default: 0)
+
+-q, --quiet:: Suppress non-error output
+
+=== Collection validation
+
+The `validate` command automatically detects and validates font collections
+(TTC, OTC, dfont). When validating a collection, fontisan validates all fonts
+in the collection and displays per-font results with an overall summary.
+
+All validation profiles work with font collections. The selected profile
+determines which tables are loaded (metadata vs full mode) and which
+requirements are performed.
+
+[source,shell]
+----
+# Quick validation for indexing (metadata mode, 10 requirements)
+$ fontisan validate /path/to/font.ttc -p indexability
+
+# Comprehensive validation (full mode, 42 requirements)
+$ fontisan validate /path/to/font.ttc -p production
+
+# Web font readiness validation (26 requirements)
+$ fontisan validate /path/to/font.ttc -p web
+----
+
+The collection validation output includes:
+
+* *Collection header* - Path, type, and number of fonts
+* *Summary* - Total errors, warnings, and info across all fonts
+* *Per-font sections* - Individual validation results for each font with its
+  index, `collection.ttc:index` path, status (VALID/INVALID/VALID_WITH_WARNINGS)
+  and issues
+* *Exit codes* - Uses the "worst" status across all fonts (0=valid, 2=fatal,
+  3=error, 4=warning, 5=info)
+
+=== Collection structural validation (`validate-collection`)
+
+For collection-level structural checks (face count, per-face glyph cap,
+optional cmap-union size) without running the full per-face profile
+machinery, use the dedicated `validate-collection` command:
+
+[source,shell]
+----
+# Glyph-cap-only check (default)
+fontisan validate-collection family.ttc
+
+# Require exactly 5 faces
+fontisan validate-collection family.ttc --expected-faces 5
+
+# Tighter per-face glyph cap + minimum cmap coverage
+fontisan validate-collection family.ttc \
+  --max-glyphs 60000 \
+  --expected-cmap-union 100000
+----
+
+Exit code is `0` when every requested check passes, `1` when any
+check fails. With no options, only the per-face glyph cap is checked
+(default `65,535`).
+
+This command is intentionally separate from `fontisan validate PATH`
+(MECE): `validate` runs profile-based per-face checks;
+`validate-collection` runs collection-level structural checks.
+
+For programmatic access to the same metadata, see
+`Fontisan::Collection::Reader` — the read-only counterpart to
+`Collection::Builder`. It opens a TTC/OTC/dfont and exposes
+`face_count`, per-face `stats` (glyph/codepoint counts), and the
+cmap union across all faces, without hand-rolling the TTC header
+bytes.
+
+=== Ruby API usage
+
+==== Using predefined profiles
+
+.Validate with Ruby API
+[example]
+====
+[source,ruby]
+----
+require 'fontisan'
+
+# Validate with the default profile
+report = Fontisan.validate('font.ttf')
+puts report.valid?  # => true or false
+
+# Validate with a specific profile
+report = Fontisan.validate('font.ttf', profile: :web)
+puts "Errors: #{report.summary.errors}"
+puts "Warnings: #{report.summary.warnings}"
+----
+====
+
+.Query validation results
+[example]
+====
+[source,ruby]
+----
+report = Fontisan.validate('font.ttf', profile: :production)
+
+# Get issues by severity
+fatal_issues = report.fatal_errors
+error_issues = report.errors_only
+warning_issues = report.warnings_only
+info_issues = report.info_only
+
+# Get issues by category (the requirement id)
+family_issues = report.issues_by_category('family_name')
+
+# Get check results
+failed_ids = report.failed_check_ids
+pass_rate = report.pass_rate
+failed_checks = report.failed_checks
+result = report.result_of(:family_name)
+
+# Export to different formats
+yaml_output = report.to_yaml
+json_output = report.to_json
+summary = report.to_summary  # "2 errors, 3 warnings, 0 info"
+----
+====
+
+The `Fontisan::Reference` facade runs the same profiles:
+
+[source,ruby]
+----
+Fontisan::Reference.audit('font.ttf', validate: true)          # default profile
+Fontisan::Reference.audit('font.ttf', validate: :fontspector)  # a profile name
+----
+
+==== Requirement schema
+
+A requirement has an `id` (unique in the resolved profile; the issue
+`category`), a `type`, an optional `description`, and a `severity` (`error` by
+default). Generic model requirements read the typed table model
+(`head`, `hhea`, `maxp`, `OS/2`, `post`, `name`, `cmap`):
+
+* `tables_required` — `tables: [tag, ...]`
+* `field_one_of` — `table`, `field`, `values: [...]`
+* `field_range` — `table`, `field`, `min?`, `max?`, `abs?`
+* `field_relation` — `left`, `op`, `right` (`< <= > >= == !=`)
+* `field_any_nonzero`, `field_all_nonzero` — `table`, `fields: [...]`
+* `field_nonempty` — `table`, `field`
+* `name_record` — `platform_id`, `encoding_id`, `language_id`
+* `name_value` — `name_id`, `pattern?`
+
+Semantic requirements: `cmap_unicode_mapping`, `cmap_bmp_coverage`,
+`cmap_format4`, `cmap_glyph_indices`, `glyf_accessible`, `glyf_no_clipping`,
+`glyf_valid_contours`. `type: check` with `check: <code>` runs the audit check
+registered under `<code>`.
+
+==== Using custom profiles and requirements
+
+Profiles are data: add a YAML file under
+`lib/fontisan/validation/profiles/` (the `name` matches the file name) that
+imports existing profiles and adds requirements:
+
+[source,yaml]
+----
+name: my_release
+description: "Release gate"
+import: [opentype, fontspector]
+loading_mode: full
+severity_threshold: warning
+requirements:
+  - id: family_name
+    type: name_value
+    name_id: 1
+    severity: error
+----
+
+For runtime composition, evaluate an explicit requirement list:
+
+[source,ruby]
+----
+font = Fontisan::FontLoader.load('font.ttf', mode: :metadata)
+
+requirements = [
+  Fontisan::Validation::Requirements::FieldRangeRequirement.new(
+    id: "units_per_em", severity: "error",
+    table: "head", field: "units_per_em", min: 16, max: 16384
+  ),
+]
+
+result = Fontisan::Validation::Runner.validate_requirements(font, requirements)
+result.issues.each { |issue| puts "#{issue.category}: #{issue.message}" }
+----
+
+Custom requirements subclass `Fontisan::Validation::Requirement` and implement
+`#evaluate(font)` returning `Models::ValidationReport::Issue` records (`#issue`
+builds one with the requirement's id and severity). Custom named checks
+subclass `Fontisan::Audit::Check` (`.call(font)`, `.code`) and are resolved
+through `Fontisan::Audit::CheckRegistry.check_for`.
+
+== Version information
+
+=== General
+
+Display the Fontisan version.
+
+=== Command-line usage
+
+[source,shell]
+----
+fontisan version
+----
+
+
+== Font containers and collections
+
+=== General
+
+Fontisan provides comprehensive tools for managing font containers and
+collections. A font container is defined as a packaging format that can hold one
+or more font assets.
+
+In general, Fontisan supports the following levels of font packaging:
+
+Level 1:: Outline formats. This level defines the actual glyph outline data
+format for fonts.
+
+TrueType::: Quadratic Bézier curves (glyf/loca tables)
+CFF::: Cubic Bézier curves (CFF table, PostScript outlines)
+CFF2::: Variable CFF with cubic curves (CFF2 table)
+
+Level 2:: Curve and metadata container. This level defines the overall font
+file format that encapsulates outline data along with various metadata tables.
+
+SFNT::: "Spine/Scalable font" defines the overall structure and directory system
+for a font file, which houses different "tables" containing specific data like
+glyph outlines, character maps, and kerning information.
+
+TrueType (TTF)::: A specific implementation of the SFNT container that uses
+TrueType outlines.
+
+OpenType (OTF)::: A more versatile SFNT container that can house either TrueType
+or CFF outlines, along with additional typographic features.
+
+Web Open Font Format (WOFF and WOFF2)::: Compressed SFNT-based formats optimized
+for web delivery.
+
+Level 3:: Individual font file, representing a single font asset packaged in a
+specific container format.
+
+TTF `.ttf`::: A single font file in TrueType format
+OTF `.otf`::: A single font file in OpenType format
+WOFF `.woff`::: A single font file in Web Open Font Format 1.0 that is SFNT-based
+and uses zlib compression
+WOFF2 `.woff2`::: A single font file in Web Open Font Format 2.0 that is
+SFNT-based and uses Brotli compression
+
+Level 4:: Font collections, which are container formats that can hold multiple
+font assets within a single file.
+
+TTC (TrueType Collection):: Supported since OpenType 1.4. Contains fonts with
+TrueType outlines (glyf table). Multiple fonts can share identical tables for
+efficient storage. File extension: `.ttc`
+
+OTC (OpenType Collection):: Supported since OpenType 1.8. Contains fonts with
+CFF-format outlines (CFF table). Provides the same storage benefits and
+glyph-count advantages as TTC but for CFF fonts. File extension: `.otc`
+
+dfont (Apple suitcase)::: Apple proprietary format storing complete Mac font
+suitcase resources in the data fork. Supports any SFNT fonts (TTF, OTF, or
+mixed). Mac OS X specific. File extension: `.dfont`
+
+Fontist returns the appropriate collection type based on the font data:
+
+* Examines font data within collection to determine type (TTC vs OTC)
+* TTC contains fonts with TrueType outlines (glyf table)
+* OTC contains fonts with CFF outlines (CFF table)
+* If ANY font in the collection has CFF outlines, use OpenTypeCollection
+* Only use TrueTypeCollection if ALL fonts have TrueType outlines
+
+
+=== Collection compatibility
+
+.Compatibility matrix
+|===
+| Container | TrueType | CFF | Mixed | WOFF/WOFF2 | Platform
+
+| TTC       | ✅ ONLY  | ❌  | ❌    | ❌         | Cross-platform
+| OTC       | ✅       | ✅  | ✅    | ❌         | Cross-platform
+| dfont     | ✅       | ✅  | ✅    | ❌         | Apple only
+
+|===
+
+NOTE: WOFF/WOFF2 cannot be packaged into TTC, OTC or dfont collections. Web
+fonts are designed for single-font delivery only.
+
+
+=== Working with collections
+
+Fontist supports working with TrueType Collections (TTC), OpenType Collections
+(OTC) and the legacy Apple dfont format. You can list fonts in a collection,
+extract individual fonts, unpack entire collections, and validate collection
+integrity.
+
+NOTE: Both TTC and OTC files use the same `ttcf` tag in their binary format, but
+differ in the type of font data they contain.
+
+In particular, the TTC and OTC formats allows:
+
+Table sharing::
+Identical tables are stored once and referenced by multiple fonts
+
+Gap mode::
+Overcomes the 65,535 glyph limit per font by distributing glyphs across multiple
+fonts in a single file
+
+Efficient storage::
+Significant size reduction, especially for CJK fonts (e.g., Noto CJK OTC is ~10
+MB smaller than separate OTF files)
+
+Fontist returns the appropriate collection type based on the font data:
+
+* Examines font data within collection to determine type (TTC vs OTC)
+* TTC contains fonts with TrueType outlines (glyf table)
+* OTC contains fonts with CFF outlines (CFF table)
+* If ANY font in the collection has CFF outlines, use OpenTypeCollection
+* Only use TrueTypeCollection if ALL fonts have TrueType outlines
+
+=== List fonts
+
+==== General
+
+List all fonts in a font collection, with their index, family name, and style.
+
+==== Command-line usage
+
+[source,shell]
+----
+$ fontisan ls FONT.{ttc,otc}
+----
+
+NOTE: In `extract_ttc`, this was done with `extract_ttc --list FONT.ttc`.
+
+.List collection contents
+[example]
+====
+[source,shell]
+----
+# List all fonts in a TTC with detailed info
+$ fontisan ls spec/fixtures/fonts/NotoSerifCJK/NotoSerifCJK.ttc
+
+Font 0: Noto Serif CJK JP
+  Family: Noto Serif CJK JP
+  Subfamily: Regular
+  PostScript: NotoSerifCJKJP-Regular
+
+Font 1: Noto Serif CJK KR
+  Family: Noto Serif CJK KR
+  Subfamily: Regular
+  PostScript: NotoSerifCJKKR-Regular
+
+Font 2: Noto Serif CJK SC
+  Family: Noto Serif CJK SC
+  Subfamily: Regular
+  PostScript: NotoSerifCJKSC-Regular
+
+Font 3: Noto Serif CJK TC
+  Family: Noto Serif CJK TC
+  Subfamily: Regular
+  PostScript: NotoSerifCJKTC-Regular
+----
+====
+
+.List fonts in dfont suitcase
+[example]
+====
+[source,shell]
+----
+$ fontisan ls family.dfont
+
+Font 0: Arial
+  Family: Arial
+  Subfamily: Regular
+
+Font 1: Arial
+  Family: Arial
+  Subfamily: Bold
+
+Font 2: Arial
+  Family: Arial
+  Subfamily: Italic
+----
+====
+
+
+=== Show collection info
+
+==== General
+
+Show detailed information about a TrueType Collection (TTC) or OpenType Collection
+(OTC), including the number of fonts and metadata for each font.
+
+==== Command-line usage
+
+[source,shell]
+----
+$ fontisan info FONT.{ttc,otc}
+----
+
+NOTE: In `extract_ttc`, this was done with `extract_ttc --info FONT.ttc`.
+
+.Get collection information
+[example]
+====
+[source,shell]
+----
+# Detailed collection analysis
+$ fontisan info spec/fixtures/fonts/NotoSerifCJK/NotoSerifCJK.ttc --format yaml
+
+---
+collection_type: ttc
+font_count: 4
+fonts:
+- index: 0
+  family_name: Noto Serif CJK JP
+  subfamily_name: Regular
+  postscript_name: NotoSerifCJKJP-Regular
+  font_format: opentype
+- index: 1
+  family_name: Noto Serif CJK KR
+  subfamily_name: Regular
+  postscript_name: NotoSerifCJKKR-Regular
+  font_format: opentype
+- index: 2
+  family_name: Noto Serif CJK SC
+  subfamily_name: Regular
+  postscript_name: NotoSerifCJKSC-Regular
+  font_format: opentype
+- index: 3
+  family_name: Noto Serif CJK TC
+  subfamily_name: Regular
+  postscript_name: NotoSerifCJKTC-Regular
+  font_format: opentype
+----
+====
+
+
+=== Unpack fonts
+
+==== General
+
+Extract all fonts from a TrueType Collection (TTC) or OpenType Collection (OTC)
+to a specified output directory.
+
+==== Command-line usage
+
+[source,shell]
+----
+$ fontisan unpack FONT.{ttc,otc} OUTPUT_DIR
+----
+
+NOTE: In `extract_ttc`, this was done with `extract_ttc --unpack FONT.ttc OUTPUT_DIR`.
+
+.Extract fonts from collection
+[example]
+====
+[source,shell]
+----
+# Extract all fonts from collection
+$ fontisan unpack family.ttc --output-dir extracted/
+
+Collection unpacked successfully:
+  Input: family.ttc
+  Output directory: extracted/
+  Fonts extracted: 3/3
+  - font1.ttf (89.2 KB)
+  - font2.ttf (89.2 KB)
+  - font3.ttf (67.4 KB)
+
+# Extract specific font with format conversion
+$ fontisan unpack family.ttc --output-dir extracted/ --font-index 0 --format woff2
+----
+====
+
+=== Extract specific font
+
+==== General
+
+Extract a specific font from a TrueType Collection (TTC) or OpenType Collection
+(OTC) by its index.
+
+==== Command-line usage
+
+[source,shell]
+----
+$ fontisan unpack FONT.{ttc,otc} --font-index INDEX OUTPUT.{ttf,otf}
+----
+
+NOTE: In `extract_ttc`, this was done with `extract_ttc --font-index INDEX FONT.ttc OUTPUT.ttf`.
+
+.Extract with validation
+[example]
+====
+[source,shell]
+----
+# Extract and validate simultaneously
+$ fontisan unpack spec/fixtures/fonts/NotoSerifCJK/NotoSerifCJK.ttc extracted_fonts/ --validate
+
+Extracting font 0: Noto Serif CJK JP → extracted_fonts/NotoSerifCJKJP-Regular.ttf
+Extracting font 1: Noto Serif CJK KR → extracted_fonts/NotoSerifCJKKR-Regular.ttf
+Extracting font 2: Noto Serif CJK SC → extracted_fonts/NotoSerifCJKSC-Regular.ttf
+Extracting font 3: Noto Serif CJK TC → extracted_fonts/NotoSerifCJKTC-Regular.ttf
+
+Validation: All fonts extracted successfully
+----
+====
+
+=== Pack fonts into collection
+
+==== General
+
+Create a new TrueType Collection (TTC) or OpenType Collection (OTC) from multiple
+font files. Fontisan optimizes the collection by deduplicating shared tables
+to reduce file size.
+
+==== Command-line usage
+
+.Create TTC collection from multiple fonts
+[source,shell]
+----
+# Pack fonts into TTC with table sharing optimization
+$ fontisan pack font1.ttf font2.ttf font3.ttf --output family.ttc --analyze
+
+Collection Analysis:
+Total fonts: 3
+Shared tables: 12
+Potential space savings: 45.2 KB
+Table sharing: 68.5%
+
+Collection created successfully:
+  Output: family.ttc
+  Format: TTC
+  Fonts: 3
+  Size: 245.8 KB
+  Space saved: 45.2 KB
+  Sharing: 68.5%
+----
+
+.Create OTC collection from OpenType fonts
+[source,shell]
+----
+$ fontisan pack Regular.otf Bold.otf Italic.otf --output family.otc --format otc
+----
+
+.Pack into OTC
+[example]
+====
+[source,shell]
+----
+$ fontisan pack Regular.otf Bold.otf Italic.otf --output family.otc --format otc
+
+Collection created successfully:
+  Output: family.otc
+  Format: OTC
+  Fonts: 3
+----
+
+NOTE: dfont supports mixed TrueType and OpenType fonts in the same suitcase.
+dfont does not perform table deduplication like TTC/OTC.
+====
+
+
+=== Convert between font container formats
+
+==== General
+
+Fontisan supports converting font collections between TrueType Collection (TTC),
+OpenType Collection (OTC), and Apple dfont formats.
+
+All collection formats (TTC, OTC, dfont) support mixed TrueType and OpenType fonts.
+
+By default, original font formats are preserved during conversion. Use the
+`--target-format` option to standardize all fonts to a specific outline format:
+
+* `--target-format preserve` (default) - Keep original mixed TTF+OTF formats
+* `--target-format ttf` - Convert all fonts to TrueType outlines
+* `--target-format otf` - Convert all fonts to OpenType/CFF outlines
+
+
+NOTE: dfont supports mixed TrueType and OpenType fonts in the same suitcase.
+
+.TTC to OTC conversion (preserves formats)
+[example]
+====
+[source,shell]
+----
+$ fontisan convert family.ttc --to otc --output family.otc
+
+Conversion complete!
+  Input:  family.ttc (245.8 KB)
+  Output: family.otc (312.4 KB)
+  Format: TTC → OTC
+  Fonts:  3
+----
+
+Original font formats are preserved (mixed TTF+OTF supported).
+====
+
+.TTC to OTC with forced conversion
+[example]
+====
+[source,shell]
+----
+$ fontisan convert family.ttc --to otc --output family.otc --target-format otf
+
+Conversion complete!
+  Input:  family.ttc (245.8 KB)
+  Output: family.otc (312.4 KB)
+  Format: TTC → OTC
+  Fonts:  3
+----
+
+All TrueType fonts are converted to OpenType/CFF format.
+====
+
+.dfont to OTC conversion (preserves formats)
+[example]
+====
+[source,shell]
+----
+$ fontisan convert family.dfont --to otc --output family.otc
+
+Conversion complete!
+  Input:  family.dfont (387.6 KB)
+  Output: family.otc (312.4 KB)
+  Format: DFONT → OTC
+  Fonts:  3
+----
+
+Fonts are extracted from dfont and repacked as OTC.
+Original font formats are preserved (mixed TTF+OTF supported).
+====
+
+.dfont to OTC with forced conversion
+[example]
+====
+[source,shell]
+----
+$ fontisan convert family.dfont --to otc --output family.otc --target-format otf
+
+Conversion complete!
+  Input:  family.dfont (387.6 KB)
+  Output: family.otc (312.4 KB)
+  Format: DFONT → OTC
+  Fonts:  3
+----
+
+Fonts are extracted from dfont and repacked as OTC.
+All TrueType fonts are converted to OpenType/CFF format.
+====
+
+
+== Font conversion options
+
+=== General
+
+Fontisan provides a comprehensive conversion options system based on the TypeTool 3
+manual's recommended options for different font format conversions. The system supports:
+
+* Format-specific default options
+* Named presets for common workflows
+* Fine-grained control over conversion behavior
+* Type-safe option validation
+
+The conversion options system gives you control over how fonts are converted between
+formats, with options for opening (reading) fonts and generating (writing) fonts.
+
+For complete documentation, see link:docs/CONVERSION_GUIDE.adoc[Conversion Guide]
+and link:docs/TYPE1_FONTS.adoc[Type 1 Font Support].
+
+
+=== Show recommended options
+
+Use `--show-options` to display the recommended options for a conversion:
+
+[source,shell]
+----
+$ fontisan convert font.ttf --to otf --show-options
+
+Recommended options for TTF → OTF conversion:
+======================================================================
+
+Opening options:
+  --convert-curves: true
+  --scale-to-1000: true
+  --autohint: true
+  --decompose-composites: false
+  --store-custom-tables: true
+
+Generating options:
+  --hinting-mode: auto
+  --decompose-on-output: true
+
+Available presets:
+  type1_to_modern
+  modern_to_type1
+  web_optimized
+  archive_to_modern
+
+To use preset:
+  fontisan convert ttf --to otf --preset <name> --output output.ext
+----
+
+
+=== Using presets
+
+Presets provide pre-configured options for common conversion scenarios:
+
+[source,shell]
+----
+# Convert Type 1 to modern OpenType
+fontisan convert font.pfb --to otf --preset type1_to_modern --output font.otf
+
+# Convert to web-optimized WOFF2
+fontisan convert font.otf --to woff2 --preset web_optimized --output font.woff2
+
+# Convert font archive to modern format
+fontisan convert family.ttc --to otc --preset archive_to_modern --output family.otc
+----
+
+
+=== Custom conversion options
+
+Individual options can be specified for fine-grained control:
+
+Opening options (control how the source font is read):
+
+* `--decompose` - Decompose composite glyphs
+* `--convert-curves` - Convert curve types during conversion
+* `--scale-to-1000` - Scale units-per-em to 1000
+* `--autohint` - Auto-hint the font
+* `--generate-unicode` - Generate Unicode mappings (Type 1)
+
+Generating options (control how the output font is written):
+
+* `--hinting-mode` - Hint mode: preserve, auto, none, or full
+* `--optimize-tables` - Enable table optimization
+* `--decompose-on-output` - Decompose composites in output
+
+WOFF compression knobs (apply to `--to woff` only):
+
+* `--zlib-level=N` - zlib level (0–9, default 6)
+* `--uncompressed` - store tables uncompressed (legal per WOFF 1.0 §5.1)
+* `--compression-threshold=N` - skip compression for tables smaller than N bytes
+
+WOFF2 compression knobs (apply to `--to woff2` only):
+
+* `--brotli-quality=N` - Brotli quality (0–11, default 11)
+* `--transform-tables` / `--no-transform-tables` - apply glyf/loca + hmtx transformations
+
+The format selection (`--to woff` vs `--to woff2`) **is** the algorithm
+choice: WOFF mandates zlib, WOFF2 mandates Brotli. Passing a knob that
+doesn't apply to the requested target exits 1 with a clear error.
+
+[source,shell]
+----
+# Convert with autohinting and optimization
+fontisan convert font.ttf --to otf --output font.otf \
+  --autohint --hinting-mode auto --optimize-tables
+
+# Smallest WOFF2 (max Brotli + table transforms)
+fontisan convert font.ttf --to woff2 --output font.woff2 \
+  --brotli-quality 11 --transform-tables
+
+# WOFF for IE 9+ legacy reach (max zlib)
+fontisan convert font.ttf --to woff --output font.woff --zlib-level 9
+----
+
+`--to` accepts multiple targets so a single invocation produces N
+output files from one input font. Pass a comma-separated list
+(`--to woff,woff2`) or repeat the flag (`--to woff --to woff2`).
+Duplicates are deduplicated.
+
+[source,shell]
+----
+# Emit both WOFF and WOFF2 in one invocation
+fontisan convert font.ttf --to woff,woff2 --output font
+# → font.woff, font.woff2
+----
+
+Output-path rules for multi-format:
+
+* `--output out` (no extension) + N formats → append `.<format>` per
+  target (`out.woff`, `out.woff2`).
+* `--output out.ttf` (extension present) + N formats → exits 1
+  (ambiguous which format gets the extension).
+* `--output out.ttf` + one format → use as given (existing behaviour).
+
+Multi-format is single-font → single-font only. Combining multi-format
+with collection input (TTC/OTC/dfont) exits 1.
+
+For detailed information on all available options and conversion scenarios,
+see the link:docs/CONVERSION_GUIDE.adoc[Conversion Guide].
+
+
+=== Ruby API usage
+
+.Using recommended options
+[example]
+====
+[source,ruby]
+----
+require 'fontisan'
+
+# Get recommended options for TTF → OTF conversion
+options = Fontisan::ConversionOptions.recommended(from: :ttf, to: :otf)
+
+# Access opening and generating options
+options.opening    # => { convert_curves: true, scale_to_1000: true, ... }
+options.generating # => { hinting_mode: "auto", decompose_on_output: true }
+
+# Use with converter
+converter = Fontisan::Converters::OutlineConverter.new
+tables = converter.convert(font, options: options)
+----
+====
+
+
+.Using presets programmatically
+[example]
+====
+[source,ruby]
+----
+require 'fontisan'
+
+# Load a preset
+options = Fontisan::ConversionOptions.from_preset(:type1_to_modern)
+
+# Convert with preset
+converter = Fontisan::Converters::Type1Converter.new
+tables = converter.convert(font, options: options)
+----
+====
+
+
+.Building custom options
+[example]
+====
+[source,ruby]
+----
+require 'fontisan'
+
+# Build custom conversion options
+options = Fontisan::ConversionOptions.new(
+  from: :ttf,
+  to: :otf,
+  opening: { autohint: true, convert_curves: true },
+  generating: { hinting_mode: "auto" }
+)
+
+# Use with converter
+converter = Fontisan::Converters::OutlineConverter.new
+tables = converter.convert(font, options: options)
+----
+====
+
+
+.One-shot conversion via Fontisan.convert
+[example]
+====
+[source,ruby]
+----
+require 'fontisan'
+
+# TTF → WOFF2 (modern browsers)
+Fontisan.convert('font.ttf', to: :woff2, output: 'font.woff2',
+                 brotli_quality: 11, transform_tables: true)
+
+# TTF → WOFF (IE 9+ legacy reach, max zlib)
+Fontisan.convert('font.ttf', to: :woff, output: 'font.woff', zlib_level: 9)
+
+# WOFF stored uncompressed (legal per WOFF 1.0 §5.1; useful for tooling)
+Fontisan.convert('font.ttf', to: :woff, output: 'font.woff', uncompressed: true)
+----
+====
+
+
+== Round-Trip validation
+
+=== General
+
+Fontisan ensures high-fidelity font conversion through comprehensive round-trip
+validation.
+
+When converting between TrueType (TTF) and OpenType/CFF (OTF) formats, the
+validation system verifies that glyph geometry is preserved accurately.
+
+Key validation features:
+
+* **Command-Level Precision**: Validates individual drawing commands (move, line, curve)
+* **Coordinate Tolerance**: Accepts ±2 pixels tolerance for rounding during conversion
+* **Format-Aware Comparison**: Handles differences between TrueType quadratic and CFF cubic curves
+* **Closepath Handling**: Smart detection of geometrically closed vs open contours
+
+=== Technical details
+
+Round-trip validation works by:
+
+[source]
+----
+Original TTF → Convert to CFF → Extract CFF → Compare Geometry
+    (Input)      (Encode)         (Decode)      (Validate)
+----
+
+**Validation process**:
+
+. Extract glyph outlines from original TTF
+. Convert to CFF format with CharString encoding
+. Parse CFF CharStrings back to universal outlines
+. Compare geometry with coordinate tolerance (±2 pixels)
+
+**Format differences handled**:
+
+* **Closepath**: CFF has implicit closepath, TTF has explicit
+* **Curve types**: TrueType quadratic (`:quad_to`) vs CFF cubic (`:curve_to`)
+* **Coordinate rounding**: Different number encoding causes minor differences
+
+**Validation criteria**: Geometry Match:
+. Same bounding box (±2 pixel tolerance)
+. Same number of path commands (excluding closepath)
+. Same endpoint coordinates for curves (±2 pixels)
+. Quadratic→cubic conversion accepted
+
+
+== Universal outline model
+
+=== General
+
+The Fontisan Universal Outline Model (UOM) is based on a self-stable algorithm
+for converting soft glyph contours to outline format used in all tools of
+Fontisan. This ability allows easy modeling of import glyphs from one font
+format TrueType (TTF, OTF binaries), converting glyph elements into any font
+format, TrueType for example.
+
+=== Locker
+
+Locker is an object-oriented model for storing imported outlines and glyphs.
+Storage is based on monotonic spirals computed based on 2D points and curves.
+Invisible converting from TrueType, CFF Opentype and ColorGlyph formats.
+
+=== Translator
+
+Translation is an object-oriented model for converting from and to PostScript
+custom CFF charset. New encoding/decoding includes PostScript Type 2/3/composite
+Loron.
+
+=== ColorGlyph
+
+Support for layered import CFF color glyphs rasterizing on demand, with
+composite font support, a multi-layer color font represented by many
+CFF fonts stacked on top of each other.	ColorGlyph support contains
+color glyphs, advanced color fonts glyphs and raster images (PNG or JPG)
+combined with TrueType outlines.
+
+=== Universal fonts
+
+Fontisan can:
+
+* Import TrueType contours into Universal Outline Model (UOM)
+* Operate UOM outlines including transformations, serialization (save)
+* Select and convert all UOM contours to TTF/OTF
+* Cleaning
+* Improve
+* Render
+* Building works for TrueType
+* Convert colors (cvt to TTF/OTF or TTF to cvt)
+* Saving and sharing font structures
+* Working with advanced color fonts
+
+=== Universal glyphs
+
+Fontisan can:
+
+* Use Universal Outline Model (UOM) for TrueType contours and CFF color glyphs
+* Repository for investor-defined fonts
+* Custom Unicode assignments, rewriting Unicode configurations
+* Saving and import outlines, including TrueType and OTF/CFF
+* Rendering for advanced font types
+* Universal layer stacking for advanced color glyph combinations
+
+=== Universal color layers
+
+(Fontisan, converted TTF, OTF files)
+
+Fontisan can:
+
+* Import embedded TTF/OTF color layers
+* Assembler from individual TTF/OTF slices
+* Advanced managing layer maps in TTF color (CFF) fonts
+* Advanced color layer blending style management
+* Managing Gray/Overprint/Color-Full image comps and layer conversion
+* Strategy management for smart vector combos from raster
+* Importing and generation PNG block ruler layers
+
+
+== UFO source operations
+
+fontisan reads, writes, and compiles UFO (Unified Font Object) v2/v3
+font sources into binary font formats (TTF, OTF, OTF2/CFF2). No AFDKO
+or Python fonttools needed.
+
+=== Build a UFO to binary
+
+[source,bash]
+----
+# TTF (TrueType outlines)
+fontisan ufo build font.ufo --output out.ttf --to ttf
+
+# OTF (CFF outlines)
+fontisan ufo build font.ufo --output out.otf --to otf
+----
+
+The TTF compiler automatically applies:
+- `cubic_to_quadratic` filter (UFO cubic Beziers -> TTF quadratic)
+- `reverse_contour_direction` filter (TTF winding convention)
+
+=== Ruby API — compile to TTF, OTF, or CFF2
+
+[source,ruby]
+----
+require "fontisan"
+
+font = Fontisan::Ufo::Font.open("font.ufo")
+
+# TrueType (.ttf) — quadratic outlines
+Fontisan::Ufo::Compile::TtfCompiler.new(font).compile(output_path: "out.ttf")
+
+# OpenType/CFF1 (.otf) — cubic outlines
+Fontisan::Ufo::Compile::OtfCompiler.new(font).compile(output_path: "out.otf")
+
+# OpenType/CFF2 (.otf) — modern format, supports variable fonts
+Fontisan::Ufo::Compile::Otf2Compiler.new(font).compile(output_path: "out.otf")
+
+# Write back to UFO (round-trip)
+Fontisan::Ufo::Writer.new(font).write("out.ufo")
+
+# Convert a binary font to UFO
+ttf = Fontisan::FontLoader.load("font.ttf")
+ufo = Fontisan::Ufo::Convert::FromBinData.convert(ttf)
+----
+
+=== Variable font compilation
+
+[source,ruby]
+----
+# Variable TTF (glyf outlines)
+orchestrator = Fontisan::Ufo::Compile::VariableTtf.new(
+  font: default_font,
+  axes: [{ tag: "wght", min: 100, default: 400, max: 900 }],
+  masters: [{ font: bold_font, axes: { "wght" => 1.0 } }],
+)
+orchestrator.compile(output_path: "variable.ttf")
+
+# Variable OTF (CFF2 outlines)
+orchestrator = Fontisan::Ufo::Compile::VariableOtf.new(
+  default_font,
+  axes: [{ tag: "wght", min: 100, default: 400, max: 900 }],
+)
+orchestrator.compile(output_path: "variable.otf")
+----
+
+See link:docs/CFF2_SUPPORT.adoc[CFF2 Support Guide] for CFF2-specific
+features (blend operators, FDSelect, subroutines, VariationStore).
+
+== Font stitching
+
+The Stitcher combines glyphs from multiple source fonts into one or
+more new fonts. Sources can be UFO directories or loaded TTF/OTF files.
+
+Every `include_*` method requires an `into:` keyword naming the target
+subfont. `write_to` requires a `subfont:` name. No defaults — the user
+controls the collection structure explicitly.
+
+=== Single font
+
+[source,ruby]
+----
+stitcher = Fontisan::Stitcher.new
+stitcher.add_source(:latin, Fontisan::FontLoader.load("NotoSans.ttf"))
+stitcher.add_source(:cjk, Fontisan::FontLoader.load("FSung-m.ttf"))
+
+stitcher.include_notdef(from: :latin, into: :main)
+stitcher.include_range(0x41..0x5A, from: :latin, into: :main)    # A-Z
+stitcher.include_range(0x4E00..0x9FFF, from: :cjk, into: :main)  # CJK
+
+stitcher.write_to("stitched.ttf", format: :ttf, subfont: :main)
+----
+
+=== Collection (TTC/OTC) with explicit subfonts
+
+When the glyph count exceeds 65,535 (the OpenType cap), split across
+named subfonts and write a collection:
+
+[source,ruby]
+----
+stitcher = Fontisan::Stitcher.new
+stitcher.add_source(:noto_sans, Fontisan::FontLoader.load("NotoSans.ttf"))
+stitcher.add_source(:noto_cjk, Fontisan::FontLoader.load("NotoSansCJK.ttf"))
+
+# Explicitly assign codepoints to named subfonts
+stitcher.include_range(0x41..0x5A, from: :noto_sans, into: :latin)
+stitcher.include_range(0x4E00..0x9FFF, from: :noto_cjk, into: :cjk)
+
+# Write as OTC with CFF2 subfonts and table deduplication.
+# Returns a Stitcher::CollectionResult (path, bytes, per-subfont stats).
+result = stitcher.write_collection("out.otc", format: :otf2)
+result.face_count                 # => 2
+result.subfonts.map(&:name)       # => [:latin, :cjk]
+result.subfonts.first.glyph_count # maxp.num_glyphs of face 0
+----
+
+=== Donor maps and partitioning
+
+`include_codepoints_map(cp_map, into:)` takes a `{codepoint => donor}`
+map and groups internally — one call handles N codepoints from M
+donors:
+
+[source,ruby]
+----
+stitcher.include_codepoints_map(
+  { 0x41 => :noto_sans, 0x4E00 => :noto_cjk },
+  into: :main,
+)
+----
+
+For automatic plane-aware splitting, use
+`Stitcher::PartitionStrategy::ByPlane`. It groups codepoints by
+Unicode plane and sub-splits planes that overflow the cap along the
+large CJK-extension block boundaries:
+
+[source,ruby]
+----
+require "fontisan/stitcher/partition_strategy"
+
+blueprint = Fontisan::Stitcher::PartitionStrategy::ByPlane.new
+             .call(cp_map, cap: 65_484)
+blueprint.apply_to(stitcher) # declares one subfont per partition
+----
+
+If a single CJK extension block alone exceeds the cap, ByPlane raises
+`Fontisan::PartitionCapExceededError`. ByBlock/ByScript partitioners
+(via Unicode Blocks.txt / Scripts.txt) are tracked as a follow-up —
+the framework is open for them.
+
+=== Per-subfont metadata
+
+`Ufo::Info.for_subfont(family:, subfont:, version:, ...)` builds the
+standard name-table fields for one subfont of a collection. The
+family name embeds the subfont (`"essenfont SIP"`), the PostScript
+name uses the hyphenated form (`"essenfont-SIP"`), and the version is
+parsed into `version_major` / `version_minor` per the UFO
+major.minor shape.
+
+[source,ruby]
+----
+stitcher.set_info(
+  Fontisan::Ufo::Info.for_subfont(
+    family: "essenfont", subfont: :SIP, version: "0.1"
+  ).to_plist,
+)
+----
+
+=== CBDT/CBLC passthrough (color emoji)
+
+Sources with CBDT/CBLC tables (e.g. NotoColorEmoji) can be used as
+Stitcher sources. The bitmap data is propagated byte-for-byte from the
+source into the output.
+
+[source,ruby]
+----
+stitcher = Fontisan::Stitcher.new
+stitcher.add_source(:text, Fontisan::FontLoader.load("NotoSans.ttf"))
+stitcher.add_source(:emoji, Fontisan::FontLoader.load("NotoColorEmoji.ttf"))
+
+stitcher.include_notdef(from: :text, into: :main)
+stitcher.include_range(0x41..0x5A, from: :text, into: :main)
+stitcher.include_range(0x1F600..0x1F64F, from: :emoji, into: :main)
+
+stitcher.write_to("out.ttf", format: :ttf, subfont: :main)
+# → out.ttf has glyf + CBDT + CBLC, emoji renders correctly
+----
+
+=== SVG path → glyph conversion
+
+Convert SVG path data (from ucode code-chart extraction) into UFO glyphs:
+
+[source,ruby]
+----
+# Single path → glyph
+glyph = Fontisan::SvgToGlyf.convert(
+  "M 0 0 L 500 0 L 500 700 Z",
+  upm: 1000,
+  codepoint: 0x10940,
+)
+
+# SVG file → glyph
+glyph = Fontisan::SvgToGlyf.from_svg_file("U+10940.svg", upm: 1000)
+
+# Directory of SVGs → font (for Stitcher#add_source)
+font = Fontisan::SvgToGlyf.from_directory("/tmp/chart-svg/Khitan", upm: 1000)
+----
+
+See link:docs/SVG_TO_GLYF.adoc[SVG to Glyph Guide] for details.
+
+=== CLI
+
+[source,bash]
+----
+fontisan stitch \
+  --source latin=NotoSans.ttf \
+  --source cjk=FSung-m.ttf \
+  --include-range latin=0x41-0x5A \
+  --include-range cjk=0x4E00-0x9FFF \
+  --notdef-from latin \
+  --output stitched.ttf
+----
+
+
+== Testing
+
+=== General
+
+Fontisan has a comprehensive test suite covering all font operations, formats,
+and features.
+
+=== Running tests
+
+[source,shell]
+----
+# Run full test suite
+bundle exec rspec
+
+# Run with documentation format
+bundle exec rspec --format documentation
+
+# Run specific file
+bundle exec rspec spec/fontisan/tables/maxp_spec.rb
+----
+
+=== Test fixtures
+
+All required font fixtures are automatically downloaded before tests run. The
+test suite uses a centralized fixture configuration system that ensures all
+necessary fonts are available.
+
+[source,shell]
+----
+# Manual fixture management (if needed)
+bundle exec rake fixtures:download  # Download all test fonts
+bundle exec rake fixtures:clean     # Remove downloaded fonts
+----
+
+
+=== Reference corpus and benchmarks
+
+`corpus/` holds the golden outputs of the pure-Ruby engine (fontist/fontisan#157).
+The fonts themselves are not in git: `corpus/manifest.json` pins each source
+by URL and SHA-256, and `rake corpus:fetch` downloads and verifies them into
+`corpus/fonts/`. `corpus:verify` and `bench` run the fetch themselves, so a
+fresh clone needs no manual step.
+
+[source,shell]
+----
+bundle exec rake corpus:fetch    # download + checksum the ci tier (TIER=ci|large|all)
+bundle exec rake corpus:verify   # compare read goldens; never writes
+bundle exec rake bench           # run the benches, print the report, write BENCHMARKS.md
+bundle exec rake competitors     # head-to-head matrix vs fontTools/HarfBuzz/fontkit
+----
+
+`rake competitors` runs `benchmark/competitor_matrix.rb` against the fetched
+`ci` corpus and reports per-operation medians plus format/conformance checks.
+fontTools, HarfBuzz (`hb-subset`) and Node + `fontkit` are optional; the matrix
+reports `n/a` for whatever is not installed (set `NODE_PATH` or install
+`fontkit` in a local `node_modules` for the fontkit column). The checked-in
+results are in link:BENCHMARKS.md[BENCHMARKS.md].
+
+Goldens are compared, never regenerated, by the tests. `corpus:regenerate` is
+the one explicit rewrite and belongs in a PR that shows the golden diff.
+Baseline numbers are in link:BENCHMARKS.md[BENCHMARKS.md]; the `Perf Gate`
+workflow fails a PR that makes an operation more than 25% slower than its base.
+
+== Copyright and license
+
+Copyright https://www.ribose.com[Ribose].
+
+Fontisan is licensed under the Ribose 3-Clause BSD License. See the LICENSE file
+for details.

@@ -1,0 +1,436 @@
+= Stitcher Guide
+
+== General
+
+The Stitcher combines glyphs from multiple source fonts into one or
+more new fonts. Sources can be UFO directories, loaded TTF/OTF files,
+or any object responding to the `Ufo::Font` interface.
+
+The design rule: **the user controls the collection structure
+explicitly**. Every `include_*` method requires an `into:` keyword
+naming the target subfont, and `write_to` requires a `subfont:` name.
+There are no defaults and no after-the-fact splitting.
+
+== API
+
+[cols="2,3", options="header"]
+|===
+| Method | Purpose
+
+| `Stitcher.new(deduplicate: true)` | Create a stitcher; dedup is on by default
+
+| `add_source(label, font)` | Register a source font under a Symbol label
+
+| `add_source(label, font, remap:)` | Register a source with a
+  `{src_codepoint => target_codepoint}` remap. Useful for donor
+  fonts whose glyphs live at non-canonical codepoints (PUA, ASCII-
+  mapped pre-Unicode fonts). Source codepoints not in the remap
+  are hidden — the donor's other coverage (often ASCII/PUA noise)
+  does not leak into the output.
+
+| `include_range(range, from:, into:)` | Add codepoint range from `from` into `into`
+
+| `include_codepoints(cps, from:, into:)` | Add an explicit Array of codepoints
+
+| `include_codepoints_map(cp_map, into:)` | Add `{codepoint => donor}` for many codepoints and donors in one call
+
+| `include_gid(donor_gid, from:, into:)` | Add a specific GID from the source
+
+| `include_notdef(from:, into:)` | Convenience for `include_gid(0, ...)`
+
+| `set_info(hash)` | Override font info (family name, etc.)
+
+| `subfont_names` | List declared subfont names (insertion order)
+
+| `write_to(path, format:, subfont:)` | Compile one subfont to a single file
+
+| `write_collection(path, format:)` | Compile all declared subfonts into a TTC/OTC; returns a `CollectionResult`
+|===
+
+`format:` is one of `:ttf`, `:otf`, `:otf2`. For collections, `:ttf`
+produces a `.ttc` and `:otf`/`:otf2` produce an `.otc`.
+
+== Single-font example
+
+[source,ruby]
+----
+stitcher = Fontisan::Stitcher.new
+stitcher.add_source(:latin, Fontisan::FontLoader.load("NotoSans.ttf"))
+stitcher.add_source(:cjk,  Fontisan::FontLoader.load("FSung-m.ttf"))
+
+stitcher.include_notdef(from: :latin, into: :main)
+stitcher.include_range(0x41..0x5A,   from: :latin, into: :main)  # A-Z
+stitcher.include_range(0x4E00..0x9FFF, from: :cjk,  into: :main) # CJK
+
+stitcher.write_to("stitched.ttf", format: :ttf, subfont: :main)
+----
+
+== Collection example (TTC/OTC)
+
+When the total glyph count would exceed 65,535 (the OpenType
+`maxp.numGlyphs` cap), split the work across named subfonts and write
+a collection:
+
+[source,ruby]
+----
+stitcher = Fontisan::Stitcher.new
+stitcher.add_source(:noto_sans, Fontisan::FontLoader.load("NotoSans.ttf"))
+stitcher.add_source(:noto_cjk,  Fontisan::FontLoader.load("NotoSansCJK.ttf"))
+
+stitcher.include_range(0x41..0x5A,     from: :noto_sans, into: :latin)
+stitcher.include_range(0x4E00..0x9FFF, from: :noto_cjk,  into: :cjk)
+
+stitcher.write_collection("out.otc", format: :otf2)
+----
+
+Each subfont is compiled independently, then packed by
+`Collection::Builder` with table deduplication enabled — shared tables
+(head, name, OS/2, ...) are stored once and referenced from each
+subfont's offset table.
+
+== Donor remap (non-canonical codepoints)
+
+Some donor fonts ship glyphs at codepoints that don't match the
+canonical Unicode assignment — a keyboard-mapped font whose letters
+live at ASCII slots, or a PUA-allocated pre-Unicode font. Pass a
+`remap:` hash to `add_source` to expose those glyphs at their
+canonical targets without mutating the donor's cmap:
+
+[source,ruby]
+----
+donor = Fontisan::FontLoader.load("TolongSikiMappedToASCII.ttf")
+
+stitcher = Fontisan::Stitcher.new
+stitcher.add_source(:tolong_siki, donor, remap: {
+                      0x41 => 0x11DB0, # ASCII A → Tolong Siki KA
+                      0x42 => 0x11DB1, # ASCII B → Tolong Siki NGA
+                      # ...
+                    })
+stitcher.include_codepoints((0x11DB0..0x11DC0).to_a,
+                            from: :tolong_siki, into: :tolong)
+----
+
+With a remap set, the source answers `gid_for_codepoint(target)`
+by translating through the inverse remap to the donor's source
+codepoint. Source codepoints not in the remap are hidden — only
+remapped coverage is exposed.
+
+The donor's cmap is never mutated. `remap:` is a translation layer
+at the source's API boundary; multiple sources on the same
+Stitcher can have different remaps (or none at all).
+
+`write_collection` returns a `Stitcher::CollectionResult` Struct with
+the output `path`, total `bytes`, and one `Stitcher::SubfontStats`
+per declared subfont (`name`, `glyph_count`, `codepoint_count`). Stats
+are read from the compiled on-disk face so they reflect what was
+actually written — including glyphs the compiler adds (e.g. `.notdef`).
+
+[source,ruby]
+----
+result = stitcher.write_collection("out.otc", format: :otf2)
+result.path          # => "out.otc"
+result.bytes         # => File.size("out.otc")
+result.face_count    # => result.subfonts.size
+result.subfonts.first.glyph_count     # maxp.num_glyphs of face 0
+result.subfonts.first.codepoint_count # cmap size of face 0
+----
+
+== Donor maps (many codepoints, many donors, one call)
+
+`include_codepoints_map(cp_map, into:)` takes a `{codepoint => donor}`
+map and forwards each donor group to `include_codepoints` after sorting
+the codepoints (reproducible GID assignment). Useful when the cp →
+donor routing comes from an external plan (Unicode block table,
+partitioner output, coverage analysis).
+
+[source,ruby]
+----
+cp_map = {
+  0x41    => :latin,
+  0x42    => :latin,
+  0x4E00  => :cjk,
+  0x4E01  => :cjk,
+}
+stitcher.include_codepoints_map(cp_map, into: :main)
+# equivalent to:
+#   stitcher.include_codepoints([0x41, 0x42], from: :latin, into: :main)
+#   stitcher.include_codepoints([0x4E00, 0x4E01], from: :cjk,  into: :main)
+----
+
+== Codepoint partitioning (PartitionStrategy)
+
+When the codepoint set is too large for one subfont (or when you want
+to split by Unicode plane / block / script for organizational reasons),
+`Stitcher::PartitionStrategy` provides ready-to-use partitioner classes
+that produce a `Blueprint` (an ordered list of `Partition`s). Each
+partition names a target subfont and carries its codepoints and
+donor map.
+
+The framework is open for new partitioners — adding one is a new file
+under `lib/fontisan/stitcher/partition_strategy/` plus an autoload
+entry. No edits to existing partitioners required (OCP).
+
+=== ByPlane
+
+Groups codepoints by Unicode plane (`cp >> 16`). Each plane that fits
+under the cap becomes one partition named `:plane_<n>` (e.g.
+`:plane_0` for BMP, `:plane_2` for SIP). When a plane overflows the
+cap, ByPlane sub-splits along the large CJK-extension block
+boundaries (`CJK_Ext_B` through `CJK_Ext_F`), naming partitions
+`:plane_<n>_a`, `:plane_<n>_b`, etc.
+
+[source,ruby]
+----
+require "fontisan/stitcher/partition_strategy"
+
+cp_map = build_coverage_map  # { codepoint => donor_label, ... }
+blueprint = Fontisan::Stitcher::PartitionStrategy::ByPlane.new
+             .call(cp_map, cap: 65_484)
+
+blueprint.names       # => [:plane_0, :plane_2, ...]
+blueprint.partitions  # => [#<Partition name=:plane_0 cps=[...] ...>, ...]
+
+# Push every partition's bindings into the Stitcher in one go:
+declared = blueprint.apply_to(stitcher)
+# declared == blueprint.names
+----
+
+If a single CJK extension block alone exceeds `cap` (e.g. `CJK_Ext_B`
+has ~6,592 codepoints and the cap is set to 5,000), ByPlane raises
+`Fontisan::PartitionCapExceededError` — its codepoints are contiguous
+and ByPlane has no finer-grained boundary to sub-split on. The caller
+must either raise the cap, drop codepoints, or switch to a format
+with a higher glyph limit.
+
+The Unicode plane metadata used by ByPlane lives in
+`Fontisan::Unicode::Plane` (`Plane.of(cp)`, `Plane.label(n)`).
+
+The sub-plane block boundaries used for sub-splitting live on ByPlane
+itself:
+
+* `ByPlane::ATOMIC_BLOCKS` — five SIP CJK extension blocks that cannot
+  be sub-split; raise if one alone exceeds `cap`.
+* `ByPlane::CARVE_OUT_BLOCKS` — BMP-resident blocks (CJK Unified
+  Ideographs, Hangul Syllables) that get their own partition bucket
+  when BMP overflows `cap`; chunkable, never raised.
+* `ByPlane::RECOGNIZED_BLOCKS` — union of the two; the lookup table
+  the bucketing pass walks.
+
+=== Partition / Blueprint
+
+A `Partition` is a `Struct.new(:name, :cps, :donor_map, keyword_init: true)`.
+`Partition#apply_to(stitcher)` pushes its bindings via
+`include_codepoints_map`.
+
+A `Blueprint` is a `Struct.new(:partitions, keyword_init: true)`;
+`Blueprint#apply_to(stitcher)` calls `apply_to` on each partition in
+order and returns the list of declared subfont names.
+
+=== ByBlock — partition by Unicode Blocks.txt
+
+`PartitionStrategy::ByBlock` partitions codepoints by their Unicode
+block. Each non-empty block becomes one partition. The full Unicode
+16.0 block list (~340 entries covering BMP, SMP, SIP, TIP, SSP) is
+inlined as `ByBlock::BLOCKS` so the partitioner is self-contained
+(no external data file). Codepoints in unassigned planes fall into
+`:block_other`.
+
+[source,ruby]
+----
+bp = Fontisan::Stitcher::PartitionStrategy::ByBlock.new
+blueprint = bp.call(cp_map)
+blueprint.names  # => [:block_basic_latin, :block_cjk_unified_ideographs, ...]
+----
+
+Every block is treated as atomic — if a single block alone exceeds
+`cap`, ByBlock raises `PartitionCapExceededError` (callers must
+either use ByPlane with carve-outs or implement a custom
+partitioner).
+
+=== ByScript — partition by Unicode script property
+
+`PartitionStrategy::ByScript` partitions codepoints by Unicode
+script (Latin, Greek, Cyrillic, Han, Hangul, etc.). Derived from
+`ByBlock::BLOCKS` via a `SCRIPT_OF_BLOCK` map — keeps the data DRY.
+
+Scripts that overflow `cap` are chunked with alphabetic suffixes
+matching ByPlane's sub-split convention (e.g. `:script_han`,
+`:script_han_a`, `:script_han_b`). Common and Inherited scripts
+get their own buckets — useful for separating shared punctuation
+and combining marks.
+
+[source,ruby]
+----
+sp = Fontisan::Stitcher::PartitionStrategy::ByScript.new
+blueprint = sp.call(cp_map)
+blueprint.names  # => [:script_common, :script_latin, :script_han, ...]
+----
+
+=== Choosing a strategy
+
+|===
+| Strategy | When to use
+
+| `ByPlane`
+| CJK-heavy fonts that need to respect the 65,535-glyph cap per
+  plane. Sub-splits only the SIP CJK extensions and the BMP
+  carve-out blocks.
+
+| `ByBlock`
+| Fonts that span many small Unicode blocks where each block
+  should land in its own subfont (e.g. for selective subsetting
+  per block). Each block is atomic.
+
+| `ByScript`
+| Web font delivery where each subfont should cover one script
+  (Latin-only file, Greek-only file, etc.). Chunks large scripts
+  (Han) when they overflow the cap.
+|===
+
+All three autoload from `lib/fontisan/stitcher/partition_strategy/`.
+Adding a new strategy = new file + one autoload entry (OCP).
+
+== Per-subfont metadata (Ufo::Info.for_subfont)
+
+`Fontisan::Ufo::Info.for_subfont(family:, subfont:, version:, ...)`
+builds the standard name-table fields for one subfont of a collection.
+The family name embeds the subfont name (e.g. `"MyFont CJK"`), and
+the PostScript name uses the hyphenated form (e.g. `"MyFont-CJK"`).
+`version` is parsed into `version_major` / `version_minor` per the
+UFO major.minor shape (semver patch is dropped).
+
+[source,ruby]
+----
+info = Fontisan::Ufo::Info.for_subfont(
+  family:   "essenfont",
+  subfont:  :SIP,
+  version:  "0.1",
+)
+info.family_name           # => "essenfont SIP"
+info.postscript_font_name  # => "essenfont-SIP"
+info.postscript_full_name  # => "essenfont SIP"
+info.version_major         # => 0
+info.version_minor         # => 1
+----
+
+Optional kwargs: `subfamily:` (default `"Regular"`), `copyright:`,
+`trademark:`. `trademark` lands in `extras["openTypeNameTrademark"]`
+because it is not in `Ufo::Info::STANDARD_FIELDS` yet — round-trip
+still works through the extras channel.
+
+== Glyph deduplication
+
+By default the Stitcher deduplicates glyphs across all sources using
+SHA-256 outline signatures (`Stitcher::GlyphSignature`). Two donor
+glyphs with identical width + contours + components are merged into a
+single target glyph; subsequent references are aliased by adding the
+extra codepoint to the merged glyph's unicode set.
+
+To disable deduplication (e.g., for forensic comparison):
+
+[source,ruby]
+----
+stitcher = Fontisan::Stitcher.new(deduplicate: false)
+----
+
+== 65,535 glyph cap
+
+OpenType `maxp.numGlyphs` is uint16 — no format (TTF, CFF1, or CFF2)
+can hold more than 65,535 glyphs in a single font. The Stitcher
+enforces this:
+
+* `Stitcher::GlyphLimit.check!(count, format:)` raises
+  `GlyphLimitExceededError` when a single subfont would exceed the cap.
+* The only path to >65,535 glyphs is a TTC/OTC collection — each
+  subfont is its own 65,535-space.
+
+== CBDT/CBLC passthrough (color emoji)
+
+Sources that contain CBDT/CBLC tables (e.g. NotoColorEmoji) can be
+used as Stitcher sources. The bitmap data is propagated byte-for-byte
+into the output:
+
+[source,ruby]
+----
+stitcher = Fontisan::Stitcher.new
+stitcher.add_source(:text,  Fontisan::FontLoader.load("NotoSans.ttf"))
+stitcher.add_source(:emoji, Fontisan::FontLoader.load("NotoColorEmoji.ttf"))
+
+stitcher.include_notdef(from: :text,  into: :main)
+stitcher.include_range(0x41..0x5A,    from: :text,  into: :main)
+stitcher.include_range(0x1F600..0x1F64F, from: :emoji, into: :main)
+
+stitcher.write_to("out.ttf", format: :ttf, subfont: :main)
+# → out.ttf has glyf + CBDT + CBLC, emoji renders correctly
+----
+
+=== Outline-first cmap priority
+
+When a codepoint is covered by BOTH an outline donor and the CBDT
+donor, the cmap maps it to the outline glyph — never to the CBDT
+placeholder. The Cmap compiler follows first-wins semantics, and
+`GlyphCopier` runs before `CbdtPropagator` so the outline GID is
+registered first. This was the fix for the Emoticons cmap-loss bug
+where shared codepoints silently dropped out of the cmap.
+
+=== Placeholder name deconfliction
+
+CBDT placeholders are named after the source's glyph IDs
+(`"gid1"`, `"gid2"`, …), which is the SAME naming scheme
+`Source#extract_truetype_glyph` uses for outline glyphs from TTF
+donors. Without protection, a placeholder at `"gid110"` would
+silently overwrite an outline glyph at `"gid110"` from a different
+donor via `Layer#add` — the original cmap-loss vector for the
+Essenfont CJK Ext G regression.
+
+The Stitcher resolves this with two pieces:
+
+* `Ufo::Layer#add` RAISES `Ufo::GlyphExistsError` on name conflict.
+  Silent overwrites are no longer possible. Callers that want to
+  replace an existing glyph use the explicit `Ufo::Layer#put`.
+* `Stitcher::UniqueGlyphName.in(target, base)` allocates a
+  non-colliding name (`"gid110"`, then `"gid110.1"`, `"gid110.2"`,
+  …). `GlyphCopier` and `CbdtPropagator` both call it before every
+  `Layer#add`, so each glyph lands at its own GID slot without
+  touching the others.
+
+=== Limitations
+
+* Only ONE CBDT source per Stitcher. Multiple CBDT sources raise
+  `Fontisan::MultipleCbdtSourcesError`.
+* **GID stability for overlapping codepoint ranges.** The raw-bytes
+  CBDT/CBLC propagation (`CbdtPropagator#propagate_tables_into`)
+  copies the source's CBLC verbatim. CBLC indexes glyphs by SOURCE
+  GID. After placeholder renaming (`"gid110"` → `"gid110.1"`), the
+  compiled GID no longer matches the source GID, so CBLC's source-
+  GID-indexed bitmaps can dangle. This is masked in the typical
+  Essenfont case (CBDT donor NotoColorEmoji and outline donors
+  cover disjoint codepoint ranges) but would produce wrong bitmaps
+  for any stitch where CBDT and outline sources share codepoint
+  ranges. A proper fix requires a CBLC rebuild pass that walks the
+  compiled cmap to remap source GIDs to compiled GIDs — tracked as
+  follow-up.
+* **Collection-mode single-face coverage.** Each face is compiled
+  independently; `CbdtPropagator` currently requires at least one
+  outline codepoint per face. Collection-mode coverage of the
+  outline-first cmap-priority invariant is tracked as follow-up.
+
+== CLI
+
+[source,bash]
+----
+fontisan stitch \
+  --source latin=NotoSans.ttf \
+  --source cjk=FSung-m.ttf \
+  --include-range latin=0x41-0x5A \
+  --include-range cjk=0x4E00-0x9FFF \
+  --notdef-from latin \
+  --output stitched.ttf
+----
+
+== See also
+
+* link:UFO_COMPILATION.adoc[UFO Compilation Guide] — TTF/OTF/CFF2 compilers
+- link:COLLECTION_VALIDATION.adoc[Collection Validation Guide]
+- link:SVG_TO_GLYF.adoc[SVG to Glyph Guide] — turn chart SVGs into
+  Stitcher sources

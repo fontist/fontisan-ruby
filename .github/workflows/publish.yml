@@ -39,7 +39,6 @@ jobs:
   publish:
     needs: build
     runs-on: ubuntu-latest
-    environment: rubygems
     permissions:
       id-token: write
     steps:

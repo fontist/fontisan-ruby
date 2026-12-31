@@ -1,11 +1,66 @@
 = fontisan-ruby
 
-Ruby face for the Fontisan Rust engine.
+Ruby face for the Fontisan Rust engine: the `:native` and `:ffi` engine tiers
+for https://github.com/fontist/fontisan[fontisan], built from the published
+https://crates.io/crates/fontisan[`fontisan` crate] (fontist/fontisan-rs).
 
-This gem provides the `:native` engine tier for
-https://github.com/fontist/fontisan[fontisan]. It registers itself with
-`Fontisan::Engine.register_tier(:native, ...)`, so fontisan serves requests
-through the compiled Rust extension when this gem is installed.
+The `:ruby` tier lives in the `fontisan` gem and stays both the fallback and
+the parity reference. Installing this gem adds the two Rust-backed tiers:
+`fontisan`'s engine registry loads `fontisan/ruby` lazily when it probes a
+replaceable tier and this gem's tiers register themselves.
 
-Work in progress: the gem skeleton and native extension are being added.
-See fontist/fontisan#167.
+== Tiers
+
+* `:native` — the fontisan-rs engine through a magnus extension
+  (`ext/fontisan_native`, built by rb-sys), one binary per Ruby minor.
+* `:ffi` — the same engine through its C ABI (`ext/fontisan_cdylib`), loaded
+  through the optional `ffi` gem.
+* `:ruby` — the pure-Ruby engine in the `fontisan` gem (fallback and parity
+  reference; never deleted).
+
+Both extensions degrade cleanly: without a Rust toolchain the gem still
+installs and the `:ruby` tier serves. Tier selection is governed solely by
+`FONTISAN_ENGINE=ruby|native|ffi|auto` in the `fontisan` gem.
+
+== Installing
+
+[source,sh]
+----
+gem install fontisan-ruby
+----
+
+Requires the `fontisan` gem (`~> 0.4.75`). The `:native` and `:ffi` tiers are
+built at install when a Rust toolchain is available; the `:ffi` tier
+additionally needs the optional `ffi` gem and the built cdylib.
+
+== Engine pin
+
+Both extensions consume the `fontisan` crate from crates.io. `ENGINE_REV` in
+`lib/fontisan/ruby/native.rb` names the crate version (`0.1.2`), matching the
+`fontisan` dependency in both `ext/*/Cargo.toml`; each build embeds the same
+version and the tier refuses a binary built from another one.
+
+== Development
+
+[source,sh]
+----
+bundle install
+
+# Build the :native extension into lib/fontisan/ruby/native/
+(cd ext/fontisan_native && bundle exec ruby extconf.rb && make)
+
+# Build the :ffi cdylib into lib/fontisan/ruby/ffi/
+cargo build --release --locked --manifest-path ext/fontisan_cdylib/Cargo.toml
+mkdir -p lib/fontisan/ruby/ffi
+cp ext/fontisan_cdylib/target/release/libfontisan_cdylib.* lib/fontisan/ruby/ffi/  # .so/.dylib/.dll
+
+bundle exec rspec
+bundle exec rubocop
+----
+
+Corpus parity runs through the shared `parity-face` workflow in
+`fontist/fontisan` (`.github/workflows/parity-face.yml`), which installs the
+built gem and runs the corpus specs with `FONTISAN_ENGINE=native` and
+`FONTISAN_ENGINE=ffi` in strict mode.
+
+Part of https://github.com/fontist/fontisan/issues/167[fontist/fontisan#167].

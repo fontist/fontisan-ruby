@@ -1,0 +1,19 @@
+[package]
+name = "fontisan_cdylib"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "C ABI of the fontisan engine as a shared library for the Ruby `ffi` tier (no magnus)"
+
+[lib]
+name = "fontisan_cdylib"
+crate-type = ["cdylib"]
+
+# Standalone: not a member of any enclosing workspace.
+[workspace]
+
+[dependencies]
+# Consumed from crates.io (fontist/fontisan-rs); build.rs embeds the version
+# as FONTISAN_ENGINE_REV. Keep it equal to the version in
+# ext/fontisan_native/Cargo.toml.
+fontisan = { version = "=0.1.2", features = ["ffi"] }

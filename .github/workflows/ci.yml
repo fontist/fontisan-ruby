@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  spec:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      - name: Build the :native extension
+        run: |
+          cd ext/fontisan_native
+          bundle exec ruby extconf.rb
+          make
+      - name: Build the :ffi cdylib
+        run: |
+          cargo build --release --locked --manifest-path ext/fontisan_cdylib/Cargo.toml
+          mkdir -p lib/fontisan/ruby/ffi
+          cp ext/fontisan_cdylib/target/release/libfontisan_cdylib.* lib/fontisan/ruby/ffi/
+      - name: Run the specs
+        run: bundle exec rspec

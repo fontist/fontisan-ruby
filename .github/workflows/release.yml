@@ -1,65 +1,455 @@
-name: Publish to RubyGems
+# Native-gem release, the parsanol-ruby way (fontist/fontisan-ruby#5,
+# ported from fontist/fontisan#173): every release
+# publishes the source gem AND a precompiled gem per platform, so
+# `gem install fontisan` never compiles anything. The whole flow is one
+# workflow: dispatch a bump -> the bump PR is merged -> the merged commit
+# is tagged -> gem-build.yml (the same pipeline CI validates, called at that
+# SHA) builds and smokes every gem -> all of them are pushed to RubyGems.
+#
+# A version bump landing on main IS the release decision: the push trigger
+# on lib/fontisan/version.rb releases whatever version is already there
+# (the leptris-ruby#452 pattern). No tag trigger: the tags+paths combination
+# is under-documented and can silently break both; the release run creates
+# and pushes its tag itself.
+name: release
 
-# Trusted publishing (OIDC): requires the owner-side trusted-publisher
-# registration on rubygems.org for gem `fontisan`, owner `fontist`,
-# repository `fontisan-ruby`, workflow `release.yml` (no GitHub environment).
-# No API token.
+permissions:
+  actions: read
+  contents: write
+  id-token: write
+  pull-requests: write
 
 on:
   workflow_dispatch:
     inputs:
-      version:
-        description: "Version to publish (x.y.z)"
+      bump_type:
+        description: "Version bump type (use 'skip' to release existing version)"
         required: true
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+          - pre
+          - rc
+          - beta
+          - alpha
+          - custom
+          - skip
+        default: "patch"
+      custom_version:
+        description: "Custom version (only used when bump_type is 'custom', e.g., 0.5.0, 0.5.0.rc.1)"
+        required: false
         type: string
+      draft:
+        description: "Create as draft release"
+        required: false
+        type: boolean
+        default: false
+      publish_run_id:
+        description: "Publish gems from an existing build run, skipping build and smoke"
+        required: false
+        type: string
+        default: ""
+      publish_tag:
+        description: "Tag to check out and release (with publish_run_id)"
+        required: false
+        type: string
+        default: ""
+  push:
+    branches:
+      - main
+    paths:
+      - "lib/fontisan/version.rb"
 
-permissions:
-  contents: read
+# ONE release at a time — fixed group so a push-triggered run and a manual
+# dispatch serialize (interpolated groups would let them race into a
+# half-published gem), and a duplicate QUEUES behind an in-flight publish
+# instead of cancelling it.
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-22.04
+  publish-existing:
+    name: Publish gems from an existing build
+    if: ${{ inputs.publish_run_id }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.publish_tag || 'main' }}
+          fetch-depth: 0
+
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"
-      - name: Stamp the version and build the gem
-        env:
-          VERSION: ${{ inputs.version }}
-        run: |
-          perl -pi -e 's/^(\s*VERSION = )"[^"]+"/$1"$ENV{VERSION}"/' lib/fontisan/version.rb
-          grep -q "VERSION = \"${VERSION}\"" lib/fontisan/version.rb
-          gem build fontisan.gemspec
-      - uses: actions/upload-artifact@v4
-        with:
-          name: gem
-          path: fontisan-*.gem
 
-  publish:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-    steps:
       - uses: actions/download-artifact@v4
         with:
-          name: gem
-          path: pkg
+          pattern: cross-gem-*
+          merge-multiple: true
+          path: pkg/
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.publish_run_id }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: java-gem
+          path: pkg/
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.publish_run_id }}
+
+      - name: List gems to publish
+        run: ls -l pkg/
+
+      - name: Configure RubyGems credentials for Trusted Publishing
+        uses: rubygems/configure-rubygems-credentials@v2.1.0
+
+      - name: Push Gem
+        working-directory: pkg/
+        run: |
+          set +e
+          final_exit=0
+          for i in *.gem; do
+            if [ -f "$i" ]; then
+              echo "Pushing $i..."
+              gem push "$i" 2>&1 | tee push.out
+              gemerr=${PIPESTATUS[0]}
+              if [ "$gemerr" -ne 0 ]; then
+                if ! grep -q "Repushing of gem" push.out; then
+                  echo "::error::Failed to push $i (exit code: $gemerr)"
+                  final_exit=$gemerr
+                else
+                  echo "Gem already pushed, continuing..."
+                fi
+              fi
+            fi
+          done
+          exit "$final_exit"
+
+      - name: Create GitHub release
+        uses: ncipollo/release-action@v1
+        with:
+          tag: ${{ inputs.publish_tag }}
+          allowUpdates: true
+          generateReleaseNotes: true
+          draft: ${{ inputs.draft == true || inputs.draft == 'true' }}
+          omitBodyDuringUpdate: true
+          omitNameDuringUpdate: true
+          omitPrereleaseDuringUpdate: true
+          skipIfReleaseExists: true
+          prerelease: ${{ contains(inputs.publish_tag, 'rc') || contains(inputs.publish_tag, 'pre') || contains(inputs.publish_tag, 'beta') || contains(inputs.publish_tag, 'alpha') }}
+
+  prepare-version:
+    name: Prepare version
+    if: ${{ !inputs.publish_run_id }}
+    runs-on: ubuntu-22.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      sha: ${{ steps.version.outputs.sha }}
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - name: Install gem-release
+        run: gem install gem-release
+
+      - name: Determine and bump version
+        id: version
+        env:
+          # The bump PR must be authored by the org PAT (fontist-ci): the
+          # required cla/ribose check does not report on GITHUB_TOKEN/bot PRs,
+          # so a bot-authored bump PR can never satisfy the required check.
+          GH_TOKEN: ${{ secrets.FONTIST_CI_PAT_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::FONTIST_CI_PAT_TOKEN is required to open the release bump PR"
+            exit 1
+          fi
+
+          git config user.name "Ronald Tse"
+          git config user.email "ronald.tse@ribose.com"
+
+          VERSION_FILE="lib/fontisan/version.rb"
+
+          # Empty bump_type = the auto-release trigger (a version bump
+          # landing on main IS the release decision): read the version
+          # already on main and ship it.
+          if [ -z "${{ inputs.bump_type }}" ] || [ "${{ inputs.bump_type }}" = "skip" ]; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            echo "Skipping version bump, using current version..."
+            VERSION=$(grep "VERSION =" "$VERSION_FILE" | sed 's/.*"\([^"]*\)".*/\1/')
+            SHA=$(git rev-parse HEAD)
+            TAG="v$VERSION"
+
+            if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null 2>&1; then
+              echo "Tag $TAG already exists on the remote"
+            elif git tag -l | grep -q "^${TAG}$"; then
+              echo "Tag $TAG exists locally but not on the remote"
+            else
+              echo "Creating tag $TAG..."
+              git tag -a "$TAG" -m "Release $VERSION"
+            fi
+            # Outputs feed the tag push, the build checkout and the
+            # GitHub-release step — dropping them silently skips the tag
+            # and reds the release step.
+            {
+              echo "version=$VERSION"
+              echo "tag=$TAG"
+              echo "sha=$SHA"
+            } >> "$GITHUB_OUTPUT"
+          else
+            # Dispatch-bump: the version bump lands as a PR (main is
+            # protected against direct pushes). The PAT-authored merge pushes
+            # version.rb to main and triggers this workflow's push path,
+            # which tags and publishes; this dispatch run only prepares and
+            # merges the bump PR (release=false, so build/publish are skipped
+            # here and the push-triggered run is the single publisher).
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            if [ "${{ inputs.bump_type }}" = "custom" ]; then
+              VERSION_ARG="${{ inputs.custom_version }}"
+            else
+              VERSION_ARG="${{ inputs.bump_type }}"
+            fi
+
+            BRANCH="release/bump-$VERSION_ARG-$(date +%s)"
+            git checkout -b "$BRANCH"
+            gem bump --version "$VERSION_ARG" --file "$VERSION_FILE"
+            VERSION=$(grep "VERSION =" "$VERSION_FILE" | sed 's/.*"\([^"]*\)".*/\1/')
+            git push origin "$BRANCH"
+
+            {
+              echo "Version bump to ${VERSION} for release (#5 native-gem releases)."
+              echo ""
+              echo "Merging publishes: the merged version bump triggers the release workflow's push path, which tags this commit and builds the source gem plus every platform gem (the parsanol-ruby flow)."
+            } > /tmp/bump-pr-body.md
+            PR_URL=$(gh pr create \
+              --title "Release: bump fontisan to ${VERSION}" \
+              --body-file /tmp/bump-pr-body.md \
+              --head "$BRANCH")
+            PR_NUMBER=${PR_URL##*/}
+            echo "Bump PR: $PR_URL; waiting for it to become mergeable and merging"
+
+            # Auto-merge is disabled on this repository. Poll instead: the
+            # required cla/ribose check runs asynchronously on the PAT-authored
+            # PR, and mergeable is UNKNOWN for a short window after creation.
+            MERGED=0
+            for i in $(seq 1 120); do
+              STATE=$(gh pr view "$PR_NUMBER" --json state --jq .state)
+              if [ "$STATE" = "MERGED" ]; then
+                MERGED=1
+                break
+              fi
+              if [ "$STATE" = "CLOSED" ]; then
+                echo "::error::Bump PR was closed without merging"
+                exit 1
+              fi
+              if gh pr merge --squash "$PR_NUMBER" >/tmp/merge.out 2>&1; then
+                MERGED=1
+                echo "Merged bump PR $PR_NUMBER"
+                break
+              fi
+              echo "Attempt $i: $(tail -n 1 /tmp/merge.out)"
+              sleep 15
+            done
+            if [ "$MERGED" != "1" ]; then
+              echo "::error::Timed out waiting for the bump PR to merge (30m)"
+              exit 1
+            fi
+            echo "Bump PR merged; the push-triggered release run will tag and publish ${VERSION}."
+          fi
+
+      - name: Push version bump commit and tag
+        run: |
+          # Only needed when the version was not bumped by gem bump
+          # (skip mode / auto-release: HEAD is already on main, only
+          # the tag needs pushing)
+          if [ -z "${{ inputs.bump_type }}" ] || [ "${{ inputs.bump_type }}" = "skip" ]; then
+            git push origin HEAD:${{ github.ref_name }} || true
+            # A re-release of an already-tagged version (resuming a
+            # publish that failed downstream) must not fail on the
+            # existing identical tag.
+            if ! git ls-remote --exit-code --tags origin "refs/tags/${{ steps.version.outputs.tag }}" > /dev/null 2>&1; then
+              git push origin ${{ steps.version.outputs.tag }}
+            fi
+          fi
+
+  # Platform gems + per-platform smokes + java gem + JRuby smoke + musl
+  # smoke + no-toolchain source proof: the exact pipeline push/PR runs
+  # validate, called at the release SHA. Artifacts from this call feed
+  # the publish job; the call itself is the release gate.
+  build:
+    name: Build and smoke all gems
+    needs: prepare-version
+    if: needs.prepare-version.outputs.release == 'true'
+    uses: ./.github/workflows/gem-build.yml
+    with:
+      ref: ${{ needs.prepare-version.outputs.sha }}
+      # arm64-darwin is the only smoke leg GitHub's macOS arm64 runner pool
+      # cancels regularly; it still runs on every PR/push CI run. Skipping it
+      # here keeps the release run deterministic without dropping arm64 gem
+      # coverage from CI (and shipped-audit checks the published arm64 gem).
+      skip_macos_arm_smoke: true
+
+  publish:
+    name: Publish gems to RubyGems
+    needs: [prepare-version, build]
+    if: always() && needs.prepare-version.outputs.release == 'true'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-version.outputs.sha }}
+
+      - name: Verify the release build outcome
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          jobs=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs?per_page=100")
+          echo "$jobs" | jq -r '.jobs[] | [.name, .conclusion, (.runner_name // ""), (.steps | length)] | @tsv' | sort
+          if ! echo "$jobs" | jq -e '.jobs[] | select(.name == "Prepare version" and .conclusion == "success")' >/dev/null; then
+            echo "::error::Prepare version did not succeed"
+            exit 1
+          fi
+          bad=$(echo "$jobs" | jq -r '
+            [.jobs[]
+             | select(.name | startswith("Build and smoke all gems / "))
+             | select(
+                 ((.name | test("^Build and smoke all gems / (Build |ci-data|Source gem without)")) and .conclusion != "success")
+                 or ((.name | test("^Build and smoke all gems / Smoke ")) and (.conclusion != "success")
+                     and (.conclusion != "skipped")
+                     and (((.conclusion == "cancelled" and (.runner_name // "") == "" and (.steps | length) == 0)) | not))
+               )
+            ] | length')
+          if [ "$bad" != "0" ]; then
+            echo "::error::Release build validation failed: $bad build/smoke job(s) failed; refusing to publish"
+            exit 1
+          fi
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      # Recompute the platform set the build matrix used (same
+      # fetch-ci-data inputs, same exclusions — see gem-build.yml), so
+      # the verify below asserts the shipped set exactly instead of a
+      # hand-maintained list.
+      - id: fetch
+        uses: oxidize-rb/actions/fetch-ci-data@v1
+        with:
+          supported-ruby-platforms: |
+            exclude: [x64-mingw32]
+
+      # Same mapping as gem-build.yml: the glibc builds ship as
+      # -linux-gnu, beside the -linux-musl ones.
+      - id: plan
+        name: Tag the Linux gnu builds -linux-gnu (rake-compiler-dock#117)
+        env:
+          RESULT: ${{ steps.fetch.outputs.result }}
+        run: |
+          mapped=$(jq -c '.["supported-ruby-platforms"] |= (map(
+            if . == "x86_64-linux" then "x86_64-linux-gnu"
+            elif . == "aarch64-linux" then "aarch64-linux-gnu"
+            elif . == "arm-linux" then "arm-linux-gnu"
+            else . end) | unique)' <<< "$RESULT")
+          echo "result=$mapped" >> "$GITHUB_OUTPUT"
+
+      - name: Download the built gems
+        uses: actions/download-artifact@v4
+        with:
+          pattern: cross-gem-*
+          merge-multiple: true
+          path: pkg/
+
+      - name: Download the java gem
+        uses: actions/download-artifact@v4
+        with:
+          name: java-gem
+          path: pkg/
+
+      # The release ships exactly: source + java + the x64-mingw32 stub
+      # + one gem per cross-compile platform. Anything else in pkg/ means
+      # a stray artifact slipped in.
+      - name: Verify the expected gem set
+        env:
+          # The fetch result is JSON with quotes and braces — inlining it
+          # via ${{ }} shatters the script's quoting, so it travels as an
+          # environment variable instead.
+          FETCH_RESULT: ${{ steps.plan.outputs.result }}
+        run: |
+          VERSION="${{ needs.prepare-version.outputs.version }}"
+          expected=(
+            "fontisan-${VERSION}.gem"
+            "fontisan-${VERSION}-java.gem"
+            "fontisan-${VERSION}-x64-mingw32.gem"
+          )
+          # Hyphenated jq keys need the bracket-quote form: dot form
+          # parses as subtraction (.supported - ruby - platforms).
+          while read -r platform; do
+            expected+=("fontisan-${VERSION}-${platform}.gem")
+          done < <(jq -r '.["supported-ruby-platforms"][]' <<<"$FETCH_RESULT")
+          printf '%s\n' "${expected[@]}" > /tmp/expected.txt
+          for gem in "${expected[@]}"; do
+            [ -f "pkg/$gem" ] || { echo "::error::missing $gem"; exit 1; }
+          done
+          unexpected=0
+          for gem in pkg/fontisan-*.gem; do
+            if ! grep -q -F -x "$(basename "$gem")" /tmp/expected.txt; then
+              echo "::error::unexpected gem in pkg/: $(basename "$gem")"
+              unexpected=1
+            fi
+          done
+          exit "$unexpected"
+
+      # Trusted publishing: fontisan is registered on rubygems.org for
+      # fontist/fontisan-ruby + release.yml. The OIDC exchange needs the
+      # id-token: write this workflow grants.
       - name: Configure RubyGems credentials
         uses: rubygems/configure-rubygems-credentials@v2.1.0
-      - name: Push the gem
-        working-directory: pkg/
-        run: gem push fontisan-*.gem
 
-  github-release:
-    needs: publish
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: softprops/action-gh-release@v2
+      - name: Push gems
+        working-directory: pkg/
+        run: |
+          set +e  # Disable exit on error so we can capture and show errors
+          echo "Listing gems to push..."
+          ls -l
+          final_exit=0
+          for i in *.gem; do
+            if [ -f "$i" ]; then
+              echo "Pushing $i..."
+              gem push "$i" 2>&1 | tee push.out
+              gemerr=${PIPESTATUS[0]}
+              echo "gem push exit code: $gemerr"
+              if [ "$gemerr" -ne 0 ]; then
+                if ! grep -q "Repushing of gem" push.out; then
+                  echo "::error::Failed to push $i (exit code: $gemerr)"
+                  final_exit=$gemerr
+                else
+                  echo "Gem already pushed, continuing..."
+                fi
+              fi
+            fi
+          done
+          exit "$final_exit"
+
+      - name: Create GitHub release
+        uses: ncipollo/release-action@v1
         with:
-          tag_name: v${{ inputs.version }}
-          name: v${{ inputs.version }}
-          generate_release_notes: true
+          tag: ${{ needs.prepare-version.outputs.tag }}
+          allowUpdates: true
+          generateReleaseNotes: true
+          draft: ${{ inputs.draft == true || inputs.draft == 'true' }}
+          omitBodyDuringUpdate: true
+          omitNameDuringUpdate: true
+          omitPrereleaseDuringUpdate: true
+          skipIfReleaseExists: true
+          prerelease: ${{ contains(needs.prepare-version.outputs.version, 'rc') || contains(needs.prepare-version.outputs.version, 'pre') || contains(needs.prepare-version.outputs.version, 'beta') || contains(needs.prepare-version.outputs.version, 'alpha') }}
